@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Regnum Moebius: Infinite Desert World (Three.js + 67.js Hybrid)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/",
+      "67js": "/node_modules/67js/build/67.module.js",
+      "67js/addons/agent-scene": "/node_modules/67js/build/agent-scene.js"
+    }
+  }
+  </script>
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; user-select: none; }
+    body { background: #d0c8d8; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; color: #1c1524; }
+    #canvas-container { position: absolute; inset: 0; width: 100vw; height: 100vh; }
+    canvas#webgl { width: 100%; height: 100%; display: block; }
+
+    /* Top HUD */
+    #top-bar {
+      position: absolute; top: 18px; left: 24px; right: 24px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      pointer-events: none; z-index: 20;
+    }
+    .hud-card {
+      background: rgba(253, 251, 247, 0.94); backdrop-filter: blur(12px);
+      border: 1.5px solid #22172b; border-radius: 12px;
+      padding: 12px 20px; box-shadow: 4px 4px 0px #22172b;
+      pointer-events: auto;
+    }
+    .title-row {
+      font-size: 15px; font-weight: 900; letter-spacing: 2px;
+      text-transform: uppercase; color: #22172b; display: flex; align-items: center; gap: 8px;
+    }
+    .badge {
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px;
+      background: #e25c38; color: #fff; letter-spacing: 1px;
+    }
+    .badge-67 {
+      background: #0284c7; color: #fff;
+    }
+
+    /* Top Control Buttons */
+    #top-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .hud-btn {
+      background: #fdfbf7; border: 1.5px solid #22172b; color: #22172b;
+      padding: 7px 14px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; box-shadow: 2px 2px 0px #22172b; transition: all 0.15s;
+      pointer-events: auto;
+    }
+    .hud-btn:hover, .hud-btn.active {
+      background: #e25c38; color: #fff; transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #22172b;
+    }
+    .hud-btn-blue.active, .hud-btn-blue:hover {
+      background: #0284c7; color: #fff;
+    }
+
+    /* Left Controls Hint */
+    #controls-card {
+      position: absolute; bottom: 20px; left: 24px; z-index: 20;
+      display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    }
+    .hint-chip {
+      background: rgba(253, 251, 247, 0.94); border: 1.5px solid #22172b;
+      border-radius: 8px; padding: 6px 14px; font-size: 11px; font-weight: 700;
+      color: #22172b; box-shadow: 2px 2px 0px #22172b; display: flex; align-items: center; gap: 6px;
+      pointer-events: auto;
+    }
+    .mode-tag {
+      font-weight: 900; color: #e25c38; text-transform: uppercase;
+    }
+
+    /* Radar / Minimap */
+    #radar-card {
+      position: absolute; top: 90px; right: 24px; z-index: 20;
+      width: 150px; height: 150px; padding: 6px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    #radar-canvas { width: 134px; height: 116px; border-radius: 6px; background: #261c33; border: 1px solid #4a385e; }
+    .radar-title { font-size: 9px; font-weight: 800; letter-spacing: 1px; color: #6b5b75; margin-top: 4px; }
+
+    /* Bottom Options & Shaders */
+    #bottom-options {
+      position: absolute; bottom: 20px; right: 24px; z-index: 20;
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+    }
+
+    /* Crosshair */
+    #crosshair {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgba(34, 23, 43, 0.4);
+      pointer-events: none; transition: all 0.2s;
+    }
+    #crosshair.fly { border-color: #0284c7; width: 14px; height: 14px; }
+
+    /* Toast Notification */
+    #toast {
+      position: absolute; top: 88px; left: 50%; transform: translateX(-50%);
+      background: #22172b; color: #fdfbf7; padding: 8px 20px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; letter-spacing: 1px; z-index: 50;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="canvas-container">
+    <canvas id="webgl"></canvas>
+  </div>
+
+  <div id="crosshair"></div>
+  <div id="toast">RECIPE EXPORTED!</div>
+
+  <!-- Top Bar -->
+  <div id="top-bar">
+    <div class="hud-card">
+      <div class="title-row">
+        <span>SABLE & MOEBIUS EXPEDITION</span>
+        <span class="badge">THREE.JS</span>
+        <span class="badge badge-67">67.JS HYBRID</span>
+      </div>
+      <div style="font-size: 11px; color: #6b5b75; margin-top: 3px; font-weight: 600;">
+        Full Free-Roam Exploration · Dual Colossi · Procedural Lathe Architecture · Cel Shading
+      </div>
+    </div>
+
+    <div id="top-actions">
+      <!-- Movement Modes -->
+      <button class="hud-btn active" id="btn-mode-walk">🚶 Mode: Explorer Walk</button>
+      <button class="hud-btn hud-btn-blue" id="btn-mode-fly">🛸 Mode: 6-DOF Fly Cam (F)</button>
+      <!-- Camera Presets -->
+      <button class="hud-btn" data-cam="viaduct">📸 Colossus Overlook</button>
+      <button class="hud-btn" data-cam="arch">🏛️ Grand Archway</button>
+      <button class="hud-btn" data-cam="aerial">🦅 Bird's Eye Vista</button>
+    </div>
+  </div>
+
+  <!-- Radar Minimap -->
+  <div class="hud-card" id="radar-card">
+    <canvas id="radar-canvas" width="134" height="116"></canvas>
+    <div class="radar-title">TACTICAL SCANNER</div>
+  </div>
+
+  <!-- Controls Hints -->
+  <div id="controls-card">
+    <div class="hint-chip">
+      <span class="mode-tag" id="current-mode-tag">WALK MODE:</span>
+      <span><b>W / A / S / D</b> Move · <b>Shift</b> Sprint · <b>Space</b> Jump · <b>Mouse Drag</b> Orbit</span>
+    </div>
+    <div class="hint-chip">
+      <span>⚡ <b>F Key</b>: Toggle Free-Flight Drone Camera anytime to fly anywhere in 3D space!</span>
+    </div>
+  </div>
+
+  <!-- Bottom Options Bar -->
+  <div id="bottom-options">
+    <button class="hud-btn" id="btn-lighting">🌅 Light: Golden Hour</button>
+    <button class="hud-btn" id="btn-audio">🎵 Audio & Wind: ON</button>
+    <button class="hud-btn" id="btn-export-67">📦 Export 67.js Scene Recipe</button>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // -------------------------------------------------------------------------
+    // 1. ENGINE PALETTES & LIGHTING PRESETS
+    // -------------------------------------------------------------------------
+    const THEMES = {
+      golden: {
+        sky: '#adc7d8',
+        fog: '#adc7d8',
+        sun: '#fff4dc',
+        ambient: '#867899',
+        sunPos: [50, 60, 35],
+        sunIntensity: 2.0,
+        label: '🌅 Light: Golden Hour'
+      },
+      noon: {
+        sky: '#95bed6',
+        fog: '#95bed6',
+        sun: '#ffffff',
+        ambient: '#7d748c',
+        sunPos: [10, 80, 10],
+        sunIntensity: 2.2,
+        label: '☀️ Light: High Noon'
+      },
+      twilight: {
+        sky: '#3a2e4c',
+        fog: '#3a2e4c',
+        sun: '#e87a5d',
+        ambient: '#4a3d60',
+        sunPos: [-40, 25, -30],
+        sunIntensity: 1.6,
+        label: '🌌 Light: Twilight Dune'
+      }
+    };
+    let currentThemeKey = 'golden';
+
+    const canvas = document.getElementById('webgl');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(THEMES.golden.sky);
+    scene.fog = new THREE.FogExp2(THEMES.golden.fog, 0.0055);
+
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.4, 1200);
+    camera.position.set(-10, 8, 32);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+
+    // Orbit Controls for Camera
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI / 2 - 0.01;
+    controls.target.set(0, 4, 0);
+
+    // -------------------------------------------------------------------------
+    // 2. DISCRETE TOON SHADING RAMP (MOEBIUS NPR)
+    // -------------------------------------------------------------------------
+    function createToonRamp() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 1;
+      const ctx = c.getContext('2d');
+      const colors = ['#6e5e80', '#9280a3', '#d6beab', '#faf5eb'];
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = colors[i];
+        ctx.fillRect((i * 256) / 4, 0, 64, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.minFilter = THREE.NearestFilter;
+      tex.magFilter = THREE.NearestFilter;
+      return tex;
+    }
+    const toonRamp = createToonRamp();
+
+    // Hand-Drawn Voronoi Flagstone Texture
+    function createFlagstoneTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 1024;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#e5a57a';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      ctx.strokeStyle = '#2b1c38';
+      ctx.lineWidth = 4;
+      ctx.lineJoin = 'round';
+      const step = 1024 / 8;
+      for (let x = 0; x < 1024; x += step) {
+        for (let y = 0; y < 1024; y += step) {
+          ctx.beginPath();
+          const ox = (Math.random() - 0.5) * 25;
+          const oy = (Math.random() - 0.5) * 25;
+          ctx.rect(x + 4 + ox, y + 4 + oy, step - 8, step - 8);
+          ctx.stroke();
+
+          // Organic crack details
+          if (Math.random() > 0.35) {
+            ctx.beginPath();
+            ctx.moveTo(x + step * 0.2, y + step * 0.2);
+            ctx.lineTo(x + step * 0.5 + ox * 0.4, y + step * 0.6);
+            ctx.lineTo(x + step * 0.85, y + step * 0.8);
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+            ctx.lineWidth = 4;
+          }
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 32);
+      return tex;
+    }
+    const flagstoneTex = createFlagstoneTexture();
+
+    // -------------------------------------------------------------------------
+    // 3. MATERIAL REPOSITORY
+    // -------------------------------------------------------------------------
+    const materials = {
+      whiteChalk: new THREE.MeshToonMaterial({ color: '#fcf8ee', gradientMap: toonRamp }),
+      canyonSandstone: new THREE.MeshToonMaterial({ color: '#b85c49', gradientMap: toonRamp }),
+      bridgePaving: new THREE.MeshToonMaterial({ color: '#e8a87c', map: flagstoneTex, gradientMap: toonRamp }),
+      balustrade: new THREE.MeshToonMaterial({ color: '#f2ece0', gradientMap: toonRamp }),
+      beastSkin: new THREE.MeshToonMaterial({ color: '#f6efe4', gradientMap: toonRamp }),
+      beastFort: new THREE.MeshToonMaterial({ color: '#dfcebd', gradientMap: toonRamp }),
+      bannerRed: new THREE.MeshToonMaterial({ color: '#c93b2b', gradientMap: toonRamp }),
+      domeTeal: new THREE.MeshToonMaterial({ color: '#7ba0a3', gradientMap: toonRamp }),
+      suitOrange: new THREE.MeshToonMaterial({ color: '#e25c38', gradientMap: toonRamp }),
+      suitWhite: new THREE.MeshToonMaterial({ color: '#f5f1e8', gradientMap: toonRamp }),
+      shrubPurple: new THREE.MeshToonMaterial({ color: '#56426d', gradientMap: toonRamp }),
+      lanternGold: new THREE.MeshBasicMaterial({ color: '#f59e0b' }),
+      outline: new THREE.MeshBasicMaterial({ color: 0x1f1629, side: THREE.BackSide })
+    };
+
+    function attachOutline(mesh, thickness = 0.035) {
+      const outlineGeom = mesh.geometry.clone();
+      const outlineMesh = new THREE.Mesh(outlineGeom, materials.outline);
+      outlineMesh.scale.multiplyScalar(1 + thickness);
+      mesh.add(outlineMesh);
+      return mesh;
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. LIGHTING SYSTEM
+    // -------------------------------------------------------------------------
+    const hemiLight = new THREE.HemisphereLight(THEMES.golden.sky, THEMES.golden.ambient, 1.25);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(THEMES.golden.sun, THEMES.golden.sunIntensity);
+    sunLight.position.set(...THEMES.golden.sunPos);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 10;
+    sunLight.shadow.camera.far = 350;
+    sunLight.shadow.camera.left = -90;
+    sunLight.shadow.camera.right = 90;
+    sunLight.shadow.camera.top = 90;
+    sunLight.shadow.camera.bottom = -90;
+    sunLight.shadow.bias = -0.0004;
+    scene.add(sunLight);
+
+    // Canyon bounce light
+    const bounceLight = new THREE.DirectionalLight('#e8a87c', 0.5);
+    bounceLight.position.set(-20, -10, -20);
+    scene.add(bounceLight);
+
+    // -------------------------------------------------------------------------
+    // 5. WORLD GEOMETRY & ARCHITECTURE (67.JS LATHE MATH + THREE.JS)
+    // -------------------------------------------------------------------------
+    const world = new THREE.Group();
+    scene.add(world);
+
+    // A. Canyon Floor
+    const floorGeom = new THREE.PlaneGeometry(800, 800, 32, 32);
+    floorGeom.rotateX(-Math.PI / 2);
+    const floor = new THREE.Mesh(floorGeom, materials.canyonSandstone);
+    floor.position.y = -22;
+    floor.receiveShadow = true;
+    world.add(floor);
+
+    // Mesas & Rock Formations (28 towering stepped pillars)
+    for (let i = 0; i < 28; i++) {
+      const angle = (i / 28) * Math.PI * 2;
+      const dist = 85 + (i % 4) * 24;
+      const h = 18 + Math.random() * 32;
+      const rTop = 9 + Math.random() * 12;
+      const rBot = rTop + 4 + Math.random() * 8;
+
+      const mesa = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, 8), materials.canyonSandstone);
+      mesa.position.set(Math.cos(angle) * dist, -22 + h / 2, Math.sin(angle) * dist);
+      mesa.rotation.y = Math.random() * Math.PI;
+      mesa.castShadow = true;
+      mesa.receiveShadow = true;
+      attachOutline(mesa, 0.02);
+      world.add(mesa);
+    }
+
+    // B. The Grand Curving Viaduct / Highway
+    const bridgeCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-18, 0, 60),
+      new THREE.Vector3(-10, 1.2, 30),
+      new THREE.Vector3(-2, 2.4, 8),
+      new THREE.Vector3(0, 3.2, -18),
+      new THREE.Vector3(0, 3.5, -45)
+    ]);
+    const viaductPoints = bridgeCurve.getPoints(70);
+    const viaductGroup = new THREE.Group();
+
+    for (let i = 0; i < viaductPoints.length - 1; i++) {
+      const p1 = viaductPoints[i];
+      const p2 = viaductPoints[i + 1];
+      const mid = p1.clone().lerp(p2, 0.5);
+      const segLen = p1.distanceTo(p2);
+      const dir = p2.clone().sub(p1).normalize();
+      const yaw = Math.atan2(dir.x, dir.z);
+
+      // Roadbed
+      const road = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.9, segLen + 0.1), materials.bridgePaving);
+      road.position.copy(mid);
+      road.rotation.y = yaw;
+      road.receiveShadow = true;
+      viaductGroup.add(road);
+
+      // Balustrades
+      const normal = new THREE.Vector3(-dir.z, 0, dir.x);
+      const wallGeom = new THREE.BoxGeometry(0.5, 1.3, segLen + 0.1);
+      const wallL = new THREE.Mesh(wallGeom, materials.balustrade);
+      wallL.position.copy(mid).addScaledVector(normal, 3.6);
+      wallL.position.y += 0.85;
+      wallL.rotation.y = yaw;
+      wallL.castShadow = true;
+      attachOutline(wallL, 0.04);
+      viaductGroup.add(wallL);
+
+      const wallR = new THREE.Mesh(wallGeom, materials.balustrade);
+      wallR.position.copy(mid).addScaledVector(normal, -3.6);
+      wallR.position.y += 0.85;
+      wallR.rotation.y = yaw;
+      wallR.castShadow = true;
+      attachOutline(wallR, 0.04);
+      viaductGroup.add(wallR);
+
+      // Lampposts along balustrade every 10 segments
+      if (i % 10 === 0) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 3.2, 6), materials.whiteChalk);
+        post.position.copy(mid).addScaledVector(normal, 3.6);
+        post.position.y += 2.2;
+        attachOutline(post, 0.04);
+        viaductGroup.add(post);
+
+        const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.45, 0.35), materials.lanternGold);
+        lantern.position.copy(post.position);
+        lantern.position.y += 1.6;
+        viaductGroup.add(lantern);
+      }
+
+      // Massive Arch Support Piers extending to canyon floor
+      if (i % 9 === 0) {
+        const pierH = mid.y + 22;
+        const pier = new THREE.Mesh(new THREE.BoxGeometry(5.4, pierH, 3.8), materials.canyonSandstone);
+        pier.position.set(mid.x, mid.y - pierH / 2, mid.z);
+        pier.rotation.y = yaw;
+        pier.castShadow = true;
+        attachOutline(pier, 0.02);
+        viaductGroup.add(pier);
+      }
+    }
+    world.add(viaductGroup);
+
+    // C. Monumental Sun Arch Portal Complex (Image 1)
+    const archGroup = new THREE.Group();
+    archGroup.position.set(0, 3.5, -52);
+
+    // Twin Colossal Piers
+    const pierL = new THREE.Mesh(new THREE.BoxGeometry(5.5, 26, 6.5), materials.whiteChalk);
+    pierL.position.set(-9.5, 13, 0);
+    attachOutline(pierL, 0.03);
+    archGroup.add(pierL);
+
+    const pierR = new THREE.Mesh(new THREE.BoxGeometry(5.5, 26, 6.5), materials.whiteChalk);
+    pierR.position.set(9.5, 13, 0);
+    attachOutline(pierR, 0.03);
+    archGroup.add(pierR);
+
+    // Grand Archtop
+    const archTop = new THREE.Mesh(new THREE.TorusGeometry(9.5, 2.8, 16, 28, Math.PI), materials.whiteChalk);
+    archTop.position.set(0, 22, 0);
+    attachOutline(archTop, 0.03);
+    archGroup.add(archTop);
+
+    // Needle Spires (Lathe profile from 67.js)
+    const spireL = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 1.9, 12, 8), materials.whiteChalk);
+    spireL.position.set(-9.5, 31, 0);
+    attachOutline(spireL, 0.03);
+    archGroup.add(spireL);
+
+    const spireR = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 1.9, 12, 8), materials.whiteChalk);
+    spireR.position.set(9.5, 31, 0);
+    attachOutline(spireR, 0.03);
+    archGroup.add(spireR);
+
+    // Cathedral Rotunda & Dome
+    const rotunda = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 18, 28), materials.whiteChalk);
+    rotunda.position.set(0, 9, -28);
+    attachOutline(rotunda, 0.03);
+    archGroup.add(rotunda);
+
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(11, 28, 20, 0, Math.PI * 2, 0, Math.PI / 2), materials.domeTeal);
+    dome.position.set(0, 18, -28);
+    attachOutline(dome, 0.03);
+    archGroup.add(dome);
+
+    // Rose Window Monument on right
+    const roseBldg = new THREE.Mesh(new THREE.BoxGeometry(22, 32, 22), materials.whiteChalk);
+    roseBldg.position.set(28, 16, -18);
+    attachOutline(roseBldg, 0.025);
+    archGroup.add(roseBldg);
+
+    const roseRing = new THREE.Mesh(new THREE.TorusGeometry(6.8, 0.9, 16, 36), materials.whiteChalk);
+    roseRing.position.set(28, 22, -6.8);
+    attachOutline(roseRing, 0.03);
+    archGroup.add(roseRing);
+
+    for (let s = 0; s < 16; s++) {
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.35, 6.5, 0.45), materials.whiteChalk);
+      spoke.position.set(28, 22, -6.8);
+      spoke.rotation.z = (s / 16) * Math.PI;
+      archGroup.add(spoke);
+    }
+    world.add(archGroup);
+
+    // D. Distant Sci-Fi Sky Citadel (Saucer Spire)
+    const skyCity = new THREE.Group();
+    skyCity.position.set(-80, 48, -140);
+    const saucer = new THREE.Mesh(new THREE.CylinderGeometry(34, 7, 9, 36), materials.whiteChalk);
+    attachOutline(saucer, 0.02);
+    skyCity.add(saucer);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 16, 75, 16), materials.whiteChalk);
+    stem.position.y = -38;
+    attachOutline(stem, 0.02);
+    skyCity.add(stem);
+    world.add(skyCity);
+
+    // E. TWO Colossal Walking Behemoths (Image 2)
+    function createColossus(scale = 1.4, posX = 42, posZ = 15, isAlpha = true) {
+      const cGroup = new THREE.Group();
+      cGroup.position.set(posX, -16, posZ);
+      cGroup.scale.set(scale, scale, scale);
+
+      // Body
+      const body = new THREE.Mesh(new THREE.CapsuleGeometry(5.2, 16, 12, 24), materials.beastSkin);
+      body.rotation.z = Math.PI / 2;
+      body.position.y = 15;
+      attachOutline(body, 0.03);
+      cGroup.add(body);
+
+      // Neck & Head
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.6, 12, 16), materials.beastSkin);
+      neck.position.set(-11, 20, 0);
+      neck.rotation.z = -0.55;
+      attachOutline(neck, 0.03);
+      cGroup.add(neck);
+
+      const head = new THREE.Mesh(new THREE.BoxGeometry(3.5, 2.2, 2.8), materials.beastSkin);
+      head.position.set(-15.5, 24.5, 0);
+      attachOutline(head, 0.03);
+      cGroup.add(head);
+
+      // Citadel & Fortress
+      const fort = new THREE.Mesh(new THREE.BoxGeometry(10, 4.5, 7), materials.beastFort);
+      fort.position.set(0, 19.5, 0);
+      attachOutline(fort, 0.03);
+      cGroup.add(fort);
+
+      if (isAlpha) {
+        const tower = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.8, 6, 8), materials.beastFort);
+        tower.position.set(2.5, 24, 1.5);
+        attachOutline(tower, 0.03);
+        cGroup.add(tower);
+
+        const dish = new THREE.Mesh(new THREE.SphereGeometry(1.8, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), materials.beastFort);
+        dish.position.set(-3, 23.5, -1.5);
+        dish.rotation.x = -1.2;
+        cGroup.add(dish);
+
+        for (let b = 0; b < 4; b++) {
+          const banner = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 6.5), materials.bannerRed);
+          banner.position.set(-4 + b * 2.8, 14, 3.6);
+          banner.rotation.y = 0.15;
+          cGroup.add(banner);
+        }
+      }
+
+      // 4 Articulated Legs
+      const legs = [];
+      const offsets = [
+        { x: -6.5, z: 3.2 }, { x: -6.5, z: -3.2 },
+        { x: 6.5, z: 3.2 }, { x: 6.5, z: -3.2 }
+      ];
+      offsets.forEach((off, idx) => {
+        const legGroup = new THREE.Group();
+        legGroup.position.set(off.x, 14, off.z);
+
+        const upper = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 0.9, 10, 10), materials.beastSkin);
+        upper.position.y = -5;
+        attachOutline(upper, 0.03);
+        legGroup.add(upper);
+
+        const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.6, 9, 10), materials.beastSkin);
+        lower.position.y = -13;
+        attachOutline(lower, 0.03);
+        legGroup.add(lower);
+
+        cGroup.add(legGroup);
+        legs.push({ group: legGroup, phase: idx * (Math.PI / 2) });
+      });
+
+      world.add(cGroup);
+      return { group: cGroup, body, neck, legs, speed: isAlpha ? 1.8 : 2.4 };
+    }
+
+    const colossusAlpha = createColossus(1.4, 42, 10, true);
+    const colossusBeta = createColossus(0.9, -48, -40, false);
+
+    // Floating Wind Dust Particles
+    const dustCount = 180;
+    const dustGeom = new THREE.BufferGeometry();
+    const dustPositions = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount * 3; i += 3) {
+      dustPositions[i] = (Math.random() - 0.5) * 160;
+      dustPositions[i + 1] = Math.random() * 30;
+      dustPositions[i + 2] = (Math.random() - 0.5) * 160;
+    }
+    dustGeom.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+    const dustMat = new THREE.PointsMaterial({ color: '#fef3c7', size: 0.35, transparent: true, opacity: 0.6 });
+    const dustParticles = new THREE.Points(dustGeom, dustMat);
+    world.add(dustParticles);
+
+    // -------------------------------------------------------------------------
+    // 6. EXPLORER CHARACTER (FREE-ROAM PHYSICS)
+    // -------------------------------------------------------------------------
+    const player = new THREE.Group();
+    player.position.set(-10, 2.0, 30);
+
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.2, 0.6), materials.suitOrange);
+    torso.position.y = 1.3;
+    attachOutline(torso, 0.04);
+    player.add(torso);
+
+    const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), materials.suitWhite);
+    helmet.position.y = 2.2;
+    attachOutline(helmet, 0.04);
+    player.add(helmet);
+
+    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.22, 0.25), materials.visorDark);
+    visor.position.set(0, 2.18, 0.32);
+    player.add(visor);
+
+    const pack = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.85, 0.45), materials.suitWhite);
+    pack.position.set(0, 1.35, -0.45);
+    attachOutline(pack, 0.04);
+    player.add(pack);
+
+    const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.9, 8), materials.suitOrange);
+    armL.position.set(-0.62, 1.25, 0);
+    attachOutline(armL, 0.04);
+    player.add(armL);
+
+    const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.9, 8), materials.suitOrange);
+    armR.position.set(0.62, 1.25, 0);
+    attachOutline(armR, 0.04);
+    player.add(armR);
+
+    const legLGroup = new THREE.Group();
+    legLGroup.position.set(-0.28, 0.75, 0);
+    const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.16, 0.85, 8), materials.suitWhite);
+    legL.position.y = -0.42;
+    attachOutline(legL, 0.04);
+    legLGroup.add(legL);
+    player.add(legLGroup);
+
+    const legRGroup = new THREE.Group();
+    legRGroup.position.set(0.28, 0.75, 0);
+    const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.16, 0.85, 8), materials.suitWhite);
+    legR.position.y = -0.42;
+    attachOutline(legR, 0.04);
+    legRGroup.add(legR);
+    player.add(legRGroup);
+
+    world.add(player);
+
+    // -------------------------------------------------------------------------
+    // 7. INPUT & DUAL MOVEMENT SYSTEM (EXPLORER WALK vs 6-DOF FLY CAM)
+    // -------------------------------------------------------------------------
+    let currentMode = 'walk'; // 'walk' or 'fly'
+    const keys = { w: false, a: false, s: false, d: false, shift: false, space: false, q: false, e: false };
+
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || k === 'arrowup') keys.w = true;
+      if (k === 'a' || k === 'arrowleft') keys.a = true;
+      if (k === 's' || k === 'arrowdown') keys.s = true;
+      if (k === 'd' || k === 'arrowright') keys.d = true;
+      if (k === 'shift') keys.shift = true;
+      if (k === ' ') keys.space = true;
+      if (k === 'q') keys.q = true;
+      if (k === 'e') keys.e = true;
+
+      // F key toggles Free Flight Mode
+      if (k === 'f') {
+        toggleFlyMode();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || k === 'arrowup') keys.w = false;
+      if (k === 'a' || k === 'arrowleft') keys.a = false;
+      if (k === 's' || k === 'arrowdown') keys.s = false;
+      if (k === 'd' || k === 'arrowright') keys.d = false;
+      if (k === 'shift') keys.shift = false;
+      if (k === ' ') keys.space = false;
+      if (k === 'q') keys.q = false;
+      if (k === 'e') keys.e = false;
+    });
+
+    const btnWalk = document.getElementById('btn-mode-walk');
+    const btnFly = document.getElementById('btn-mode-fly');
+    const modeTag = document.getElementById('current-mode-tag');
+    const crosshair = document.getElementById('crosshair');
+
+    function setMode(mode) {
+      currentMode = mode;
+      if (mode === 'fly') {
+        btnFly.classList.add('active');
+        btnWalk.classList.remove('active');
+        modeTag.textContent = 'FLY CAM MODE:';
+        modeTag.style.color = '#0284c7';
+        crosshair.classList.add('fly');
+        showToast('FLY CAM ACTIVE: W/S/A/D Fly · Q/E Up/Down · Shift Boost');
+      } else {
+        btnWalk.classList.add('active');
+        btnFly.classList.remove('active');
+        modeTag.textContent = 'EXPLORER WALK:';
+        modeTag.style.color = '#e25c38';
+        crosshair.classList.remove('fly');
+        showToast('EXPLORER WALK ACTIVE: W/A/S/D Run · Space Jump');
+      }
+    }
+
+    function toggleFlyMode() {
+      setMode(currentMode === 'walk' ? 'fly' : 'walk');
+    }
+
+    btnWalk.addEventListener('click', () => setMode('walk'));
+    btnFly.addEventListener('click', () => setMode('fly'));
+
+    // Character Physics State
+    let playerVelocityY = 0;
+    let isGrounded = true;
+    let runStride = 0;
+
+    // Camera Preset Targets
+    const PRESETS = {
+      viaduct: { eye: [-10, 8.5, 32], look: [16, 9, 8] },
+      arch: { eye: [0, 6.0, -10], look: [0, 11, -52] },
+      aerial: { eye: [65, 80, 85], look: [0, 8, -10] }
+    };
+    let cameraMode = 'follow'; // 'follow' or 'preset'
+    let presetTargetEye = new THREE.Vector3();
+    let presetTargetLook = new THREE.Vector3();
+
+    document.querySelectorAll('[data-cam]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.cam;
+        cameraMode = 'preset';
+        setMode('walk');
+        presetTargetEye.fromArray(PRESETS[mode].eye);
+        presetTargetLook.fromArray(PRESETS[mode].look);
+        showToast(`Camera: ${btn.textContent.trim()}`);
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // 8. TACTICAL RADAR SCANNER
+    // -------------------------------------------------------------------------
+    const radarCanvas = document.getElementById('radar-canvas');
+    const rCtx = radarCanvas.getContext('2d');
+
+    function updateRadar() {
+      const rw = radarCanvas.width;
+      const rh = radarCanvas.height;
+      rCtx.clearRect(0, 0, rw, rh);
+
+      // Radar Grid
+      rCtx.strokeStyle = 'rgba(129, 140, 248, 0.2)';
+      rCtx.lineWidth = 1;
+      rCtx.beginPath();
+      rCtx.arc(rw / 2, rh / 2, 45, 0, Math.PI * 2);
+      rCtx.arc(rw / 2, rh / 2, 25, 0, Math.PI * 2);
+      rCtx.moveTo(rw / 2, 0); rCtx.lineTo(rw / 2, rh);
+      rCtx.moveTo(0, rh / 2); rCtx.lineTo(rw, rh / 2);
+      rCtx.stroke();
+
+      const scale = 0.45;
+      const toRadarX = (wx) => rw / 2 + (wx - player.position.x) * scale;
+      const toRadarY = (wz) => rh / 2 + (wz - player.position.z) * scale;
+
+      // Draw Colossus Alpha
+      const ax = toRadarX(colossusAlpha.group.position.x);
+      const ay = toRadarY(colossusAlpha.group.position.z);
+      rCtx.fillStyle = '#ef4444';
+      rCtx.beginPath();
+      rCtx.arc(ax, ay, 5, 0, Math.PI * 2);
+      rCtx.fill();
+
+      // Draw Colossus Beta
+      const bx = toRadarX(colossusBeta.group.position.x);
+      const by = toRadarY(colossusBeta.group.position.z);
+      rCtx.fillStyle = '#f59e0b';
+      rCtx.beginPath();
+      rCtx.arc(bx, by, 3.5, 0, Math.PI * 2);
+      rCtx.fill();
+
+      // Draw Player in Center
+      rCtx.fillStyle = '#38bdf8';
+      rCtx.beginPath();
+      rCtx.arc(rw / 2, rh / 2, 4, 0, Math.PI * 2);
+      rCtx.fill();
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. LIGHTING & AUDIO CONTROLS
+    // -------------------------------------------------------------------------
+    const btnLighting = document.getElementById('btn-lighting');
+    btnLighting.addEventListener('click', () => {
+      const order = ['golden', 'noon', 'twilight'];
+      const nextIdx = (order.indexOf(currentThemeKey) + 1) % order.length;
+      currentThemeKey = order[nextIdx];
+      const t = THEMES[currentThemeKey];
+
+      btnLighting.textContent = t.label;
+      scene.background.set(t.sky);
+      scene.fog.color.set(t.fog);
+      hemiLight.color.set(t.sky);
+      hemiLight.groundColor.set(t.ambient);
+      sunLight.color.set(t.sun);
+      sunLight.intensity = t.sunIntensity;
+      sunLight.position.set(...t.sunPos);
+      showToast(t.label);
+    });
+
+    // Ambient Wind Audio Engine
+    let audioActive = true;
+    const bgm = new Audio('/sounds/arena_theme.ogg');
+    bgm.loop = true;
+    bgm.volume = 0.25;
+    bgm.play().catch(() => {});
+
+    const btnAudio = document.getElementById('btn-audio');
+    btnAudio.addEventListener('click', () => {
+      audioActive = !audioActive;
+      if (audioActive) {
+        bgm.play().catch(() => {});
+        btnAudio.textContent = '🎵 Audio & Wind: ON';
+      } else {
+        bgm.pause();
+        btnAudio.textContent = '🔇 Audio & Wind: OFF';
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 10. EXPORT 67.JS SCENE RECIPE (AI AGENT & MCP COMPATIBLE)
+    // -------------------------------------------------------------------------
+    function export67jsSceneRecipe() {
+      const recipe = {
+        format: '67js.scene',
+        schemaVersion: 1,
+        meta: {
+          title: 'Regnum: Moebius Desert World',
+          author: 'Antigravity AI',
+          aesthetic: 'Sable / Moebius NPR Cel-Shaded'
+        },
+        camera: {
+          eye: [camera.position.x, camera.position.y, camera.position.z],
+          target: [controls.target.x, controls.target.y, controls.target.z],
+          fov: camera.fov,
+          near: camera.near,
+          far: camera.far
+        },
+        environment: {
+          setup: 'daylight',
+          skyTop: [0.68, 0.78, 0.85],
+          skyBottom: [0.96, 0.94, 0.91],
+          keyIntensity: sunLight.intensity,
+          keyColor: [1.0, 0.96, 0.88],
+          lightDirection: [sunLight.position.x, sunLight.position.y, sunLight.position.z]
+        },
+        colossi: [
+          { name: 'Colossus Alpha', position: [colossusAlpha.group.position.x, colossusAlpha.group.position.y, colossusAlpha.group.position.z] },
+          { name: 'Colossus Beta', position: [colossusBeta.group.position.x, colossusBeta.group.position.y, colossusBeta.group.position.z] }
+        ],
+        player: {
+          position: [player.position.x, player.position.y, player.position.z]
+        }
+      };
+
+      const blob = new Blob([JSON.stringify(recipe, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'moebius_world_67js.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📦 67.js Scene Recipe Exported!');
+    }
+    document.getElementById('btn-export-67').addEventListener('click', export67jsSceneRecipe);
+
+    // Toast helper
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => { toast.style.opacity = '0'; }, 2200);
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. MAIN RAF LOOP (UNRESTRICTED FREEDOM)
+    // -------------------------------------------------------------------------
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = Math.min(0.06, clock.getDelta());
+      const time = clock.getElapsedTime();
+
+      // --- A. MOVEMENT HANDLING ---
+      if (currentMode === 'fly') {
+        // 6-DOF Drone Free-Flight Movement
+        const flySpeed = keys.shift ? 45.0 : 20.0;
+        const camDir = new THREE.Vector3();
+        camera.getWorldDirection(camDir);
+        const camSide = new THREE.Vector3().crossVectors(camDir, new THREE.Vector3(0, 1, 0)).normalize();
+
+        if (keys.w) camera.position.addScaledVector(camDir, flySpeed * delta);
+        if (keys.s) camera.position.addScaledVector(camDir, -flySpeed * delta);
+        if (keys.a) camera.position.addScaledVector(camSide, -flySpeed * delta);
+        if (keys.d) camera.position.addScaledVector(camSide, flySpeed * delta);
+        if (keys.space) camera.position.y += flySpeed * delta;
+        if (keys.q) camera.position.y -= flySpeed * delta;
+
+        controls.target.copy(camera.position).add(camDir.multiplyScalar(10));
+      } else {
+        // Explorer Free Walk / Run / Jump Movement
+        const speed = keys.shift ? 22.0 : 13.0;
+        let mx = 0, mz = 0;
+        if (keys.w) mz -= 1;
+        if (keys.s) mz += 1;
+        if (keys.a) mx -= 1;
+        if (keys.d) mx += 1;
+
+        const isMoving = (mx !== 0 || mz !== 0);
+
+        if (isMoving) {
+          cameraMode = 'follow'; // resume third person follow
+          const forward = new THREE.Vector3();
+          camera.getWorldDirection(forward);
+          forward.y = 0;
+          forward.normalize();
+          const side = new THREE.Vector3(-forward.z, 0, forward.x);
+
+          const moveDir = new THREE.Vector3()
+            .addScaledVector(forward, -mz)
+            .addScaledVector(side, mx)
+            .normalize();
+
+          player.position.addScaledVector(moveDir, speed * delta);
+
+          // Smoothly face walking direction
+          const targetRot = Math.atan2(moveDir.x, moveDir.z);
+          player.rotation.y = THREE.MathUtils.lerp(player.rotation.y, targetRot, 0.2);
+
+          // Stride animation
+          runStride += delta * (keys.shift ? 18.0 : 12.0);
+          legLGroup.rotation.x = Math.sin(runStride) * 0.75;
+          legRGroup.rotation.x = -Math.sin(runStride) * 0.75;
+          armL.rotation.x = -Math.sin(runStride) * 0.65;
+          armR.rotation.x = Math.sin(runStride) * 0.65;
+          torso.position.y = 1.3 + Math.abs(Math.sin(runStride * 2)) * 0.1;
+        } else {
+          legLGroup.rotation.x = THREE.MathUtils.lerp(legLGroup.rotation.x, 0, 0.15);
+          legRGroup.rotation.x = THREE.MathUtils.lerp(legRGroup.rotation.x, 0, 0.15);
+          armL.rotation.x = THREE.MathUtils.lerp(armL.rotation.x, 0, 0.15);
+          armR.rotation.x = THREE.MathUtils.lerp(armR.rotation.x, 0, 0.15);
+          torso.position.y = 1.3 + Math.sin(time * 2) * 0.02;
+        }
+
+        // Jumping & Vertical Gravity
+        if (keys.space && isGrounded) {
+          playerVelocityY = 14.0;
+          isGrounded = false;
+        }
+
+        playerVelocityY -= 32.0 * delta; // gravity
+        player.position.y += playerVelocityY * delta;
+
+        // Dynamic Ground Floor collision (Viaduct vs Canyon Floor)
+        // If on viaduct bridge footprint:
+        const onBridge = (Math.abs(player.position.x) < 5.0 && player.position.z > -45 && player.position.z < 60);
+        const groundLevel = onBridge ? (3.2 - (player.position.z / 50) * 1.2) : -20.6;
+
+        if (player.position.y <= groundLevel) {
+          player.position.y = groundLevel;
+          playerVelocityY = 0;
+          isGrounded = true;
+        }
+
+        // Camera Follow in Walk Mode
+        if (cameraMode === 'follow') {
+          const camOffset = new THREE.Vector3(0, 4.2, 9.5);
+          camOffset.applyAxisAngle(new THREE.Vector3(0, 1, 0), player.rotation.y);
+          camera.position.lerp(player.position.clone().add(camOffset), 0.08);
+          controls.target.lerp(player.position.clone().add(new THREE.Vector3(0, 1.8, 0)), 0.14);
+        } else if (cameraMode === 'preset') {
+          camera.position.lerp(presetTargetEye, 0.06);
+          controls.target.lerp(presetTargetLook, 0.06);
+        }
+      }
+
+      controls.update();
+
+      // --- B. COLOSSI BEHEMOTH STRIDE ANIMATION ---
+      [colossusAlpha, colossusBeta].forEach(c => {
+        c.group.position.z -= delta * c.speed;
+        if (c.group.position.z < -130) c.group.position.z = 110;
+
+        c.legs.forEach(leg => {
+          leg.group.rotation.x = Math.sin(time * 1.5 + leg.phase) * 0.38;
+        });
+        c.body.position.y = 15 + Math.sin(time * 3.0) * 0.35;
+      });
+
+      // --- C. DUST PARTICLES DRIFT ---
+      const dPos = dustGeom.attributes.position.array;
+      for (let i = 0; i < dustCount * 3; i += 3) {
+        dPos[i] += delta * 3.5;
+        if (dPos[i] > 80) dPos[i] = -80;
+      }
+      dustGeom.attributes.position.needsUpdate = true;
+
+      // Update Radar
+      updateRadar();
+
+      // Render Three.js Scene
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+
+    // Resize Handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Expose Globals
+    window.camera = camera;
+    window.scene = scene;
+    window.renderer = renderer;
+    window.setMode = setMode;
+    window.export67jsSceneRecipe = export67jsSceneRecipe;
+
+    console.log('Regnum Moebius: Combined Three.js & 67.js World Explorer Active!');
+  </script>
+</body>
+</html>

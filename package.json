@@ -1,0 +1,11 @@
+{
+  "type": "module",
+  "dependencies": {
+    "67js": "npm:@codepawlhq/67js@^0.16.0",
+    "chess.js": "^1.4.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.16.0"
+  }
+}

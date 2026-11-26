@@ -1,0 +1,335 @@
+[626] clickable: :root { font-family: 'Google Sans', 'Google Sans Text', sans-serif; --font-inter: 'Google Sans', sans-serif; --font-geis | None
+[627] link: Google Flow Music | None
+[628] button: Search | None
+[629] button: Close sidebar | None
+[630] link: New session | None
+[631] button: New session | None
+[632] link: Songs | None
+[633] button: Songs | None
+[634] link: Expand Playlists | None
+[635] button: Expand Playlists | None
+[636] link: Spaces | None
+[637] button: Spaces | None
+[638] link: Music videos | None
+[639] button: Music videos | None
+[640] link: Expand Projects | None
+[641] button: Expand Projects | None
+[642] link: Profile | None
+[643] button: Profile | None
+[644] link: Turntable | None
+[645] button: Turntable | None
+[646] button: Durga Bhajan Variations | None
+[647] button: Navratri Jagran Festive Flip | None
+[648] button: Last Saturday at 3:35 PM | None
+[649] button: Navratri Bhajan Instrumental | None
+[650] button: Navratri Bhajan Track | None
+[651] button: Devotional Folk Track | None
+[652] button: Product Launch Underscore | None
+[653] button: 10/30/2026 | None
+[654] button: 10/30/2026 | None
+[655] button: 10/30/2026 | None
+[656] button: Indian Tech Demo | None
+[657] button: Punjabi Sufi Folk-Pop | None
+[658] button: Animation Foley Track | None
+[659] button: 10/25/2026 | None
+[660] button: Music Video Project | None
+[661] button: Music Video Concept | None
+[662] button: Minimalist Cinematic Score | None
+[663] button: Bansuri Om Meditation | None
+[664] button: Hanuman Chalisa Anthem | None
+[665] button: Interactive Music Space | None
+[666] button: Settings menu | None
+[667] button: 5 | None
+[668] button: Invite | None
+[669] button: Open compose panel | None
+[670] textbox: Chat message | None
+[671] button: Add audio or image | None
+[672] button: Chat settings | None
+[673] button: Voice mode | None
+[674] button: Send message | None
+[675] link: All Songs | None
+[676] button: Play preview | None
+[677] button: Download song | None
+[678] link: Bansuri Intro Edit | None
+[679] link: Jump back in | None
+[680] button: Play preview | None
+[681] button: Download song | None
+[682] link: Full Studio Devotional Production | None
+[683] link: Jump back in | None
+[684] button: Play preview | None
+[685] button: Download song | None
+[686] link: Acoustic Fusion Cover | None
+[687] link: Jump back in | None
+[688] button: Play preview | None
+[689] button: Download song | None
+[690] link: High-Energy Studio Arrangement | None
+[691] link: Jump back in | None
+[692] button: Play preview | None
+[693] button: Download song | None
+[694] link: Acoustic Devotional Cover | None
+[695] link: Jump back in | None
+[696] button: Remix a track Remix a track | None
+[697] button: Write lyrics Write lyrics | None
+[698] button: Make video Make video | None
+[699] button: Create plugin Create plugin | None
+[700] button: Split stems Split stems | None
+[701] button: Songs | None
+[702] button: Playlists | None
+[703] button: Videos | None
+[704] button: Spaces | None
+[705] button: Featured | None
+[706] button: Learn about Featured content and submit yours | None
+[707] button: Grid | None
+[708] button: List | None
+[709] button: Play Viento Frío | None
+[710] button: Like Viento Frío | None
+[711] button: More options for Viento Frío | None
+[712] link: Viento Frío | None
+[713] button: Latin Hip-Hop, Salsa-Boom Bap, East Coast 90s Hip-Hop, dark atmospheric mood, muted montuno salsa piano loop, distant muted brass stabs, heavy gritty vinyl dru… | None
+[714] link: https://storage.googleapis.com/producer-app-public/user-metadata/038f9e75-93f0-49cf-8ee9-24ebb5d2fcb5/profile.jpg DrBeat007 | None
+[715] button: Play Nothing left to say | None
+[716] button: Like Nothing left to say | None
+[717] button: More options for Nothing left to say | None
+[718] link: Nothing left to say | None
+[719] button: [0:00–0:40] * Production: Brittle, slacker-garage opening in a swinging 6/8 meter, tuned down a half-step. A raw acoustic guitar plucks a cascading arpeggio wi… | None
+[720] link: https://storage.googleapis.com/producer-app-public/user-metadata/79fb912d-c9ed-4c22-8ab0-976acc81a222/profile.jpg SplusT | None
+[721] button: Play DESCE SEM PUDOR | None
+[722] button: Like DESCE SEM PUDOR | None
+[723] button: More options for DESCE SEM PUDOR | None
+[724] link: DESCE SEM PUDOR | None
+[725] button: brazilian montagem, automotivo edit, viral anime edit audio. dark melancholic tone, emotional minor key, dramatic minor scale mood, sad anime OST emotion, intr… | None
+[726] link: https://storage.googleapis.com/producer-app-public/user-metadata/6271fa8b-d71a-49e8-b581-15bf5d756331/profile.jpg igmn | None
+[727] button: Play The Eye of the Storm | None
+[728] button: Like The Eye of the Storm | None
+[729] button: More options for The Eye of the Storm | None
+[730] link: The Eye of the Storm | None
+[731] button: [0:00–0:15] Production: Immediate, commanding jazz-soul entrance at approximately 118 BPM. A dirty upright-bass ostinato begins alone for one bar, then dry dru… | None
+[732] link: https://storage.googleapis.com/producer-app-public/user-metadata/9aacf9cf-395c-46b9-8cca-ec26cb32a6fe/profile.jpg Francesca | None
+[733] button: Play Better in black | None
+[734] button: Like Better in black | None
+[735] button: More options for Better in black | None
+[736] link: Better in black | None
+[737] button: Experimental flamenco pop with ambient reggaetón influences, dark and minimalist production, slow tempo (~70–80 BPM), deep sub-bass, sparse dembow-inspired per… | None
+[738] link: https://storage.googleapis.com/producer-app-public/user-metadata/993e5961-4692-4cd3-be5a-f2218fa17fa9/profile.jpg Call_Lex | None
+[739] button: Play a lifetime | None
+[740] button: Like a lifetime | None
+[741] button: More options for a lifetime | None
+[742] link: a lifetime | None
+[743] button: indie female singer songwriter | None
+[744] link: https://storage.googleapis.com/producer-app-public/user-metadata/d9b229a4-b84b-42f5-b03a-f2e20b4871e4/profile.jpg fyord | None
+[745] button: Play Mended Lines 結び直した線 | None
+[746] button: Like Mended Lines 結び直した線 | None
+[747] button: More options for Mended Lines 結び直した線 | None
+[748] link: Mended Lines 結び直した線 | None
+[749] button: J-Pop ballad, soft rock pop ballad, gentle acoustic guitar strumming, tender expressive piano, soft soaring string section, cute emotive female vocals, breathy… | None
+[750] link: https://storage.googleapis.com/producer-app-public/user-metadata/023049d2-9388-4a91-962a-59e6b64d5d1d/profile.jpg 8e88 | None
+[751] button: Play …DD2:REVIVAL… | None
+[752] button: Like …DD2:REVIVAL… | None
+[753] button: More options for …DD2:REVIVAL… | None
+[754] link: …DD2:REVIVAL… | None
+[755] button: 16-bit SNES style arcade chiptune beat, fast tempo beat-em-up action music, metallic industrial pipe clanks, aggressive chainsaw synth textures, gritty 8-bit F… | None
+[756] link: https://storage.googleapis.com/producer-app-public/user-metadata/51643acf-72bb-46b0-a6b4-fd5dbc789f74/profile.jpg scuti0 | None
+[757] button: Play Press 5 | None
+[758] button: Like Press 5 | None
+[759] button: More options for Press 5 | None
+[760] link: Press 5 | None
+[761] button: just send it: soul, dùndún, trap, vocal samples, sidechain, 90 bpm | None
+[762] link: https://storage.googleapis.com/producer-app-public/user-metadata/3ecfbdce-67c4-47fe-b2a6-5af80588c791/profile.jpg cob | None
+[763] button: Play ຮອຍຮັກ (Trace of You) | None
+[764] button: Like ຮອຍຮັກ (Trace of You) | None
+[765] button: More options for ຮອຍຮັກ (Trace of You) | None
+[766] link: ຮອຍຮັກ (Trace of You) | None
+[767] button: Lo-Fi R&B, Isan Indie Pop ballad, 78 BPM, melancholic pentatonic acoustic fingerpicking, subtle ambient phin riff accents, warm sub-bass, soft unquantized viny… | None
+[768] link: https://storage.googleapis.com/producer-app-public/user-metadata/023049d2-9388-4a91-962a-59e6b64d5d1d/profile.jpg 8e88 | None
+[769] button: Play Raaz | None
+[770] button: Like Raaz | None
+[771] button: More options for Raaz | None
+[772] link: Raaz | None
+[773] button: hindi singer songwriter, male indie - delicate, acoustic guitar, light percussion, strings | None
+[774] link: https://storage.googleapis.com/producer-app-public/user-metadata/540ea603-8cc6-42c9-94cb-4e98737adbbc/profile.jpg ashna10 | None
+[775] button: Play cheat code | None
+[776] button: Like cheat code | None
+[777] button: More options for cheat code | None
+[778] link: cheat code | None
+[779] button: h!p h0p, highly repetitive vintage jazzstep 90s /\\/\\/\\/\\/\\/\\/\\/\\/\\ UKG, electronic DANCEJAZZ, electronica, hyper-funk, superspeed plus syncopation, vocal chops… | None
+[780] link: https://storage.googleapis.com/producer-app-public/user-metadata/da16e626-4e91-49f6-9148-d6aaca1c598e/profile.jpg haightstreetcds | None
+[781] button: Play ☆ Galaxy Core ☆ (new ver.) | None
+[782] button: Like ☆ Galaxy Core ☆ (new ver.) | None
+[783] button: More options for ☆ Galaxy Core ☆ (new ver.) | None
+[784] link: ☆ Galaxy Core ☆ (new ver.) | None
+[785] button: { \"title\": \"Galaxy Core\", \"bpm\": 132, \"key\": \"E Lydian with Mixolydian colors\", \"tuning_reference\": \"528Hz solfeggio-inspired tonal focus\", \"genre\": \"ethereal … | None
+[786] link: https://storage.googleapis.com/producer-app-public/user-metadata/51643acf-72bb-46b0-a6b4-fd5dbc789f74/profile.jpg scuti0 | None
+[787] button: Play Feels Like Sympathy | None
+[788] button: Like Feels Like Sympathy | None
+[789] button: More options for Feels Like Sympathy | None
+[790] link: Feels Like Sympathy | None
+[791] button: nu-disco, funk pop, electropop, hyperpop, electronica, funk bass, electric guitar, female vocal, 95 bpm | None
+[792] link: https://storage.googleapis.com/producer-app-public/user-metadata/3ecfbdce-67c4-47fe-b2a6-5af80588c791/profile.jpg cob | None
+[793] button: Play De Volta | None
+[794] button: Like De Volta | None
+[795] button: More options for De Volta | None
+[796] link: De Volta | None
+[797] button: Full 3-minute Bossa-Trip-Hop track with a heavy 82 BPM MPC-swung drum groove and UK electronic/glitch design | None
+[798] link: https://storage.googleapis.com/producer-app-public/user-metadata/20a605dd-b040-4518-bbae-deb078b6b486/profile.jpg mylenweard | None
+[799] button: Play Push it Good | None
+[800] button: Like Push it Good | None
+[801] button: More options for Push it Good | None
+[802] link: Push it Good | None
+[803] button: 134 BPM, Key: D minor, polyphonic vocal tapestry, dense layered harmonies, interlocking male and female vocal stacks, tribal deep dubstep, swung UK garage brea… | None
+[804] link: https://storage.googleapis.com/producer-app-public/user-metadata/3a6b18f9-d757-4bec-8bbd-3ba10d80618e/profile.jpg Overdog | None
+[805] button: Play Dead Weight | None
+[806] button: Like Dead Weight | None
+[807] button: More options for Dead Weight | None
+[808] link: Dead Weight | None
+[809] button: Industrial metal, cyber metal, dance metal, heavy aggressive synth, pounding electronic beats, driving guitar riffs, female harsh vocals, female screaming, mel… | None
+[810] link: https://storage.googleapis.com/producer-app-public/user-metadata/cddeaa26-3072-4ab1-928b-fde8ccee7a93/profile.jpg ZhekaZloy | None
+[811] button: Play getting started | None
+[812] button: Like getting started | None
+[813] button: More options for getting started | None
+[814] link: getting started | None
+[815] button: neosoul, rnb, deep male baritone vocal, groovy pocket, chill, slow sensual, rhodes keys | None
+[816] link: https://storage.googleapis.com/producer-app-public/user-metadata/4f494fe8-b534-4440-a481-8db2e53699ae/profile.jpg rnbsoulgod | None
+[817] button: Play voy liderando | None
+[818] button: Like voy liderando | None
+[819] button: More options for voy liderando | None
+[820] link: voy liderando | None
+[821] button: Reggaeton, Dembow, Neoperreo with distorted synthesizers, lo-fi aesthetics, Chilean vocal style, female empowerment | None
+[822] link: /default-profile-images/00.png SonicMyr | None
+[823] button: Play PARIYA | None
+[824] button: Like PARIYA | None
+[825] button: More options for PARIYA | None
+[826] link: PARIYA | None
+[827] button: smooth Punjabi trap, chilled hip hop beat, subtle reverb, confident male vocals, crisp percussion | None
+[828] link: https://storage.googleapis.com/producer-app-public/user-metadata/6eed7448-ba12-41eb-a514-fd1d03485dad/profile.jpg MuhammadSherozeKhan | None
+[829] button: Play Assouf | None
+[830] button: Like Assouf | None
+[831] button: More options for Assouf | None
+[832] link: Assouf | None
+[833] button: Tuareg Desert Blues | None
+[834] link: https://storage.googleapis.com/producer-app-public/user-metadata/65811e8d-9a07-4b46-b3d4-d831d3b8a9fa/profile.jpg god | None
+[835] button: Play anyway bye | None
+[836] button: Like anyway bye | None
+[837] button: More options for anyway bye | None
+[838] link: anyway bye | None
+[839] button: vocal chops, trap, funk, trap, funk, twang, heavy twang, claps on 1 and 3, 5/4 time, upright bass, ascend to a higher plane | None
+[840] link: https://storage.googleapis.com/producer-app-public/user-metadata/14550abb-4ccb-4196-94c6-d6848587bc1f/profile.jpg greyplains | None
+[841] button: Play toodles! | None
+[842] button: Like toodles! | None
+[843] button: More options for toodles! | None
+[844] link: toodles! | None
+[845] button: acoustic hyper jazzstep, repetitive stutter electro-acoustic hyper-funk electronica, 145bpm superspeed banger, instrumental, no lyrics, vocal chops, glitch hop… | None
+[846] link: https://storage.googleapis.com/producer-app-public/user-metadata/14550abb-4ccb-4196-94c6-d6848587bc1f/profile.jpg greyplains | None
+[847] button: Play nao tem hora | None
+[848] button: Like nao tem hora | None
+[849] button: More options for nao tem hora | None
+[850] link: nao tem hora | None
+[851] button: Brazilian funk carioca 130–135 BPM rhythm | None
+[852] link: https://storage.googleapis.com/producer-app-public/user-metadata/45055459-1f7d-4b7e-8e94-597b5d948e98/profile.jpg songsthatbang | None
+[853] button: Play We're On a Loop Now, Baby | None
+[854] button: Like We're On a Loop Now, Baby | None
+[855] button: More options for We're On a Loop Now, Baby | None
+[856] link: We're On a Loop Now, Baby | None
+[857] button: big beat, electropop, female funk pop, glitch hop, female vocal, 95 bpm | None
+[858] link: https://storage.googleapis.com/producer-app-public/user-metadata/45055459-1f7d-4b7e-8e94-597b5d948e98/profile.jpg songsthatbang | None
+[859] button: Play Kurogane Awakening【黒鉄の覚醒】(Extended - Tetsu No Chi) | None
+[860] button: Like Kurogane Awakening【黒鉄の覚醒】(Extended - Tetsu No Chi) | None
+[861] button: More options for Kurogane Awakening【黒鉄の覚醒】(Extended - Tetsu No Chi) | None
+[862] link: Kurogane Awakening【黒鉄の覚醒】(Extended - Tetsu No Chi) | None
+[863] button: cyber-pagan metal, industrial folk metal, traditional japanese folk fusion, heavy industrial synths, aggressive rhythm guitars, hurdy-gurdy, taiko drums, shami… | None
+[864] link: https://storage.googleapis.com/producer-app-public/user-metadata/cddeaa26-3072-4ab1-928b-fde8ccee7a93/profile.jpg ZhekaZloy | None
+[865] button: Play THE RIVER'S DEBT | None
+[866] button: Like THE RIVER'S DEBT | None
+[867] button: More options for THE RIVER'S DEBT | None
+[868] link: THE RIVER'S DEBT | None
+[869] button: r&b, booming deep baritone male vocals, gravelly grit, baritone male singer, low frequency resonance, gritty deep blues, New Orleans R&B, slide guitar, 60 bpm | None
+[870] link: https://storage.googleapis.com/producer-app-public/user-metadata/82e8ad8e-001e-4c27-a747-7af41b8ee0d0/profile.jpg kendall | None
+[871] button: Play Leave it clean | None
+[872] button: Like Leave it clean | None
+[873] button: More options for Leave it clean | None
+[874] link: Leave it clean | None
+[875] button: [0:00–0:18] Production: live. The track explodes in immediately with bright, tightly muted jangly guitars playing a punchy, angular riff. A melodic picked bass… | None
+[876] link: https://storage.googleapis.com/producer-app-public/user-metadata/79fb912d-c9ed-4c22-8ab0-976acc81a222/profile.jpg SplusT | None
+[877] button: Play respira | None
+[878] button: Like respira | None
+[879] button: More options for respira | None
+[880] link: respira | None
+[881] button: intimate, breezy bossa nova | None
+[882] link: https://storage.googleapis.com/producer-app-public/user-metadata/d9b229a4-b84b-42f5-b03a-f2e20b4871e4/profile.jpg fyord | None
+[883] button: Play hasta que salga el sol | None
+[884] button: Like hasta que salga el sol | None
+[885] button: More options for hasta que salga el sol | None
+[886] link: hasta que salga el sol | None
+[887] button: upbeat and energizing Spanish dance pop and reggaeton track | None
+[888] link: https://storage.googleapis.com/producer-app-public/user-metadata/45055459-1f7d-4b7e-8e94-597b5d948e98/profile.jpg songsthatbang | None
+[889] button: Play flicker | None
+[890] button: Like flicker | None
+[891] button: More options for flicker | None
+[892] link: flicker | None
+[893] button: glitchy electronica, female voice, percussive, vocal chops | None
+[894] link: https://storage.googleapis.com/producer-app-public/user-metadata/540ea603-8cc6-42c9-94cb-4e98737adbbc/profile.jpg ashna10 | None
+[895] button: Play high tide | None
+[896] button: Like high tide | None
+[897] button: More options for high tide | None
+[898] link: high tide | None
+[899] button: electronica, electropop, big beat, glitch hop, 90 bpm | None
+[900] link: https://storage.googleapis.com/producer-app-public/user-metadata/3ecfbdce-67c4-47fe-b2a6-5af80588c791/profile.jpg cob | None
+[901] button: Play New Orleans Pride | None
+[902] button: Like New Orleans Pride | None
+[903] button: More options for New Orleans Pride | None
+[904] link: New Orleans Pride | None
+[905] button: New Orleans brass band meets 90s boom-bap | None
+[906] link: https://storage.googleapis.com/producer-app-public/user-metadata/82e8ad8e-001e-4c27-a747-7af41b8ee0d0/profile.jpg kendall | None
+[907] button: Play Funk Attack! | None
+[908] button: Like Funk Attack! | None
+[909] button: More options for Funk Attack! | None
+[910] link: Funk Attack! | None
+[911] button: Funk Attack! | None
+[912] link: https://storage.googleapis.com/producer-app-public/user-metadata/efe22ebf-4ebe-4f79-8819-28a24117746f/profile.jpg chipotle | None
+[913] button: Play bright future | None
+[914] button: Like bright future | None
+[915] button: More options for bright future | None
+[916] link: bright future | None
+[917] button: soul-sample drill production, deep sliding 808 sub-bass, rapid triplet hi-hat rolls, and crisp \"brick-clack\" snares | None
+[918] link: https://storage.googleapis.com/producer-app-public/user-metadata/20a605dd-b040-4518-bbae-deb078b6b486/profile.jpg mylenweard | None
+[919] button: Play pas de promesses | None
+[920] button: Like pas de promesses | None
+[921] button: More options for pas de promesses | None
+[922] link: pas de promesses | None
+[923] button: Stylish French alternative pop with warm analog synths, a groovy rounded bassline, soft funk guitar, and airy disco-tinged drums. 110 BPM, B minor. Breathy, el… | None
+[924] link: https://storage.googleapis.com/producer-app-public/user-metadata/14550abb-4ccb-4196-94c6-d6848587bc1f/profile.jpg greyplains | None
+[925] button: Play ● tinymoon ● | None
+[926] button: Like ● tinymoon ● | None
+[927] button: More options for ● tinymoon ● | None
+[928] link: ● tinymoon ● | None
+[929] button: Audio effects | None
+[930] link: https://storage.googleapis.com/producer-app-public/user-metadata/51643acf-72bb-46b0-a6b4-fd5dbc789f74/profile.jpg scuti0 | None
+[931] button: Play Wait For Tomorrow | None
+[932] button: Like Wait For Tomorrow | None
+[933] button: More options for Wait For Tomorrow | None
+[934] link: Wait For Tomorrow | None
+[935] button: Avant-garde experimental electronic, outer space IDM, eerie futurism, glitch, lush chamber strings, breathy female vocal, acoustic timbre, microtonal vocalizat… | None
+[936] link: https://storage.googleapis.com/producer-app-public/user-metadata/d70460ca-1379-49d3-b2dd-25c53ef63a5e/profile.jpg ADEPTA | None
+[937] button: Play island moon | None
+[938] button: Like island moon | None
+[939] button: More options for island moon | None
+[940] link: island moon | None
+[941] button: Afro-pop jazz fusion over Caribbean grooves: syncopated calypso percussion, steel pan accents, warm horn section, melodic walking bassline, jazzy seventh chord… | None
+[942] link: https://storage.googleapis.com/producer-app-public/user-metadata/efe22ebf-4ebe-4f79-8819-28a24117746f/profile.jpg chipotle | None
+[943] button: Play Last Dance | None
+[944] button: Like Last Dance | None
+[945] button: More options for Last Dance | None
+[946] link: Last Dance | None
+[947] button: Contemporary R&B, atmospheric alternative R&B, lo-fi neo-soul, murky 808 sub bass, pitched vocal chop harmonies, warm Fender Rhodes, muffled trap drums, heavy … | None
+[948] link: https://storage.googleapis.com/producer-app-public/user-metadata/540ea603-8cc6-42c9-94cb-4e98737adbbc/profile.jpg ashna10 | None
+[949] link: Bansuri Intro Edit | None
+[950] button: Like Bansuri Intro Edit | None
+[951] button: Dislike Bansuri Intro Edit | None
+[952] button: More options for Bansuri Intro Edit | None
+[953] button: Play previous track | None
+[954] button: Play Bansuri Intro Edit | None
+[955] button: Play next track | None
+[956] button: Enable shuffle | None
+[957] button: Enable repeat | None
+[958] button: Open player queue | None
+[959] button: Adjust volume | None
+[960] button: Full screen | None

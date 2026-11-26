@@ -1,0 +1,324 @@
+{
+ "metric": "FLIP (LDR), mean error, lower is better",
+ "blenderVersion": "5.2.2 LTS",
+ "seconds": {
+  "brick-flat": {
+   "cycles": 3.9,
+   "eevee": 0.9
+  },
+  "brick-graph": {
+   "cycles": 4.3,
+   "eevee": 0.3
+  },
+  "brick-room": {
+   "cycles": 8.6,
+   "eevee": 0.3
+  },
+  "brushed-film": {
+   "cycles": 4.3,
+   "eevee": 0.3
+  },
+  "car-paint": {
+   "cycles": 4.2,
+   "eevee": 0.3
+  },
+  "character": {
+   "cycles": 4.1,
+   "eevee": 0.3
+  },
+  "dark-shaft": {
+   "cycles": 13.7,
+   "eevee": 0.8
+  },
+  "fog": {
+   "cycles": 14.5,
+   "eevee": 0.9
+  },
+  "fog-room": {
+   "cycles": 14.5,
+   "eevee": 0.9
+  },
+  "fog-valley": {
+   "cycles": 12.4,
+   "eevee": 0.8
+  },
+  "foliage": {
+   "cycles": 5,
+   "eevee": 0.4
+  },
+  "glass": {
+   "cycles": 4.9,
+   "eevee": 0.3
+  },
+  "light-linking": {
+   "cycles": 2.9,
+   "eevee": 0.3
+  },
+  "lit-interior": {
+   "cycles": 8.5,
+   "eevee": 0.4
+  },
+  "long-street": {
+   "cycles": 3.7,
+   "eevee": 0.3
+  },
+  "material-spheres": {
+   "cycles": 5.1,
+   "eevee": 0.3
+  },
+  "megacity-dusk": {
+   "cycles": 9.3,
+   "eevee": 0.7
+  },
+  "metal": {
+   "cycles": 4.4,
+   "eevee": 0.3
+  },
+  "metal-room": {
+   "cycles": 9,
+   "eevee": 0.3
+  },
+  "mountain-valley": {
+   "cycles": 15.5,
+   "eevee": 11.3
+  },
+  "outdoor-hdri": {
+   "cycles": 3.7,
+   "eevee": 0.3
+  },
+  "spot-area": {
+   "cycles": 3.4,
+   "eevee": 0.3
+  },
+  "subsurface": {
+   "cycles": 5.8,
+   "eevee": 0.3
+  },
+  "subsurface-off": {
+   "cycles": 4.2,
+   "eevee": 0.9
+  },
+  "temple-hall": {
+   "cycles": 16,
+   "eevee": 0.8
+  }
+ },
+ "graphics": {
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002487) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "cpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "scores": {
+  "brick-flat": {
+   "gpu-vs-cycles": 0.0547,
+   "gpu-vs-eevee": 0.0941,
+   "cpu-vs-cycles": 0.0543,
+   "cpu-vs-eevee": 0.0933,
+   "eevee-vs-cycles": 0.1129,
+   "gpu-vs-cpu": 0.0065
+  },
+  "brick-graph": {
+   "gpu-vs-cycles": 0.0933,
+   "gpu-vs-eevee": 0.0994,
+   "cpu-vs-cycles": 0.093,
+   "cpu-vs-eevee": 0.0987,
+   "eevee-vs-cycles": 0.1249,
+   "gpu-vs-cpu": 0.0099
+  },
+  "brick-room": {
+   "gpu-vs-cycles": 0.5096,
+   "gpu-vs-eevee": 0.0711,
+   "cpu-vs-cycles": 0.509,
+   "cpu-vs-eevee": 0.0715,
+   "eevee-vs-cycles": 0.5021,
+   "gpu-vs-cpu": 0.0071
+  },
+  "brushed-film": {
+   "gpu-vs-cycles": 0.1019,
+   "gpu-vs-eevee": 0.0813,
+   "cpu-vs-cycles": 0.1017,
+   "cpu-vs-eevee": 0.0801,
+   "eevee-vs-cycles": 0.1015,
+   "gpu-vs-cpu": 0.0064
+  },
+  "car-paint": {
+   "gpu-vs-cycles": 0.0978,
+   "gpu-vs-eevee": 0.0636,
+   "cpu-vs-cycles": 0.0975,
+   "cpu-vs-eevee": 0.0627,
+   "eevee-vs-cycles": 0.0869,
+   "gpu-vs-cpu": 0.0061
+  },
+  "character": {
+   "gpu-vs-cycles": 0.0567,
+   "gpu-vs-eevee": 0.0626,
+   "cpu-vs-cycles": 0.0565,
+   "cpu-vs-eevee": 0.0616,
+   "eevee-vs-cycles": 0.0657,
+   "gpu-vs-cpu": 0.006
+  },
+  "dark-shaft": {
+   "gpu-vs-cycles": 0.0576,
+   "gpu-vs-eevee": 0.2662,
+   "cpu-vs-cycles": 0.0575,
+   "cpu-vs-eevee": 0.266,
+   "eevee-vs-cycles": 0.2658,
+   "gpu-vs-cpu": 0.0031,
+   "region-pixels": 0.0989,
+   "region-gpu-vs-cycles": 0.1295,
+   "region-gpu-vs-eevee": 0.2575,
+   "region-eevee-vs-cycles": 0.2648
+  },
+  "fog": {
+   "gpu-vs-cycles": 0.2021,
+   "gpu-vs-eevee": 0.1334,
+   "cpu-vs-cycles": 0.2017,
+   "cpu-vs-eevee": 0.1338,
+   "eevee-vs-cycles": 0.2677,
+   "gpu-vs-cpu": 0.0087
+  },
+  "fog-room": {
+   "gpu-vs-cycles": 0.1036,
+   "gpu-vs-eevee": 0.3638,
+   "cpu-vs-cycles": 0.1036,
+   "cpu-vs-eevee": 0.3633,
+   "eevee-vs-cycles": 0.3736,
+   "gpu-vs-cpu": 0.0065,
+   "region-pixels": 0.2428,
+   "region-gpu-vs-cycles": 0.1614,
+   "region-gpu-vs-eevee": 0.3273,
+   "region-eevee-vs-cycles": 0.3148
+  },
+  "fog-valley": {
+   "gpu-vs-cycles": 0.1791,
+   "gpu-vs-eevee": 0.1571,
+   "cpu-vs-cycles": 0.1794,
+   "cpu-vs-eevee": 0.1576,
+   "eevee-vs-cycles": 0.196,
+   "gpu-vs-cpu": 0.0114
+  },
+  "foliage": {
+   "gpu-vs-cycles": 0.0838,
+   "gpu-vs-eevee": 0.0613,
+   "cpu-vs-cycles": 0.0833,
+   "cpu-vs-eevee": 0.0594,
+   "eevee-vs-cycles": 0.0924,
+   "gpu-vs-cpu": 0.0097
+  },
+  "glass": {
+   "gpu-vs-cycles": 0.0913,
+   "gpu-vs-eevee": 0.1082,
+   "cpu-vs-cycles": 0.0908,
+   "cpu-vs-eevee": 0.1082,
+   "eevee-vs-cycles": 0.1056,
+   "gpu-vs-cpu": 0.0074
+  },
+  "light-linking": {
+   "gpu-vs-cycles": 0.0993,
+   "gpu-vs-eevee": 0.1111,
+   "cpu-vs-cycles": 0.0988,
+   "cpu-vs-eevee": 0.1116,
+   "eevee-vs-cycles": 0.1574,
+   "gpu-vs-cpu": 0.0027
+  },
+  "lit-interior": {
+   "gpu-vs-cycles": 0.505,
+   "gpu-vs-eevee": 0.0927,
+   "cpu-vs-cycles": 0.5046,
+   "cpu-vs-eevee": 0.0933,
+   "eevee-vs-cycles": 0.5159,
+   "gpu-vs-cpu": 0.0062
+  },
+  "long-street": {
+   "gpu-vs-cycles": 0.1121,
+   "gpu-vs-eevee": 0.1146,
+   "cpu-vs-cycles": 0.1125,
+   "cpu-vs-eevee": 0.1147,
+   "eevee-vs-cycles": 0.099,
+   "gpu-vs-cpu": 0.0083
+  },
+  "material-spheres": {
+   "gpu-vs-cycles": 0.0954,
+   "gpu-vs-eevee": 0.0742,
+   "cpu-vs-cycles": 0.0949,
+   "cpu-vs-eevee": 0.0732,
+   "eevee-vs-cycles": 0.107,
+   "gpu-vs-cpu": 0.0067
+  },
+  "megacity-dusk": {
+   "gpu-vs-cycles": 0.1601,
+   "gpu-vs-eevee": 0.0935,
+   "cpu-vs-cycles": 0.1586,
+   "cpu-vs-eevee": 0.0967,
+   "eevee-vs-cycles": 0.1532,
+   "gpu-vs-cpu": 0.028
+  },
+  "metal": {
+   "gpu-vs-cycles": 0.0944,
+   "gpu-vs-eevee": 0.0806,
+   "cpu-vs-cycles": 0.0942,
+   "cpu-vs-eevee": 0.0797,
+   "eevee-vs-cycles": 0.0944,
+   "gpu-vs-cpu": 0.0067
+  },
+  "metal-room": {
+   "gpu-vs-cycles": 0.5045,
+   "gpu-vs-eevee": 0.1123,
+   "cpu-vs-cycles": 0.5041,
+   "cpu-vs-eevee": 0.113,
+   "eevee-vs-cycles": 0.5262,
+   "gpu-vs-cpu": 0.0062
+  },
+  "mountain-valley": {
+   "gpu-vs-cycles": 0.1691,
+   "gpu-vs-eevee": 0.2613,
+   "cpu-vs-cycles": 0.1685,
+   "cpu-vs-eevee": 0.2612,
+   "eevee-vs-cycles": 0.1895,
+   "gpu-vs-cpu": 0.0114
+  },
+  "outdoor-hdri": {
+   "gpu-vs-cycles": 0.0333,
+   "gpu-vs-eevee": 0.0328,
+   "cpu-vs-cycles": 0.0328,
+   "cpu-vs-eevee": 0.0311,
+   "eevee-vs-cycles": 0.0441,
+   "gpu-vs-cpu": 0.0066
+  },
+  "spot-area": {
+   "gpu-vs-cycles": 0.1244,
+   "gpu-vs-eevee": 0.1686,
+   "cpu-vs-cycles": 0.1245,
+   "cpu-vs-eevee": 0.1689,
+   "eevee-vs-cycles": 0.1957,
+   "gpu-vs-cpu": 0.0033
+  },
+  "subsurface": {
+   "gpu-vs-cycles": 0.118,
+   "gpu-vs-eevee": 0.0885,
+   "cpu-vs-cycles": 0.1175,
+   "cpu-vs-eevee": 0.087,
+   "eevee-vs-cycles": 0.1028,
+   "gpu-vs-cpu": 0.0066
+  },
+  "subsurface-off": {
+   "gpu-vs-cycles": 0.094,
+   "gpu-vs-eevee": 0.068,
+   "cpu-vs-cycles": 0.0935,
+   "cpu-vs-eevee": 0.0665,
+   "eevee-vs-cycles": 0.0764,
+   "gpu-vs-cpu": 0.0063
+  },
+  "temple-hall": {
+   "gpu-vs-cycles": 0.0617,
+   "gpu-vs-eevee": 0.234,
+   "cpu-vs-cycles": 0.0617,
+   "cpu-vs-eevee": 0.2337,
+   "eevee-vs-cycles": 0.2345,
+   "gpu-vs-cpu": 0.0025,
+   "region-pixels": 0.0959,
+   "region-gpu-vs-cycles": 0.2363,
+   "region-gpu-vs-eevee": 0.2844,
+   "region-eevee-vs-cycles": 0.2455
+  }
+ }
+}

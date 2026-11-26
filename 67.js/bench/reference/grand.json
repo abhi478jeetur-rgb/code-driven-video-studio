@@ -1,0 +1,156 @@
+{
+ "metric": "FLIP (LDR), mean error, lower is better",
+ "blenderVersion": "5.2.2 LTS",
+ "seconds": {
+  "megacity-dusk-a": {
+   "cycles": 8.9,
+   "eevee": 42.4
+  },
+  "megacity-dusk-b": {
+   "cycles": 10.8,
+   "eevee": 27.7
+  },
+  "megacity-dusk-c": {
+   "cycles": 35.9,
+   "eevee": 26.7
+  },
+  "mountain-valley-b": {
+   "cycles": 24.5,
+   "eevee": 5.8
+  },
+  "mountain-valley-c": {
+   "cycles": 52.7,
+   "eevee": 24.7
+  },
+  "temple-hall-a": {
+   "cycles": 21.7,
+   "eevee": 2.7
+  },
+  "temple-hall-b": {
+   "cycles": 25.4,
+   "eevee": 1.6
+  },
+  "temple-hall-c": {
+   "cycles": 23.4,
+   "eevee": 2.2
+  },
+  "mountain-valley-a": {
+   "cycles": 26.3,
+   "eevee": 20
+  },
+  "megacity-dusk-blue-hour": {
+   "cycles": 7.8,
+   "eevee": 2.7
+  },
+  "mountain-valley-dawn": {
+   "cycles": 19.3,
+   "eevee": 16.9
+  },
+  "temple-hall-rose": {
+   "cycles": 34.9,
+   "eevee": 8.7
+  }
+ },
+ "graphics": {
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002487) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "cpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "scores": {
+  "megacity-dusk-a": {
+   "gpu-vs-cycles": 0.1989,
+   "gpu-vs-eevee": 0.1573,
+   "cpu-vs-cycles": 0.198,
+   "cpu-vs-eevee": 0.1574,
+   "eevee-vs-cycles": 0.1421,
+   "gpu-vs-cpu": 0.0223
+  },
+  "megacity-dusk-b": {
+   "gpu-vs-cycles": 0.1107,
+   "gpu-vs-eevee": 0.1206,
+   "cpu-vs-cycles": 0.112,
+   "cpu-vs-eevee": 0.1216,
+   "eevee-vs-cycles": 0.1078,
+   "gpu-vs-cpu": 0.0369
+  },
+  "megacity-dusk-c": {
+   "gpu-vs-cycles": 0.1192,
+   "gpu-vs-eevee": 0.0648,
+   "cpu-vs-cycles": 0.1124,
+   "cpu-vs-eevee": 0.0642,
+   "eevee-vs-cycles": 0.0996,
+   "gpu-vs-cpu": 0.0424
+  },
+  "mountain-valley-a": {
+   "gpu-vs-cycles": 0.1653,
+   "gpu-vs-eevee": 0.2373,
+   "cpu-vs-cycles": 0.1653,
+   "cpu-vs-eevee": 0.2371,
+   "eevee-vs-cycles": 0.176,
+   "gpu-vs-cpu": 0.0092
+  },
+  "mountain-valley-b": {
+   "gpu-vs-cycles": 0.2019,
+   "gpu-vs-eevee": 0.2567,
+   "cpu-vs-cycles": 0.202,
+   "cpu-vs-eevee": 0.2567,
+   "eevee-vs-cycles": 0.1306,
+   "gpu-vs-cpu": 0.0164
+  },
+  "mountain-valley-c": {
+   "gpu-vs-cycles": 0.1775,
+   "gpu-vs-eevee": 0.2182,
+   "cpu-vs-cycles": 0.1767,
+   "cpu-vs-eevee": 0.217,
+   "eevee-vs-cycles": 0.1522,
+   "gpu-vs-cpu": 0.0154
+  },
+  "temple-hall-a": {
+   "gpu-vs-cycles": 0.159,
+   "gpu-vs-eevee": 0.5332,
+   "cpu-vs-cycles": 0.1592,
+   "cpu-vs-eevee": 0.5329,
+   "eevee-vs-cycles": 0.4989,
+   "gpu-vs-cpu": 0.0063
+  },
+  "temple-hall-b": {
+   "gpu-vs-cycles": 0.1468,
+   "gpu-vs-eevee": 0.4644,
+   "cpu-vs-cycles": 0.147,
+   "cpu-vs-eevee": 0.464,
+   "eevee-vs-cycles": 0.4746,
+   "gpu-vs-cpu": 0.0046
+  },
+  "temple-hall-c": {
+   "gpu-vs-cycles": 0.1116,
+   "gpu-vs-eevee": 0.3719,
+   "cpu-vs-cycles": 0.1118,
+   "cpu-vs-eevee": 0.3717,
+   "eevee-vs-cycles": 0.3991,
+   "gpu-vs-cpu": 0.0022
+  },
+  "megacity-dusk-blue-hour": {
+   "gpu-vs-cycles": 0.1128,
+   "gpu-vs-eevee": 0.1081,
+   "cpu-vs-cycles": 0.1132,
+   "cpu-vs-eevee": 0.1064,
+   "eevee-vs-cycles": 0.0688,
+   "gpu-vs-cpu": 0.0126
+  },
+  "mountain-valley-dawn": {
+   "gpu-vs-cycles": 0.2008,
+   "gpu-vs-eevee": 0.372,
+   "cpu-vs-cycles": 0.2008,
+   "cpu-vs-eevee": 0.3708,
+   "eevee-vs-cycles": 0.3039,
+   "gpu-vs-cpu": 0.0146
+  },
+  "temple-hall-rose": {
+   "gpu-vs-cycles": 0.5652,
+   "gpu-vs-eevee": 0.5727,
+   "cpu-vs-cycles": 0.5656,
+   "cpu-vs-eevee": 0.5724,
+   "eevee-vs-cycles": 0.8878,
+   "gpu-vs-cpu": 0.0072
+  }
+ }
+}

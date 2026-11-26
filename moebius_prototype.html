@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Moebius / Sable Aesthetic - Three.js Cel-Shaded Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; user-select: none; }
+    body { background: #d0c8d8; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; color: #1c1524; }
+    #canvas-container { position: absolute; inset: 0; width: 100vw; height: 100vh; }
+    canvas#webgl { width: 100%; height: 100%; display: block; }
+
+    /* Top HUD */
+    #top-bar {
+      position: absolute; top: 18px; left: 24px; right: 24px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      pointer-events: none; z-index: 20;
+    }
+    .hud-card {
+      background: rgba(253, 251, 247, 0.92); backdrop-filter: blur(12px);
+      border: 1.5px solid #22172b; border-radius: 12px;
+      padding: 12px 20px; box-shadow: 4px 4px 0px #22172b;
+      pointer-events: auto;
+    }
+    .title-row {
+      font-size: 15px; font-weight: 900; letter-spacing: 2px;
+      text-transform: uppercase; color: #22172b; display: flex; align-items: center; gap: 8px;
+    }
+    .badge {
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px;
+      background: #e25c38; color: #fff; letter-spacing: 1px;
+    }
+
+    /* Camera Switcher Buttons */
+    #cam-buttons { display: flex; gap: 8px; }
+    .cam-btn {
+      background: #fdfbf7; border: 1.5px solid #22172b; color: #22172b;
+      padding: 7px 14px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; box-shadow: 2px 2px 0px #22172b; transition: all 0.15s;
+    }
+    .cam-btn:hover, .cam-btn.active {
+      background: #e25c38; color: #fff; transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #22172b;
+    }
+
+    /* Controls Overlay */
+    #controls-hint {
+      position: absolute; bottom: 20px; left: 24px; z-index: 20;
+      display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    }
+    .hint-chip {
+      background: rgba(253, 251, 247, 0.92); border: 1.5px solid #22172b;
+      border-radius: 8px; padding: 6px 14px; font-size: 11px; font-weight: 700;
+      color: #22172b; box-shadow: 2px 2px 0px #22172b; display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Shader Controls Bar */
+    #shader-options {
+      position: absolute; bottom: 20px; right: 24px; z-index: 20;
+      display: flex; gap: 8px;
+    }
+    .option-btn {
+      background: #fdfbf7; border: 1.5px solid #22172b; border-radius: 8px;
+      padding: 8px 14px; font-size: 11px; font-weight: 800; color: #22172b;
+      cursor: pointer; box-shadow: 2px 2px 0px #22172b; transition: all 0.15s;
+    }
+    .option-btn:hover { background: #fee2e2; }
+
+    /* Crosshair in 3rd Person */
+    #crosshair {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid rgba(34, 23, 43, 0.5);
+      pointer-events: none; display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="canvas-container">
+    <canvas id="webgl"></canvas>
+  </div>
+
+  <div id="crosshair"></div>
+
+  <!-- Top Bar -->
+  <div id="top-bar">
+    <div class="hud-card">
+      <div class="title-row">
+        <span>SABLE & MOEBIUS AESTHETIC</span>
+        <span class="badge">THREE.JS NPR</span>
+      </div>
+      <div style="font-size: 11px; color: #6b5b75; margin-top: 3px; font-weight: 600;">
+        Cel-Shading · Comic Ink Outlines · Pastel Dune Palette · Living Colossus
+      </div>
+    </div>
+
+    <div id="cam-buttons">
+      <button class="cam-btn active" data-cam="viaduct">[1] Overlook Viaduct (Image 2)</button>
+      <button class="cam-btn" data-cam="arch">[2] Monumental Arch (Image 1)</button>
+      <button class="cam-btn" data-cam="colossus">[3] Walking Colossus</button>
+      <button class="cam-btn" data-cam="thirdperson">[4] Third-Person Run</button>
+    </div>
+  </div>
+
+  <!-- Controls Hint -->
+  <div id="controls-hint">
+    <div class="hint-chip">🏃 <b>W / A / S / D</b> or <b>Arrow Keys</b>: Run along viaduct</div>
+    <div class="hint-chip">🖱️ <b>Mouse Drag</b>: Orbit & look around vista</div>
+    <div class="hint-chip">🔍 <b>Scroll</b>: Zoom in / out</div>
+  </div>
+
+  <!-- Shader Options -->
+  <div id="shader-options">
+    <button class="option-btn" id="btn-toggle-outline">✏️ Ink Outlines: ON</button>
+    <button class="option-btn" id="btn-toggle-colossus">🐘 Behemoth Stride: ON</button>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+    // -------------------------------------------------------------------------
+    // 1. SCENE, RENDERER & COLOR PALETTE
+    // -------------------------------------------------------------------------
+    const PALETTE = {
+      sky: '#adc7d8',           // Pale dusty periwinkle sky
+      sun: '#fff9ea',           // Warm cream sunlight
+      ambient: '#867899',       // Mauve / lavender ambient shadow fill
+      chalkWhite: '#faf6ee',    // Clean chalk white architecture
+      sandstone: '#e8a87c',     // Warm peach desert sandstone
+      cliffRed: '#b85c49',      // Deep terracotta canyon stone
+      shadowLilac: '#7a6a8c',   // Soft lavender shadows
+      suitOrange: '#e25c38',    // Character explorer suit
+      inkBlack: '#1f1629',      // Comic contour ink line
+      shrubPurple: '#56426d'    // Desert alien flora
+    };
+
+    const container = document.getElementById('canvas-container');
+    const canvas = document.getElementById('webgl');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(PALETTE.sky);
+    scene.fog = new THREE.FogExp2(PALETTE.sky, 0.0075);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.5, 800);
+    camera.position.set(-8, 7, 28);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.maxPolarAngle = Math.PI / 2 - 0.02; // don't go underground
+    controls.target.set(0, 4, 0);
+
+    // -------------------------------------------------------------------------
+    // 2. DISCRETE 4-STEP CEL SHADING TOON RAMP
+    // -------------------------------------------------------------------------
+    function createToonRampTexture() {
+      const size = 256;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = 1;
+      const ctx = c.getContext('2d');
+
+      // 4 discrete banded tones (Moebius comic book lighting)
+      const colors = ['#756685', '#9886a8', '#d6beab', '#faf5eb'];
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = colors[i];
+        ctx.fillRect((i * size) / 4, 0, size / 4, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.minFilter = THREE.NearestFilter;
+      tex.magFilter = THREE.NearestFilter;
+      return tex;
+    }
+    const toonRamp = createToonRampTexture();
+
+    // -------------------------------------------------------------------------
+    // 3. HAND-DRAWN STONE CRACK & FLAGSTONE TEXTURE
+    // -------------------------------------------------------------------------
+    function createHandDrawnFlagstoneTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      // Base warm peach sand
+      ctx.fillStyle = '#e5a57a';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      // Flagstone polygons with hand-drawn comic lines
+      ctx.strokeStyle = '#32233b';
+      ctx.lineWidth = 4;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      const grid = 6;
+      const step = 1024 / grid;
+      for (let x = 0; x < 1024; x += step) {
+        for (let y = 0; y < 1024; y += step) {
+          ctx.beginPath();
+          const ox = (Math.random() - 0.5) * 35;
+          const oy = (Math.random() - 0.5) * 35;
+          ctx.rect(x + 6 + ox, y + 6 + oy, step - 12, step - 12);
+          ctx.stroke();
+
+          // Organic crack lines
+          if (Math.random() > 0.4) {
+            ctx.beginPath();
+            ctx.moveTo(x + step * 0.3, y + step * 0.2);
+            ctx.lineTo(x + step * 0.5 + ox * 0.5, y + step * 0.6);
+            ctx.lineTo(x + step * 0.8, y + step * 0.75);
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.lineWidth = 4;
+          }
+        }
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 24);
+      return tex;
+    }
+    const flagstoneTex = createHandDrawnFlagstoneTexture();
+
+    // -------------------------------------------------------------------------
+    // 4. MATERIAL LIBRARY (MOEBIUS STYLED)
+    // -------------------------------------------------------------------------
+    const materials = {
+      // Chalk white monumental architecture
+      whiteBuilding: new THREE.MeshToonMaterial({
+        color: PALETTE.chalkWhite,
+        gradientMap: toonRamp
+      }),
+      // Terracotta canyon cliffs
+      canyonRock: new THREE.MeshToonMaterial({
+        color: PALETTE.cliffRed,
+        gradientMap: toonRamp
+      }),
+      // Flagstone bridge walkway
+      bridgePaving: new THREE.MeshToonMaterial({
+        color: PALETTE.sandstone,
+        map: flagstoneTex,
+        gradientMap: toonRamp
+      }),
+      // Stone bridge balustrade
+      bridgeWall: new THREE.MeshToonMaterial({
+        color: '#f0ece1',
+        gradientMap: toonRamp
+      }),
+      // Giant Colossus Beast skin
+      colossusSkin: new THREE.MeshToonMaterial({
+        color: '#f4ede2',
+        gradientMap: toonRamp
+      }),
+      // Fortress perched on Colossus
+      colossusFort: new THREE.MeshToonMaterial({
+        color: '#dfcfbe',
+        gradientMap: toonRamp
+      }),
+      // Crimson decorative war banners
+      crimsonBanner: new THREE.MeshToonMaterial({
+        color: '#c93b2b',
+        gradientMap: toonRamp
+      }),
+      // Dome roof
+      domeTeal: new THREE.MeshToonMaterial({
+        color: '#7ba0a3',
+        gradientMap: toonRamp
+      }),
+      // Character Suit
+      suitOrange: new THREE.MeshToonMaterial({
+        color: PALETTE.suitOrange,
+        gradientMap: toonRamp
+      }),
+      suitWhite: new THREE.MeshToonMaterial({
+        color: '#f4f0e6',
+        gradientMap: toonRamp
+      }),
+      visorDark: new THREE.MeshToonMaterial({
+        color: '#1a1824',
+        gradientMap: toonRamp
+      }),
+      // Alien Shrubs
+      shrub: new THREE.MeshToonMaterial({
+        color: PALETTE.shrubPurple,
+        gradientMap: toonRamp
+      }),
+      // Outline Material (Inverted Hull)
+      outline: new THREE.MeshBasicMaterial({
+        color: 0x1f1629,
+        side: THREE.BackSide
+      })
+    };
+
+    // Helper: Add Inverted Hull outline to any mesh
+    function attachOutline(mesh, thickness = 0.04) {
+      const outlineGeom = mesh.geometry.clone();
+      const outlineMesh = new THREE.Mesh(outlineGeom, materials.outline);
+      outlineMesh.scale.multiplyScalar(1 + thickness);
+      mesh.add(outlineMesh);
+      return mesh;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. LIGHTING RIG
+    // -------------------------------------------------------------------------
+    const hemiLight = new THREE.HemisphereLight(PALETTE.sky, PALETTE.ambient, 1.2);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(PALETTE.sun, 1.8);
+    sunLight.position.set(45, 65, 30);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 2048;
+    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.camera.near = 10;
+    sunLight.shadow.camera.far = 250;
+    sunLight.shadow.camera.left = -60;
+    sunLight.shadow.camera.right = 60;
+    sunLight.shadow.camera.top = 60;
+    sunLight.shadow.camera.bottom = -60;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
+
+    // Warm bounce light from sandstone canyon floor
+    const bounceLight = new THREE.DirectionalLight('#e8a87c', 0.6);
+    bounceLight.position.set(-20, -10, -20);
+    scene.add(bounceLight);
+
+    // -------------------------------------------------------------------------
+    // 6. ENVIRONMENT CREATION (IMAGE 1 & 2 ARCHITECTURE)
+    // -------------------------------------------------------------------------
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    // --- A. Vast Canyon Floor & Distant Mesas ---
+    const canyonFloorGeom = new THREE.PlaneGeometry(600, 600, 32, 32);
+    canyonFloorGeom.rotateX(-Math.PI / 2);
+    const canyonFloor = new THREE.Mesh(canyonFloorGeom, materials.canyonRock);
+    canyonFloor.position.y = -18;
+    canyonFloor.receiveShadow = true;
+    worldGroup.add(canyonFloor);
+
+    // Stepped Canyon Rock Cliffs
+    for (let i = 0; i < 18; i++) {
+      const angle = (i / 18) * Math.PI * 2;
+      const rad = 75 + (i % 3) * 20;
+      const rx = Math.cos(angle) * rad;
+      const rz = Math.sin(angle) * rad;
+      const rh = 12 + Math.random() * 22;
+
+      const cliff = new THREE.Mesh(
+        new THREE.CylinderGeometry(8 + Math.random() * 10, 12 + Math.random() * 12, rh, 7),
+        materials.canyonRock
+      );
+      cliff.position.set(rx, -18 + rh / 2, rz);
+      cliff.rotation.y = Math.random() * Math.PI;
+      cliff.castShadow = true;
+      cliff.receiveShadow = true;
+      attachOutline(cliff, 0.02);
+      worldGroup.add(cliff);
+    }
+
+    // --- B. The Grand Curving Viaduct / Bridge Walkway ---
+    // Curved bridge following a sweeping arc as seen in Image 2
+    const BRIDGE_LENGTH = 110;
+    const bridgeCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-14, 0, 48),
+      new THREE.Vector3(-8, 0.5, 24),
+      new THREE.Vector3(-2, 1.2, 8),
+      new THREE.Vector3(0, 1.8, -12),
+      new THREE.Vector3(0, 2.0, -32)
+    ]);
+
+    const bridgePoints = bridgeCurve.getPoints(60);
+    const viaductGroup = new THREE.Group();
+
+    // Viaduct Roadbed
+    for (let i = 0; i < bridgePoints.length - 1; i++) {
+      const p1 = bridgePoints[i];
+      const p2 = bridgePoints[i + 1];
+      const mid = p1.clone().lerp(p2, 0.5);
+      const segLen = p1.distanceTo(p2);
+      const dir = p2.clone().sub(p1).normalize();
+      const yaw = Math.atan2(dir.x, dir.z);
+
+      // Paving segment
+      const roadSeg = new THREE.Mesh(
+        new THREE.BoxGeometry(6.5, 0.8, segLen + 0.1),
+        materials.bridgePaving
+      );
+      roadSeg.position.copy(mid);
+      roadSeg.rotation.y = yaw;
+      roadSeg.receiveShadow = true;
+      viaductGroup.add(roadSeg);
+
+      // Left & Right Balustrade Wall (white stone with pillars)
+      const wallGeom = new THREE.BoxGeometry(0.5, 1.2, segLen + 0.1);
+      const wallL = new THREE.Mesh(wallGeom, materials.bridgeWall);
+      const wallR = new THREE.Mesh(wallGeom, materials.bridgeWall);
+
+      const normal = new THREE.Vector3(-dir.z, 0, dir.x);
+      wallL.position.copy(mid).addScaledVector(normal, 3.25);
+      wallL.position.y += 0.8;
+      wallL.rotation.y = yaw;
+      wallL.castShadow = true;
+      attachOutline(wallL, 0.04);
+      viaductGroup.add(wallL);
+
+      wallR.position.copy(mid).addScaledVector(normal, -3.25);
+      wallR.position.y += 0.8;
+      wallR.rotation.y = yaw;
+      wallR.castShadow = true;
+      attachOutline(wallR, 0.04);
+      viaductGroup.add(wallR);
+
+      // Viaduct Arched Support Pillars every few segments down to canyon
+      if (i % 8 === 0) {
+        const pillarH = mid.y + 18;
+        const pillar = new THREE.Mesh(
+          new THREE.BoxGeometry(4.8, pillarH, 3.2),
+          materials.canyonRock
+        );
+        pillar.position.set(mid.x, mid.y - pillarH / 2, mid.z);
+        pillar.rotation.y = yaw;
+        pillar.castShadow = true;
+        attachOutline(pillar, 0.02);
+        viaductGroup.add(pillar);
+      }
+    }
+    worldGroup.add(viaductGroup);
+
+    // --- C. Monumental Sun Arch Portal (Image 1) ---
+    const archGroup = new THREE.Group();
+    archGroup.position.set(0, 2.0, -38);
+
+    // Main Portal Piers
+    const pierL = new THREE.Mesh(new THREE.BoxGeometry(4.5, 22, 5.5), materials.whiteBuilding);
+    pierL.position.set(-8.5, 11, 0);
+    attachOutline(pierL, 0.03);
+    archGroup.add(pierL);
+
+    const pierR = new THREE.Mesh(new THREE.BoxGeometry(4.5, 22, 5.5), materials.whiteBuilding);
+    pierR.position.set(8.5, 11, 0);
+    attachOutline(pierR, 0.03);
+    archGroup.add(pierR);
+
+    // Huge Grand Archway Top (Semi-torus / arch)
+    const archTop = new THREE.Mesh(
+      new THREE.TorusGeometry(8.5, 2.4, 16, 24, Math.PI),
+      materials.whiteBuilding
+    );
+    archTop.position.set(0, 18.5, 0);
+    archTop.rotation.x = 0;
+    attachOutline(archTop, 0.03);
+    archGroup.add(archTop);
+
+    // Twin Obelisk Spire Finials on top of piers
+    const spireL = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 1.8, 9, 6), materials.whiteBuilding);
+    spireL.position.set(-8.5, 26.5, 0);
+    attachOutline(spireL, 0.03);
+    archGroup.add(spireL);
+
+    const spireR = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 1.8, 9, 6), materials.whiteBuilding);
+    spireR.position.set(8.5, 26.5, 0);
+    attachOutline(spireR, 0.03);
+    archGroup.add(spireR);
+
+    // Inner Cathedral Dome behind the arch (Image 1)
+    const domeRotunda = new THREE.Mesh(
+      new THREE.CylinderGeometry(9, 9, 14, 24),
+      materials.whiteBuilding
+    );
+    domeRotunda.position.set(0, 7, -24);
+    attachOutline(domeRotunda, 0.03);
+    archGroup.add(domeRotunda);
+
+    const domeCap = new THREE.Mesh(
+      new THREE.SphereGeometry(9, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+      materials.domeTeal
+    );
+    domeCap.position.set(0, 14, -24);
+    attachOutline(domeCap, 0.03);
+    archGroup.add(domeCap);
+
+    // Giant Circular Rose Window Monument on right (Image 1)
+    const roseWindowBldg = new THREE.Mesh(
+      new THREE.BoxGeometry(18, 26, 18),
+      materials.whiteBuilding
+    );
+    roseWindowBldg.position.set(24, 13, -16);
+    attachOutline(roseWindowBldg, 0.025);
+    archGroup.add(roseWindowBldg);
+
+    // Rose Window Circular Relief
+    const roseWindowRing = new THREE.Mesh(
+      new THREE.TorusGeometry(5.5, 0.8, 16, 32),
+      materials.whiteBuilding
+    );
+    roseWindowRing.position.set(24, 18, -6.8);
+    attachOutline(roseWindowRing, 0.03);
+    archGroup.add(roseWindowRing);
+
+    for (let s = 0; s < 12; s++) {
+      const spoke = new THREE.Mesh(
+        new THREE.BoxGeometry(0.3, 5.2, 0.4),
+        materials.whiteBuilding
+      );
+      spoke.position.set(24, 18, -6.8);
+      spoke.rotation.z = (s / 12) * Math.PI;
+      archGroup.add(spoke);
+    }
+    worldGroup.add(archGroup);
+
+    // --- D. Distant Sci-Fi Sky Citadel (Image 2) ---
+    const skyCityGroup = new THREE.Group();
+    skyCityGroup.position.set(-60, 35, -120);
+
+    const saucerDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(28, 6, 8, 32),
+      materials.whiteBuilding
+    );
+    attachOutline(saucerDisc, 0.02);
+    skyCityGroup.add(saucerDisc);
+
+    const saucerStem = new THREE.Mesh(
+      new THREE.CylinderGeometry(4, 14, 55, 16),
+      materials.whiteBuilding
+    );
+    saucerStem.position.y = -30;
+    attachOutline(saucerStem, 0.02);
+    skyCityGroup.add(saucerStem);
+    worldGroup.add(skyCityGroup);
+
+    // --- E. The Colossal Walking Beast / Behemoth (Image 2) ---
+    const colossus = new THREE.Group();
+    colossus.position.set(38, -12, 10);
+    colossus.scale.set(1.4, 1.4, 1.4);
+
+    // Main Colossus Torso / Creature Body
+    const beastBody = new THREE.Mesh(
+      new THREE.CapsuleGeometry(5.2, 16, 12, 24),
+      materials.colossusSkin
+    );
+    beastBody.rotation.z = Math.PI / 2;
+    beastBody.position.y = 15;
+    attachOutline(beastBody, 0.03);
+    colossus.add(beastBody);
+
+    // Long graceful neck & head
+    const beastNeck = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.6, 2.6, 12, 16),
+      materials.colossusSkin
+    );
+    beastNeck.position.set(-11, 20, 0);
+    beastNeck.rotation.z = -0.55;
+    attachOutline(beastNeck, 0.03);
+    colossus.add(beastNeck);
+
+    const beastHead = new THREE.Mesh(
+      new THREE.BoxGeometry(3.5, 2.2, 2.8),
+      materials.colossusSkin
+    );
+    beastHead.position.set(-15.5, 24.5, 0);
+    attachOutline(beastHead, 0.03);
+    colossus.add(beastHead);
+
+    // Citadel / Fortress mounted on Colossus back (Image 2)
+    const fortBase = new THREE.Mesh(
+      new THREE.BoxGeometry(10, 4.5, 7),
+      materials.colossusFort
+    );
+    fortBase.position.set(0, 19.5, 0);
+    attachOutline(fortBase, 0.03);
+    colossus.add(fortBase);
+
+    // Towers & Satellite Dish on fortress
+    const fortTower = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.4, 1.8, 6, 8),
+      materials.colossusFort
+    );
+    fortTower.position.set(2.5, 24, 1.5);
+    attachOutline(fortTower, 0.03);
+    colossus.add(fortTower);
+
+    const dish = new THREE.Mesh(
+      new THREE.SphereGeometry(1.8, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+      materials.colossusFort
+    );
+    dish.position.set(-3, 23.5, -1.5);
+    dish.rotation.x = -1.2;
+    colossus.add(dish);
+
+    // Crimson Banners hanging from Colossus flanks (Image 2)
+    for (let b = 0; b < 4; b++) {
+      const banner = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.4, 6.5),
+        materials.crimsonBanner
+      );
+      banner.position.set(-4 + b * 2.8, 14, 3.6);
+      banner.rotation.y = 0.15;
+      colossus.add(banner);
+    }
+
+    // 4 Articulated Stilt Legs
+    const colossusLegs = [];
+    const legOffsets = [
+      { x: -6.5, z: 3.2 },
+      { x: -6.5, z: -3.2 },
+      { x: 6.5, z: 3.2 },
+      { x: 6.5, z: -3.2 }
+    ];
+
+    legOffsets.forEach((off, idx) => {
+      const legGroup = new THREE.Group();
+      legGroup.position.set(off.x, 14, off.z);
+
+      // Thigh
+      const upperLeg = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.2, 0.9, 10, 10),
+        materials.colossusSkin
+      );
+      upperLeg.position.y = -5;
+      attachOutline(upperLeg, 0.03);
+      legGroup.add(upperLeg);
+
+      // Lower Shin / Hoof
+      const lowerLeg = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.8, 1.6, 9, 10),
+        materials.colossusSkin
+      );
+      lowerLeg.position.y = -13;
+      attachOutline(lowerLeg, 0.03);
+      legGroup.add(lowerLeg);
+
+      colossus.add(legGroup);
+      colossusLegs.push({ group: legGroup, phase: idx * (Math.PI / 2) });
+    });
+
+    worldGroup.add(colossus);
+
+    // Alien Purple Shrubs along Viaduct & Rocks
+    for (let s = 0; s < 30; s++) {
+      const shrub = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(0.7 + Math.random() * 0.5),
+        materials.shrub
+      );
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 6 + Math.random() * 40;
+      shrub.position.set(Math.cos(angle) * dist, 0.8 + Math.random() * 2, Math.sin(angle) * dist);
+      attachOutline(shrub, 0.04);
+      worldGroup.add(shrub);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. EXPLORER CHARACTER (IMAGE 1 & 2)
+    // -------------------------------------------------------------------------
+    const player = new THREE.Group();
+    player.position.set(-8, 1.4, 24);
+
+    // Character Torso (Orange Jumpsuit)
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.2, 0.6), materials.suitOrange);
+    torso.position.y = 1.3;
+    torso.castShadow = true;
+    attachOutline(torso, 0.04);
+    player.add(torso);
+
+    // White Exploration Helmet with Visor
+    const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), materials.suitWhite);
+    helmet.position.y = 2.2;
+    attachOutline(helmet, 0.04);
+    player.add(helmet);
+
+    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.22, 0.25), materials.visorDark);
+    visor.position.set(0, 2.18, 0.32);
+    player.add(visor);
+
+    // Expedition Backpack
+    const pack = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.85, 0.45), materials.suitWhite);
+    pack.position.set(0, 1.35, -0.45);
+    attachOutline(pack, 0.04);
+    player.add(pack);
+
+    // Left & Right Arms
+    const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.9, 8), materials.suitOrange);
+    armL.position.set(-0.62, 1.25, 0);
+    attachOutline(armL, 0.04);
+    player.add(armL);
+
+    const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.9, 8), materials.suitOrange);
+    armR.position.set(0.62, 1.25, 0);
+    attachOutline(armR, 0.04);
+    player.add(armR);
+
+    // Left & Right Legs (Hip joints for running animation)
+    const legLGroup = new THREE.Group();
+    legLGroup.position.set(-0.28, 0.75, 0);
+    const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.16, 0.85, 8), materials.suitWhite);
+    legL.position.y = -0.42;
+    attachOutline(legL, 0.04);
+    legLGroup.add(legL);
+    player.add(legLGroup);
+
+    const legRGroup = new THREE.Group();
+    legRGroup.position.set(0.28, 0.75, 0);
+    const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.16, 0.85, 8), materials.suitWhite);
+    legR.position.y = -0.42;
+    attachOutline(legR, 0.04);
+    legRGroup.add(legR);
+    player.add(legRGroup);
+
+    worldGroup.add(player);
+
+    // -------------------------------------------------------------------------
+    // 8. THIRD-PERSON MOVEMENT & INPUT CONTROLLER
+    // -------------------------------------------------------------------------
+    const keys = { w: false, a: false, s: false, d: false };
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || k === 'arrowup') keys.w = true;
+      if (k === 'a' || k === 'arrowleft') keys.a = true;
+      if (k === 's' || k === 'arrowdown') keys.s = true;
+      if (k === 'd' || k === 'arrowright') keys.d = true;
+    });
+    window.addEventListener('keyup', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || k === 'arrowup') keys.w = false;
+      if (k === 'a' || k === 'arrowleft') keys.a = false;
+      if (k === 's' || k === 'arrowdown') keys.s = false;
+      if (k === 'd' || k === 'arrowright') keys.d = false;
+    });
+
+    let runProgress = 0;
+    let isRunning = false;
+    const playerSpeed = 14.0; // units/sec
+
+    // -------------------------------------------------------------------------
+    // 9. CAMERA PRESETS
+    // -------------------------------------------------------------------------
+    const CAMERA_PRESETS = {
+      // View 1: Viaduct overlook of walking colossus (Image 2)
+      viaduct: {
+        eye: [-8, 6.5, 30],
+        target: [14, 8, 8]
+      },
+      // View 2: Direct approach to Monumental Arch (Image 1)
+      arch: {
+        eye: [0, 5.0, 6],
+        target: [0, 8.5, -38]
+      },
+      // View 3: Colossus Behemoth Dramatic Close-up
+      colossus: {
+        eye: [52, -2, 28],
+        target: [38, 14, 10]
+      },
+      // View 4: Follow Player (Third-person view)
+      thirdperson: {
+        follow: true
+      }
+    };
+
+    let activeCamPreset = 'viaduct';
+    const targetCamPos = new THREE.Vector3().fromArray(CAMERA_PRESETS.viaduct.eye);
+    const targetCamLook = new THREE.Vector3().fromArray(CAMERA_PRESETS.viaduct.target);
+
+    const camBtns = document.querySelectorAll('.cam-btn');
+    camBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        camBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.cam;
+        activeCamPreset = mode;
+
+        if (mode !== 'thirdperson') {
+          targetCamPos.fromArray(CAMERA_PRESETS[mode].eye);
+          targetCamLook.fromArray(CAMERA_PRESETS[mode].target);
+        }
+      });
+    });
+
+    // Option toggles
+    let outlinesActive = true;
+    let colossusWalkActive = true;
+    const btnOutline = document.getElementById('btn-toggle-outline');
+    btnOutline.addEventListener('click', () => {
+      outlinesActive = !outlinesActive;
+      materials.outline.visible = outlinesActive;
+      btnOutline.textContent = outlinesActive ? '✏️ Ink Outlines: ON' : '✏️ Ink Outlines: OFF';
+    });
+
+    const btnColossus = document.getElementById('btn-toggle-colossus');
+    btnColossus.addEventListener('click', () => {
+      colossusWalkActive = !colossusWalkActive;
+      btnColossus.textContent = colossusWalkActive ? '🐘 Behemoth Stride: ON' : '🐘 Behemoth Stride: OFF';
+    });
+
+    // -------------------------------------------------------------------------
+    // 10. ANIMATION & RENDER LOOP
+    // -------------------------------------------------------------------------
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = Math.min(0.06, clock.getDelta());
+      const time = clock.getElapsedTime();
+
+      // A. Player Movement & Physics along Viaduct
+      let moveX = 0, moveZ = 0;
+      if (keys.w) moveZ -= 1;
+      if (keys.s) moveZ += 1;
+      if (keys.a) moveX -= 1;
+      if (keys.d) moveX += 1;
+
+      isRunning = (moveX !== 0 || moveZ !== 0);
+
+      if (isRunning) {
+        // Rotate input relative to camera yaw
+        const camForward = new THREE.Vector3();
+        camera.getWorldDirection(camForward);
+        camForward.y = 0;
+        camForward.normalize();
+        const camRight = new THREE.Vector3().crossVectors(camForward, new THREE.Vector3(0, 1, 0)).negate();
+
+        const moveDir = new THREE.Vector3()
+          .addScaledVector(camForward, -moveZ)
+          .addScaledVector(camRight, moveX)
+          .normalize();
+
+        player.position.addScaledVector(moveDir, playerSpeed * delta);
+
+        // Smoothly rotate player towards running direction
+        const targetAngle = Math.atan2(moveDir.x, moveDir.z);
+        player.rotation.y = THREE.MathUtils.lerp(player.rotation.y, targetAngle, 0.18);
+
+        // Running stride animation
+        runProgress += delta * 12.0;
+        legLGroup.rotation.x = Math.sin(runProgress) * 0.7;
+        legRGroup.rotation.x = -Math.sin(runProgress) * 0.7;
+        armL.rotation.x = -Math.sin(runProgress) * 0.6;
+        armR.rotation.x = Math.sin(runProgress) * 0.6;
+        torso.position.y = 1.3 + Math.abs(Math.sin(runProgress * 2)) * 0.08;
+      } else {
+        // Idle breathing
+        legLGroup.rotation.x = THREE.MathUtils.lerp(legLGroup.rotation.x, 0, 0.15);
+        legRGroup.rotation.x = THREE.MathUtils.lerp(legRGroup.rotation.x, 0, 0.15);
+        armL.rotation.x = THREE.MathUtils.lerp(armL.rotation.x, 0, 0.15);
+        armR.rotation.x = THREE.MathUtils.lerp(armR.rotation.x, 0, 0.15);
+        torso.position.y = 1.3 + Math.sin(time * 2.0) * 0.02;
+      }
+
+      // Constrain player roughly to bridge area
+      player.position.x = Math.max(-18, Math.min(18, player.position.x));
+      player.position.z = Math.max(-42, Math.min(50, player.position.z));
+      // Adjust height along bridge slope
+      player.position.y = 1.4 - (player.position.z / 50) * 0.6;
+
+      // B. Colossus Stride & Movement
+      if (colossusWalkActive) {
+        colossus.position.z -= delta * 1.8;
+        if (colossus.position.z < -90) colossus.position.z = 80;
+
+        // Animate 4 legs in rhythmic cycle
+        colossusLegs.forEach((leg, i) => {
+          const legPhase = time * 1.4 + leg.phase;
+          leg.group.rotation.x = Math.sin(legPhase) * 0.35;
+        });
+
+        // Gentle behemoth body heave
+        beastBody.position.y = 15 + Math.sin(time * 2.8) * 0.4;
+        beastNeck.rotation.z = -0.55 + Math.sin(time * 1.4) * 0.06;
+      }
+
+      // C. Camera Tracking
+      if (activeCamPreset === 'thirdperson') {
+        const backOff = new THREE.Vector3(0, 3.8, 8.5);
+        backOff.applyAxisAngle(new THREE.Vector3(0, 1, 0), player.rotation.y);
+        camera.position.lerp(player.position.clone().add(backOff), 0.08);
+        controls.target.lerp(player.position.clone().add(new THREE.Vector3(0, 1.8, 0)), 0.12);
+      } else {
+        camera.position.lerp(targetCamPos, 0.06);
+        controls.target.lerp(targetCamLook, 0.06);
+      }
+      controls.update();
+
+      // Render Scene
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+
+    // Handle Window Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    window.scene = scene;
+    window.camera = camera;
+    window.renderer = renderer;
+    window.controls = controls;
+
+    console.log('Moebius / Sable Three.js Prototype Active!');
+  </script>
+</body>
+</html>

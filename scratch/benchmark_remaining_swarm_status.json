@@ -1,0 +1,529 @@
+{
+  "dispatched_at": 1794546434.0727818,
+  "open_code_videos": [
+    {
+      "num": 6,
+      "agent": "OpenCode",
+      "bird": "Saddle-billed Stork",
+      "loc": "Tampa Bay, Florida",
+      "duration": 6,
+      "res": {
+        "id": "task_93b15aa98fd94d9289b5",
+        "task_id": "task_93b15aa98fd94d9289b5",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546409,
+        "submit_time_ms": 66
+      }
+    },
+    {
+      "num": 7,
+      "agent": "OpenCode",
+      "bird": "Greater Adjutant",
+      "loc": "Mississippi Delta",
+      "duration": 5,
+      "res": {
+        "id": "task_5a8c19ff8fc8499d8d57",
+        "task_id": "task_5a8c19ff8fc8499d8d57",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546410,
+        "submit_time_ms": 36
+      }
+    },
+    {
+      "num": 8,
+      "agent": "OpenCode",
+      "bird": "Jabiru",
+      "loc": "Texas Rio Grande",
+      "duration": 10,
+      "res": {
+        "id": "task_7cfdb11c33ae4acaac2f",
+        "task_id": "task_7cfdb11c33ae4acaac2f",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546410,
+        "submit_time_ms": 36
+      }
+    },
+    {
+      "num": 9,
+      "agent": "OpenCode",
+      "bird": "Osprey",
+      "loc": "Columbia River, Oregon",
+      "duration": 5,
+      "res": {
+        "id": "task_3662b151000044f09978",
+        "task_id": "task_3662b151000044f09978",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546411,
+        "submit_time_ms": 32
+      }
+    },
+    {
+      "num": 10,
+      "agent": "OpenCode",
+      "bird": "American White Pelican",
+      "loc": "Lake Tahoe, California",
+      "duration": 6,
+      "res": {
+        "id": "task_3b5ee11eb62d47fa9ca9",
+        "task_id": "task_3b5ee11eb62d47fa9ca9",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546411,
+        "submit_time_ms": 29
+      }
+    },
+    {
+      "num": 11,
+      "agent": "OpenCode",
+      "bird": "Great Egret",
+      "loc": "South Carolina Lowcountry",
+      "duration": 5,
+      "res": {
+        "id": "task_76ce76aa34b5492fbe8b",
+        "task_id": "task_76ce76aa34b5492fbe8b",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546412,
+        "submit_time_ms": 29
+      }
+    },
+    {
+      "num": 12,
+      "agent": "OpenCode",
+      "bird": "Sandhill Crane",
+      "loc": "Platte River, Nebraska",
+      "duration": 10,
+      "res": {
+        "id": "task_128a2142cdb44c25a106",
+        "task_id": "task_128a2142cdb44c25a106",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546412,
+        "submit_time_ms": 16
+      }
+    },
+    {
+      "num": 13,
+      "agent": "OpenCode",
+      "bird": "Whooping Crane",
+      "loc": "Aransas Bay, Texas",
+      "duration": 5,
+      "res": {
+        "id": "task_85797737d10e42459243",
+        "task_id": "task_85797737d10e42459243",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546413,
+        "submit_time_ms": 23
+      }
+    },
+    {
+      "num": 14,
+      "agent": "OpenCode",
+      "bird": "Goliath Heron",
+      "loc": "Lake Okeechobee, Florida",
+      "duration": 6,
+      "res": {
+        "id": "task_08b693889f784cc582f9",
+        "task_id": "task_08b693889f784cc582f9",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546413,
+        "submit_time_ms": 25
+      }
+    },
+    {
+      "num": 15,
+      "agent": "OpenCode",
+      "bird": "Brown Pelican",
+      "loc": "Outer Banks, North Carolina",
+      "duration": 5,
+      "res": {
+        "id": "task_04ff4de98a264b839a84",
+        "task_id": "task_04ff4de98a264b839a84",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546414,
+        "submit_time_ms": 43
+      }
+    },
+    {
+      "num": 16,
+      "agent": "OpenCode",
+      "bird": "Steller's Sea Eagle",
+      "loc": "Homer Spit, Alaska",
+      "duration": 10,
+      "res": {
+        "id": "task_ab3e1a7326f14388a1de",
+        "task_id": "task_ab3e1a7326f14388a1de",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546414,
+        "submit_time_ms": 45
+      }
+    },
+    {
+      "num": 17,
+      "agent": "OpenCode",
+      "bird": "Trumpeter Swan",
+      "loc": "Yellowstone River, Wyoming",
+      "duration": 5,
+      "res": {
+        "id": "task_3169205527464d99970e",
+        "task_id": "task_3169205527464d99970e",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546415,
+        "submit_time_ms": 34
+      }
+    },
+    {
+      "num": 18,
+      "agent": "OpenCode",
+      "bird": "Double-crested Cormorant",
+      "loc": "Lake Superior, Michigan",
+      "duration": 6,
+      "res": {
+        "id": "task_fc63a18af4804d65a0f3",
+        "task_id": "task_fc63a18af4804d65a0f3",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546415,
+        "submit_time_ms": 43
+      }
+    },
+    {
+      "num": 19,
+      "agent": "OpenCode",
+      "bird": "Anhinga",
+      "loc": "Savannah River, Georgia",
+      "duration": 5,
+      "res": {
+        "id": "task_fcad431675ea4ab2abfc",
+        "task_id": "task_fcad431675ea4ab2abfc",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546416,
+        "submit_time_ms": 255
+      }
+    },
+    {
+      "num": 20,
+      "agent": "OpenCode",
+      "bird": "Black-necked Stork",
+      "loc": "Galveston Bay, Texas",
+      "duration": 10,
+      "res": {
+        "id": "task_22e6bce4d7e04141bffc",
+        "task_id": "task_22e6bce4d7e04141bffc",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794546417,
+        "submit_time_ms": 814
+      }
+    }
+  ],
+  "kilo_code_images": [
+    {
+      "num": 1,
+      "agent": "KiloCode",
+      "bird": "Shoebill",
+      "res": {
+        "id": "task_86d6162f3e4b4d25b3aa",
+        "task_id": "task_86d6162f3e4b4d25b3aa",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546418,
+        "submit_time_ms": 460
+      }
+    },
+    {
+      "num": 2,
+      "agent": "KiloCode",
+      "bird": "Marabou Stork",
+      "res": {
+        "id": "task_03f77d3767b44b1bba6d",
+        "task_id": "task_03f77d3767b44b1bba6d",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546419,
+        "submit_time_ms": 515
+      }
+    },
+    {
+      "num": 3,
+      "agent": "KiloCode",
+      "bird": "Great Blue Heron",
+      "res": {
+        "id": "task_be0c255be9a84b398858",
+        "task_id": "task_be0c255be9a84b398858",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546420,
+        "submit_time_ms": 612
+      }
+    },
+    {
+      "num": 4,
+      "agent": "KiloCode",
+      "bird": "Dalmatian Pelican",
+      "res": {
+        "id": "task_533a89d761ee45c0a9be",
+        "task_id": "task_533a89d761ee45c0a9be",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546421,
+        "submit_time_ms": 250
+      }
+    },
+    {
+      "num": 5,
+      "agent": "KiloCode",
+      "bird": "Bald Eagle",
+      "res": {
+        "id": "task_f437c6141db1437098e3",
+        "task_id": "task_f437c6141db1437098e3",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546422,
+        "submit_time_ms": 68
+      }
+    },
+    {
+      "num": 6,
+      "agent": "KiloCode",
+      "bird": "Saddle-billed Stork",
+      "res": {
+        "id": "task_836563507350424cbd46",
+        "task_id": "task_836563507350424cbd46",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546422,
+        "submit_time_ms": 305
+      }
+    },
+    {
+      "num": 7,
+      "agent": "KiloCode",
+      "bird": "Greater Adjutant",
+      "res": {
+        "id": "task_a5ddf160b0cb43b28c94",
+        "task_id": "task_a5ddf160b0cb43b28c94",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546423,
+        "submit_time_ms": 472
+      }
+    },
+    {
+      "num": 8,
+      "agent": "KiloCode",
+      "bird": "Jabiru",
+      "res": {
+        "id": "task_8f628ca02f484a8683c5",
+        "task_id": "task_8f628ca02f484a8683c5",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546424,
+        "submit_time_ms": 347
+      }
+    },
+    {
+      "num": 9,
+      "agent": "KiloCode",
+      "bird": "Osprey",
+      "res": {
+        "id": "task_3d027e042103454c8ae8",
+        "task_id": "task_3d027e042103454c8ae8",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546425,
+        "submit_time_ms": 234
+      }
+    },
+    {
+      "num": 10,
+      "agent": "KiloCode",
+      "bird": "American White Pelican",
+      "res": {
+        "id": "task_700d89abcb3d42efba94",
+        "task_id": "task_700d89abcb3d42efba94",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546426,
+        "submit_time_ms": 357
+      }
+    }
+  ],
+  "cline_images": [
+    {
+      "num": 11,
+      "agent": "Cline",
+      "bird": "Great Egret",
+      "res": {
+        "id": "task_86f3780585cf42239552",
+        "task_id": "task_86f3780585cf42239552",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546427,
+        "submit_time_ms": 447
+      }
+    },
+    {
+      "num": 12,
+      "agent": "Cline",
+      "bird": "Sandhill Crane",
+      "res": {
+        "id": "task_56ae52c3288a4d039f20",
+        "task_id": "task_56ae52c3288a4d039f20",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546428,
+        "submit_time_ms": 280
+      }
+    },
+    {
+      "num": 13,
+      "agent": "Cline",
+      "bird": "Whooping Crane",
+      "res": {
+        "id": "task_fc71a3c293f34ed7ab28",
+        "task_id": "task_fc71a3c293f34ed7ab28",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546428,
+        "submit_time_ms": 413
+      }
+    },
+    {
+      "num": 14,
+      "agent": "Cline",
+      "bird": "Goliath Heron",
+      "res": {
+        "id": "task_4326552fdc04430885ba",
+        "task_id": "task_4326552fdc04430885ba",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546429,
+        "submit_time_ms": 315
+      }
+    },
+    {
+      "num": 15,
+      "agent": "Cline",
+      "bird": "Brown Pelican",
+      "res": {
+        "id": "task_99f99e5a97a64ce190e4",
+        "task_id": "task_99f99e5a97a64ce190e4",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546430,
+        "submit_time_ms": 342
+      }
+    },
+    {
+      "num": 16,
+      "agent": "Cline",
+      "bird": "Steller's Sea Eagle",
+      "res": {
+        "id": "task_51172abff36f4cd9a469",
+        "task_id": "task_51172abff36f4cd9a469",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546431,
+        "submit_time_ms": 18
+      }
+    },
+    {
+      "num": 17,
+      "agent": "Cline",
+      "bird": "Trumpeter Swan",
+      "res": {
+        "id": "task_1369538fd37f49919c9c",
+        "task_id": "task_1369538fd37f49919c9c",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546431,
+        "submit_time_ms": 21
+      }
+    },
+    {
+      "num": 18,
+      "agent": "Cline",
+      "bird": "Double-crested Cormorant",
+      "res": {
+        "id": "task_7d615461088c43cd9ff5",
+        "task_id": "task_7d615461088c43cd9ff5",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546432,
+        "submit_time_ms": 22
+      }
+    },
+    {
+      "num": 19,
+      "agent": "Cline",
+      "bird": "Anhinga",
+      "res": {
+        "id": "task_77b4fa79cafd4caeb88e",
+        "task_id": "task_77b4fa79cafd4caeb88e",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546433,
+        "submit_time_ms": 37
+      }
+    },
+    {
+      "num": 20,
+      "agent": "Cline",
+      "bird": "Black-necked Stork",
+      "res": {
+        "id": "task_eb93c6df145b4a1d9e89",
+        "task_id": "task_eb93c6df145b4a1d9e89",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794546433,
+        "submit_time_ms": 39
+      }
+    }
+  ]
+}

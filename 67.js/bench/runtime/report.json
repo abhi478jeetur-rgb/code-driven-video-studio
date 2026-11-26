@@ -1,0 +1,1392 @@
+{
+ "resolution": [
+  960,
+  540
+ ],
+ "msaaSamples": 4,
+ "graphics": {
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002487) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "cpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "results": {
+  "gpu": {
+   "instanced-objects": {
+    "67js": {
+     "firstFrameMilliseconds": 226,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.31,
+     "gpuMilliseconds": 0.26,
+     "fullFrameMilliseconds": 1.04,
+     "drawCalls": 3,
+     "triangles": 49850,
+     "gpuMegabytes": 41.36,
+     "heapMegabytes": 5.9,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 31
+    },
+    "three": {
+     "firstFrameMilliseconds": 111,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 2.1,
+     "gpuMilliseconds": 0.09,
+     "fullFrameMilliseconds": 2.61,
+     "drawCalls": 4154,
+     "triangles": 49848,
+     "gpuMegabytes": 0,
+     "heapMegabytes": 8.5,
+     "renderTargets": null,
+     "gpuBusyBefore": 61
+    },
+    "three-instanced": {
+     "firstFrameMilliseconds": 92,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.04,
+     "gpuMilliseconds": 0.05,
+     "fullFrameMilliseconds": 0.25,
+     "drawCalls": 1,
+     "triangles": 60000,
+     "gpuMegabytes": 0.31,
+     "heapMegabytes": 2.4,
+     "renderTargets": null,
+     "gpuBusyBefore": 37
+    }
+   },
+   "large-outdoor": {
+    "67js": {
+     "firstFrameMilliseconds": 229,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.38,
+     "gpuMilliseconds": 0.72,
+     "fullFrameMilliseconds": 1.64,
+     "drawCalls": 6,
+     "triangles": 270474,
+     "gpuMegabytes": 43.58,
+     "heapMegabytes": 6.8,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 32
+    },
+    "three": {
+     "firstFrameMilliseconds": 105,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 4.02,
+     "gpuMilliseconds": 0.95,
+     "fullFrameMilliseconds": 5.03,
+     "drawCalls": 4542,
+     "triangles": 4359372,
+     "gpuMegabytes": 0.03,
+     "heapMegabytes": 9.9,
+     "renderTargets": null,
+     "gpuBusyBefore": 40
+    },
+    "67js-no-lod": {
+     "firstFrameMilliseconds": 327,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.49,
+     "gpuMilliseconds": 6.88,
+     "fullFrameMilliseconds": 8.38,
+     "drawCalls": 4,
+     "triangles": 4359374,
+     "gpuMegabytes": 41.7,
+     "heapMegabytes": 6.3,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 56
+    },
+    "67js-no-culling": {
+     "firstFrameMilliseconds": 223,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.12,
+     "gpuMilliseconds": 10.46,
+     "fullFrameMilliseconds": 11.22,
+     "drawCalls": 4,
+     "triangles": 5760014,
+     "gpuMegabytes": 40.76,
+     "heapMegabytes": 5.5,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 95
+    }
+   },
+   "many-materials": {
+    "67js": {
+     "firstFrameMilliseconds": 228,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.13,
+     "gpuMilliseconds": 1.56,
+     "fullFrameMilliseconds": 2.15,
+     "drawCalls": 4,
+     "triangles": 925454,
+     "gpuMegabytes": 40.14,
+     "heapMegabytes": 2.7,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 68
+    },
+    "three": {
+     "firstFrameMilliseconds": 77,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 1.23,
+     "gpuMilliseconds": 0.2,
+     "fullFrameMilliseconds": 1.77,
+     "drawCalls": 965,
+     "triangles": 925452,
+     "gpuMegabytes": 0.03,
+     "heapMegabytes": 13,
+     "renderTargets": null,
+     "gpuBusyBefore": 18
+    }
+   },
+   "many-lights": {
+    "67js": {
+     "firstFrameMilliseconds": 199,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.14,
+     "gpuMilliseconds": 1.15,
+     "fullFrameMilliseconds": 1.75,
+     "drawCalls": 4,
+     "triangles": 368654,
+     "gpuMegabytes": 39.95,
+     "heapMegabytes": 1.8,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 36
+    },
+    "three": {
+     "firstFrameMilliseconds": 102,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.27,
+     "gpuMilliseconds": 0.33,
+     "fullFrameMilliseconds": 0.92,
+     "drawCalls": 385,
+     "triangles": 368652,
+     "gpuMegabytes": 0.03,
+     "heapMegabytes": 2.4,
+     "renderTargets": null,
+     "gpuBusyBefore": 17
+    }
+   },
+   "transparency": {
+    "67js": {
+     "firstFrameMilliseconds": 213,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.13,
+     "gpuMilliseconds": 0.69,
+     "fullFrameMilliseconds": 1.09,
+     "drawCalls": 4,
+     "triangles": 288014,
+     "gpuMegabytes": 39.87,
+     "heapMegabytes": 1.8,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 29
+    },
+    "three": {
+     "firstFrameMilliseconds": 111,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.33,
+     "gpuMilliseconds": 0.17,
+     "fullFrameMilliseconds": 0.72,
+     "drawCalls": 301,
+     "triangles": 288012,
+     "gpuMegabytes": 0.03,
+     "heapMegabytes": 5.5,
+     "renderTargets": null,
+     "gpuBusyBefore": 19
+    }
+   },
+   "moving-shadows": {
+    "67js": {
+     "firstFrameMilliseconds": 221,
+     "updateMilliseconds": 0.1,
+     "renderCpuMilliseconds": 0.19,
+     "gpuMilliseconds": 0.31,
+     "fullFrameMilliseconds": 0.79,
+     "drawCalls": 4,
+     "triangles": 12026,
+     "gpuMegabytes": 39.87,
+     "heapMegabytes": 1.6,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 33
+    },
+    "three": {
+     "firstFrameMilliseconds": 106,
+     "updateMilliseconds": 0.03,
+     "renderCpuMilliseconds": 0.78,
+     "gpuMilliseconds": 0.16,
+     "fullFrameMilliseconds": 1.25,
+     "drawCalls": 1002,
+     "triangles": 12024,
+     "gpuMegabytes": 32,
+     "heapMegabytes": 2.1,
+     "renderTargets": null,
+     "gpuBusyBefore": 54
+    }
+   },
+   "large-mesh": {
+    "67js": {
+     "firstFrameMilliseconds": 446,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.11,
+     "gpuMilliseconds": 2.28,
+     "fullFrameMilliseconds": 2.77,
+     "drawCalls": 3,
+     "triangles": 1046530,
+     "gpuMegabytes": 67.82,
+     "heapMegabytes": 28.7,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 22
+    },
+    "three": {
+     "firstFrameMilliseconds": 255,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.04,
+     "gpuMilliseconds": 0.15,
+     "fullFrameMilliseconds": 0.37,
+     "drawCalls": 1,
+     "triangles": 1046528,
+     "gpuMegabytes": 24.01,
+     "heapMegabytes": 29,
+     "renderTargets": null,
+     "gpuBusyBefore": 90
+    }
+   },
+   "skinned-characters": {
+    "67js": {
+     "firstFrameMilliseconds": 381,
+     "updateMilliseconds": 5.06,
+     "renderCpuMilliseconds": 0.77,
+     "gpuMilliseconds": 1.93,
+     "fullFrameMilliseconds": 3.94,
+     "drawCalls": 308,
+     "triangles": 51818,
+     "gpuMegabytes": 43.09,
+     "heapMegabytes": 17.4,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 58
+    },
+    "three": {
+     "firstFrameMilliseconds": 284,
+     "updateMilliseconds": 0.03,
+     "renderCpuMilliseconds": 0.78,
+     "gpuMilliseconds": 0.37,
+     "fullFrameMilliseconds": 1.73,
+     "drawCalls": 306,
+     "triangles": 51816,
+     "gpuMegabytes": 32.34,
+     "heapMegabytes": 4.1,
+     "renderTargets": null,
+     "gpuBusyBefore": 33
+    }
+   }
+  },
+  "cpu": {
+   "instanced-objects": {
+    "67js": {
+     "firstFrameMilliseconds": 416,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.62,
+     "gpuMilliseconds": 117.43,
+     "fullFrameMilliseconds": 119.39,
+     "drawCalls": 3,
+     "triangles": 49850,
+     "gpuMegabytes": 41.36,
+     "heapMegabytes": 5.8,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 14
+    },
+    "three": {
+     "firstFrameMilliseconds": 237,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 2.48,
+     "gpuMilliseconds": 29.6,
+     "fullFrameMilliseconds": 34.01,
+     "drawCalls": 4154,
+     "triangles": 49848,
+     "gpuMegabytes": 0,
+     "heapMegabytes": 8.5,
+     "renderTargets": null,
+     "gpuBusyBefore": 20
+    },
+    "three-instanced": {
+     "firstFrameMilliseconds": 249,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.11,
+     "gpuMilliseconds": 33.48,
+     "fullFrameMilliseconds": 34.25,
+     "drawCalls": 1,
+     "triangles": 60000,
+     "gpuMegabytes": 0.31,
+     "heapMegabytes": 2.4,
+     "renderTargets": null,
+     "gpuBusyBefore": 26
+    }
+   },
+   "large-outdoor": {
+    "67js": {
+     "firstFrameMilliseconds": 529,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.56,
+     "gpuMilliseconds": 165.52,
+     "fullFrameMilliseconds": 166.81,
+     "drawCalls": 6,
+     "triangles": 270474,
+     "gpuMegabytes": 43.58,
+     "heapMegabytes": 6.8,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 16
+    },
+    "three": {
+     "firstFrameMilliseconds": 809,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 4.48,
+     "gpuMilliseconds": 719.91,
+     "fullFrameMilliseconds": 725.85,
+     "drawCalls": 4542,
+     "triangles": 4359372,
+     "gpuMegabytes": 0.03,
+     "heapMegabytes": 9.8,
+     "renderTargets": null,
+     "gpuBusyBefore": 13
+    },
+    "67js-no-lod": {
+     "firstFrameMilliseconds": 1748,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.75,
+     "gpuMilliseconds": 1489.98,
+     "fullFrameMilliseconds": 1493.45,
+     "drawCalls": 4,
+     "triangles": 4359374,
+     "gpuMegabytes": 41.7,
+     "heapMegabytes": 6.3,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 11
+    },
+    "67js-no-culling": {
+     "firstFrameMilliseconds": 2354,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.24,
+     "gpuMilliseconds": 1800.7,
+     "fullFrameMilliseconds": 1801.81,
+     "drawCalls": 4,
+     "triangles": 5760014,
+     "gpuMegabytes": 40.76,
+     "heapMegabytes": 5.5,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 31
+    }
+   },
+   "many-materials": {
+    "67js": {
+     "firstFrameMilliseconds": 728,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.33,
+     "gpuMilliseconds": 390.97,
+     "fullFrameMilliseconds": 392.68,
+     "drawCalls": 4,
+     "triangles": 925454,
+     "gpuMegabytes": 40.14,
+     "heapMegabytes": 2.6,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 7
+    },
+    "three": {
+     "firstFrameMilliseconds": 376,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 2.42,
+     "gpuMilliseconds": 148.59,
+     "fullFrameMilliseconds": 152.83,
+     "drawCalls": 965,
+     "triangles": 925452,
+     "gpuMegabytes": 0.03,
+     "heapMegabytes": 13,
+     "renderTargets": null,
+     "gpuBusyBefore": 7
+    }
+   },
+   "many-lights": {
+    "67js": {
+     "firstFrameMilliseconds": 638,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.27,
+     "gpuMilliseconds": 316.87,
+     "fullFrameMilliseconds": 318.23,
+     "drawCalls": 4,
+     "triangles": 368654,
+     "gpuMegabytes": 39.95,
+     "heapMegabytes": 1.8,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 8
+    },
+    "three": {
+     "firstFrameMilliseconds": 337,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.66,
+     "gpuMilliseconds": 111.06,
+     "fullFrameMilliseconds": 112.69,
+     "drawCalls": 385,
+     "triangles": 368652,
+     "gpuMegabytes": 0.03,
+     "heapMegabytes": 2.3,
+     "renderTargets": null,
+     "gpuBusyBefore": 2
+    }
+   },
+   "transparency": {
+    "67js": {
+     "firstFrameMilliseconds": 604,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.28,
+     "gpuMilliseconds": 262.84,
+     "fullFrameMilliseconds": 264.02,
+     "drawCalls": 4,
+     "triangles": 288014,
+     "gpuMegabytes": 39.87,
+     "heapMegabytes": 1.4,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 4
+    },
+    "three": {
+     "firstFrameMilliseconds": 241,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.68,
+     "gpuMilliseconds": 53.65,
+     "fullFrameMilliseconds": 55.54,
+     "drawCalls": 301,
+     "triangles": 288012,
+     "gpuMegabytes": 0.03,
+     "heapMegabytes": 5,
+     "renderTargets": null,
+     "gpuBusyBefore": 4
+    }
+   },
+   "moving-shadows": {
+    "67js": {
+     "firstFrameMilliseconds": 281,
+     "updateMilliseconds": 0.17,
+     "renderCpuMilliseconds": 0.28,
+     "gpuMilliseconds": 68.27,
+     "fullFrameMilliseconds": 69.31,
+     "drawCalls": 4,
+     "triangles": 12026,
+     "gpuMegabytes": 39.87,
+     "heapMegabytes": 1.6,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 2
+    },
+    "three": {
+     "firstFrameMilliseconds": 248,
+     "updateMilliseconds": 0.12,
+     "renderCpuMilliseconds": 1.03,
+     "gpuMilliseconds": 18.99,
+     "fullFrameMilliseconds": 20.79,
+     "drawCalls": 1002,
+     "triangles": 12024,
+     "gpuMegabytes": 32,
+     "heapMegabytes": 2.1,
+     "renderTargets": null,
+     "gpuBusyBefore": 7
+    }
+   },
+   "large-mesh": {
+    "67js": {
+     "firstFrameMilliseconds": 767,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.16,
+     "gpuMilliseconds": 384.66,
+     "fullFrameMilliseconds": 385.7,
+     "drawCalls": 3,
+     "triangles": 1046530,
+     "gpuMegabytes": 67.82,
+     "heapMegabytes": 28.7,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 6
+    },
+    "three": {
+     "firstFrameMilliseconds": 397,
+     "updateMilliseconds": 0,
+     "renderCpuMilliseconds": 0.13,
+     "gpuMilliseconds": 159.33,
+     "fullFrameMilliseconds": 160.28,
+     "drawCalls": 1,
+     "triangles": 1046528,
+     "gpuMegabytes": 24.01,
+     "heapMegabytes": 29,
+     "renderTargets": null,
+     "gpuBusyBefore": 12
+    }
+   },
+   "skinned-characters": {
+    "67js": {
+     "firstFrameMilliseconds": 478,
+     "updateMilliseconds": 6.44,
+     "renderCpuMilliseconds": 0.71,
+     "gpuMilliseconds": 101.64,
+     "fullFrameMilliseconds": 105.87,
+     "drawCalls": 308,
+     "triangles": 51818,
+     "gpuMegabytes": 43.09,
+     "heapMegabytes": 16.9,
+     "renderTargets": [
+      {
+       "name": "shadowMap",
+       "width": 2048,
+       "height": 2048,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT24",
+       "samples": 1,
+       "bytes": 16777216,
+       "megabytes": 16
+      },
+      {
+       "name": "multisampleColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 4,
+       "bytes": 16588800,
+       "megabytes": 15.82
+      },
+      {
+       "name": "multisampleDepth",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "DEPTH_COMPONENT16",
+       "samples": 4,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      },
+      {
+       "name": "frameColor",
+       "width": 960,
+       "height": 540,
+       "layers": 1,
+       "format": "RGBA16F",
+       "samples": 1,
+       "bytes": 4147200,
+       "megabytes": 3.96
+      }
+     ],
+     "gpuBusyBefore": 4
+    },
+    "three": {
+     "firstFrameMilliseconds": 331,
+     "updateMilliseconds": 0.05,
+     "renderCpuMilliseconds": 1.15,
+     "gpuMilliseconds": 25.57,
+     "fullFrameMilliseconds": 28.17,
+     "drawCalls": 306,
+     "triangles": 51816,
+     "gpuMegabytes": 32.34,
+     "heapMegabytes": 5.5,
+     "renderTargets": null,
+     "gpuBusyBefore": 7
+    }
+   }
+  }
+ },
+ "scenes": {
+  "instanced-objects": "5,000 boxes that share a geometry and a material",
+  "large-outdoor": "6000 spheres of about 1,000 triangles over 600 by 600 units, seen from the edge",
+  "many-materials": "1,000 spheres with 1,000 different materials",
+  "many-lights": "400 spheres lit by 8 point lights",
+  "transparency": "300 overlapping translucent spheres that need sorting",
+  "moving-shadows": "500 moving boxes that cast a directional shadow",
+  "large-mesh": "One sphere with about 1 million triangles",
+  "skinned-characters": "8 animated copies of a CC0 robot, at one spot with different clip times"
+ },
+ "pictureDifference": {
+  "cpu-instanced-objects": 0.0468,
+  "cpu-large-mesh": 0.027,
+  "cpu-large-outdoor": 0.0431,
+  "cpu-many-lights": 0.1327,
+  "cpu-many-materials": 0.2684,
+  "cpu-moving-shadows": 0.0731,
+  "cpu-skinned-characters": 0.1075,
+  "cpu-transparency": 0.1307,
+  "gpu-instanced-objects": 0.0477,
+  "gpu-large-mesh": 0.0271,
+  "gpu-large-outdoor": 0.0431,
+  "gpu-many-lights": 0.1331,
+  "gpu-many-materials": 0.2691,
+  "gpu-moving-shadows": 0.0721,
+  "gpu-skinned-characters": 0.1074,
+  "gpu-transparency": 0.1307
+ },
+ "threeVersion": "0.187.0"
+}

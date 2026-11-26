@@ -1,0 +1,1053 @@
+import { createServer } from 'node:http';
+import { createHash, randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { lstat, mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
+import { dirname, isAbsolute, join } from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import packageMetadata from '../package.json' with { type: 'json' };
+import { VEGETATION_CAPABILITY_NOTE } from '../src/agent-vegetation-notes.js';
+import { CROWD_CAPABILITY_NOTE } from '../src/agent-crowd-notes.js';
+import { USER_PASS_CAPABILITIES } from '../src/user-pass.js';
+import { MESH_BLEND_CAPABILITIES } from '../src/mesh-blend.js';
+import { MATERIAL_SNIPPET_CAPABILITIES } from '../src/material-snippet.js';
+import { AGENT_SCENE_CAPABILITIES, AGENT_SCENE_DEFAULT_LIMITS, RENDER_PASS_NAMES, RENDER_PASS_DEPTH_RANGE, VIDEO_ENCODERS, MAXIMUM_VIDEO_SECONDS, MAXIMUM_JOB_SIDE, MAXIMUM_JOB_PIXELS, MAXIMUM_MEMORY_MIB, BAKE_WORKER_MAXIMUM_SECONDS } from '../src/agent-scene-capabilities.js';
+import { PATH_TRACER_CAPABILITIES } from '../src/path-tracer-capabilities.js';
+import { chooseDenoiser, finishWithOidn } from './agent-path-trace-denoise.mjs';
+import { chooseTraceBackend, createNativeTracerLocator, isNativeTimeLimitError, traceFrameNative, traceTexelsNative } from './agent-native-trace.mjs';
+import { createAgentAssetCatalog } from './agent-asset-catalog.mjs';
+import { geometryOnlyGlb } from './agent-query-asset.mjs';
+import { AGENT_ASSET_LIMITS, assertCombinedAssetBytes } from '../src/agent-asset-limits.js';
+import { recipeAssetNeeds } from '../src/agent-scene-assets.js';
+import { sequenceFrameIds } from '../src/agent-texture-sequence.js';
+import { catalogLookReferences, BUNDLED_ENVIRONMENT_NAMES, BUNDLED_CUBE_LOOK_NAMES } from '../src/look-catalog.js';
+import { TEXTURE_SEQUENCE_CAPABILITIES } from '../src/texture-sequence-limits.js';
+import { createAgentRenderJobs, EXPORT_DIRECTORY_NAME, HIGH_PRECISION_FRAME_FACTOR } from './agent-render-jobs.mjs';
+import { encodeRenderOutput } from './render-output-encoders.mjs';
+import { createFrameEncoder } from './frame-encoder.mjs';
+import { DEFAULT_PAGE_ENCODER_QUANTIZER, createFrameReceiver, startVideoEncoderInPage } from './gpu-frame-reader.mjs';
+import { audioInputArguments, createAudioLibrary, measureStreamSeconds } from './job-audio.mjs';
+import { filmTimelineDuration, filmTimelineShotStarts, sampleFilmTimeline } from '../src/film-timeline.js';
+import { isPreviewHost } from './preview-host.mjs';
+import { normalizeReview, REVIEW_LIMITS } from './agent-review.mjs';
+import { mergeFrameDiagnostics } from '../src/frame-checks.js';
+import { BRANCH_LIMITS, validateBranchName } from '../src/agent-branches.js';
+import { sessionProblem } from '../src/agent-errors.js';
+
+const SCENE_LIMITS = AGENT_SCENE_DEFAULT_LIMITS;
+const MAXIMUM_IMAGE_BYTES = 1024 * 1024;
+const MAXIMUM_MOTION_SOURCES = 4;
+// A job writes files, not MCP image responses, so a 1920x1080 PNG may be larger than an inline image.
+const MAXIMUM_JOB_FRAME_BYTES = 12 * 1024 * 1024;
+// The object ID pass lists the part behind each ID in the job metrics; longer lists are cut and flagged.
+const MAXIMUM_OBJECT_NAMES = 1000;
+// A path trace shares the machine with the person using it, so it takes half of the eight-thread ceiling.
+const PATH_TRACER_THREADS = 8;
+const MAXIMUM_QUEUED_CALLS = 16;
+const MAXIMUM_GLB_BYTES = 32 * 1024 * 1024;
+const MAXIMUM_KEPT_GLBS = 8;
+const EVALUATION_TIMEOUT_MS = 30000;
+const QUERY_ONLY_TIMEOUT_MS = 120000;
+/** A bake runs on a worker for up to its own limit, so a call that bakes gets that much more than a plain call. */
+const BAKE_EVALUATION_TIMEOUT_MS = EVALUATION_TIMEOUT_MS + BAKE_WORKER_MAXIMUM_SECONDS * 1000;
+
+/** The last set-bake among the operations decides: a bake object adds one, null clears it. Undefined when there is none. */
+function bakeAfterOperations(operations) {
+  const setBakes = Array.isArray(operations) ? operations.filter(operation => operation?.type === 'set-bake') : [];
+  if (setBakes.length === 0) {
+    return undefined;
+  }
+  const lastBake = setBakes[setBakes.length - 1].bake;
+  return lastBake !== null && lastBake !== undefined;
+}
+// Decoded audio and video lengths of a finished file may differ by the encoder delay; more than this fails the job.
+const SYNC_TOLERANCE_SECONDS = 0.05;
+// The preview page imports engine chunks that sit beside the package entries, one folder above preview.js.
+const ENGINE_CHUNK_URL = /^\/[\w.-]+\.js$/;
+const html = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#182126}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas></canvas><script type="module" src="/preview.js"></script></body></html>';
+
+/** Local, serialized browser preview. No browser is launched until scene creation. */
+// Optional peer dependencies the page loads from the host's node_modules. Rapier ships its WASM inside rapier.mjs.
+const VENDOR_FILES = Object.freeze({
+  '/vendor/manifold.js': { resolve: require => require.resolve('manifold-3d/manifold.js'), type: 'application/javascript; charset=utf-8' },
+  '/vendor/manifold.wasm': { resolve: require => require.resolve('manifold-3d/manifold.wasm'), type: 'application/wasm' },
+  '/vendor/rapier.js': { resolve: require => join(dirname(require.resolve('@dimforge/rapier3d-compat')), 'rapier.mjs'), type: 'application/javascript; charset=utf-8' },
+});
+
+export function createAgentRuntime({ kernelWorkers = true, backend = 'gpu', browser: browserPath, memory = 192, assets: assetRoot,
+  jobs: jobRoot, ffmpeg = 'ffmpeg', audio: audioRoot,
+  previewUrl = new URL(/* @vite-ignore */ '../build/mcp/preview.js', import.meta.url) } = {}) {
+  if (!['gpu', 'cpu'].includes(backend)) {
+    throw new RangeError('backend must be gpu or cpu.');
+  }
+  let nativeTracerLocator;
+  if (!Number.isInteger(memory) || memory < 32 || memory > MAXIMUM_MEMORY_MIB) {
+    throw new RangeError(`memory must be an integer from 32 to ${MAXIMUM_MEMORY_MIB} MiB.`);
+  }
+  if (browserPath !== undefined && (typeof browserPath !== 'string' || !existsSync(browserPath))) {
+    throw new Error('The configured browser executable does not exist.');
+  }
+  if (assetRoot !== undefined && (typeof assetRoot !== 'string' || !isAbsolute(assetRoot))) {
+    throw new TypeError('Asset root must be an explicit absolute directory path.');
+  }
+  if (jobRoot !== undefined && (typeof jobRoot !== 'string' || !isAbsolute(jobRoot))) {
+    throw new TypeError('Job root must be an explicit absolute directory path.');
+  }
+  const audioLibrary = audioRoot === undefined ? undefined : createAudioLibrary(audioRoot);
+  if (typeof ffmpeg !== 'string' || !ffmpeg || (ffmpeg !== 'ffmpeg' && (!isAbsolute(ffmpeg) || !existsSync(ffmpeg)))) {
+    throw new TypeError('FFmpeg must be on PATH or configured with an existing absolute executable path.');
+  }
+  let phase = 'idle';
+  let browserInstance;
+  let httpServer;
+  // The job that is capturing video frames, if any. Its socket path is secret and lives only as long as the job.
+  let activeFrameReceiver;
+  let page;
+  let reviewPage;
+  let cancelReview;
+  let activeSessionId = null;
+  // Whether the active scene has a bake, so an edit that rebakes gets the longer deadline.
+  let activeSceneHasBake = false;
+  let queuedCalls = 0;
+  let queue = Promise.resolve();
+  let closing;
+  let catalogPromise;
+  let jobsPromise;
+  const savedGlbPaths = [];
+  function jobs() {
+    if (!jobRoot) throw new Error('Configure --jobs with an absolute output directory before submitting render jobs.');
+    if (!jobsPromise && closing) throw new Error('The agent runtime is closing or closed.');
+    jobsPromise ??= createAgentRenderJobs({ root: jobRoot, run: runJob });
+    return jobsPromise;
+  }
+  // The caller never names a path: files get a server-chosen name in the jobs folder, and only the newest few are kept.
+  async function saveGlbExport(bytes) {
+    const directory = join(jobRoot, EXPORT_DIRECTORY_NAME);
+    await mkdir(directory, { recursive: true, mode: 0o700 });
+    const details = await lstat(directory);
+    if (!details.isDirectory() || details.isSymbolicLink()) throw new Error('The export folder must be a real directory without links.');
+    while (savedGlbPaths.length >= MAXIMUM_KEPT_GLBS) await unlink(savedGlbPaths.shift());
+    const filename = `${randomUUID()}.glb`;
+    const path = join(directory, filename);
+    await writeFile(path, bytes, { flag: 'wx', mode: 0o600 });
+    savedGlbPaths.push(path);
+    return { path, filename, mimeType: 'model/gltf-binary', bytes: bytes.length,
+      sha256: createHash('sha256').update(bytes).digest('hex'), keptExports: savedGlbPaths.length };
+  }
+  async function requirePreviewRenderer() {
+    if (phase !== 'rendering') return;
+    const terminal = ['completed', 'cancelled', 'failed', 'interrupted'];
+    if ((await jobs()).list().some(record => !terminal.includes(record.state))) {
+      throw new Error('The renderer is leased to a render job. Wait for completion or cancel the job.');
+    }
+    // A queued job can be cancelled before its runner acquires the renderer.
+    phase = 'ready';
+  }
+  function catalog() {
+    if (!assetRoot) throw new Error('Configure --assets with an absolute directory before importing GLB assets.');
+    catalogPromise ??= createAgentAssetCatalog(assetRoot);
+    return catalogPromise;
+  }
+
+  /** Bytes of the catalog assets a recipe or edit list places, base64 by asset id, for the page that decodes them. */
+  async function placedAssetData(value) {
+    const needs = recipeAssetNeeds(value);
+    const entries = await Promise.all(needs.map(async ({ id }) => [id, (await (await catalog()).read(id)).toString('base64')]));
+    return { ...(needs.length ? { assetData: Object.fromEntries(entries) } : {}), ...(await sequenceFrameData(value)), ...(await lookFileData(value)) };
+  }
+
+  /** The HDRI and .cube files a recipe names: shipped ones by name from assets/looks, the others by catalog ID. The page decodes them. */
+  async function lookFileData(value) {
+    const { environments, looks } = catalogLookReferences(value);
+    // Derived from previewUrl (build/mcp/preview.js in the repo and the package), not from import.meta.url: the bundler
+    // inlines a literal `new URL(..., import.meta.url)` as a data URL, and the bundled server sits two folders below the package root.
+    const shippedLooksUrl = new URL('../../assets/looks/', previewUrl);
+    const lookData = {};
+    for (const [kind, references] of [['environment', environments], ['look', looks]]) {
+      for (const reference of references) {
+        const shipped = BUNDLED_ENVIRONMENT_NAMES.includes(reference) || BUNDLED_CUBE_LOOK_NAMES.includes(reference);
+        const bytes = shipped
+          ? await readFile(new URL(`${reference}.${kind === 'environment' ? 'hdr' : 'cube'}`, shippedLooksUrl))
+          : await (await catalog()).read(reference);
+        lookData[reference] = kind === 'environment' ? { kind, base64: bytes.toString('base64') } : { kind, text: bytes.toString('utf8') };
+      }
+    }
+    return Object.keys(lookData).length ? { lookData } : {};
+  }
+
+  /** Bytes of the catalog images a recipe or edit list uses as map sequence frames, base64 by asset id. The page decodes them. */
+  async function sequenceFrameData(value) {
+    const ids = sequenceFrameIds(value);
+    if (!ids.length) return {};
+    const entries = await Promise.all(ids.map(async id => [id, (await (await catalog()).read(id)).toString('base64')]));
+    return { sequenceData: Object.fromEntries(entries) };
+  }
+
+  // Motion layers can play a clip of another catalog asset (`from.asset`). The page gets those assets' bytes by catalog ID,
+  // never a path, and keeps only their clips and nodes.
+  async function motionSources(motions) {
+    const ids = new Set();
+    for (const motion of motions) {
+      for (const layer of Array.isArray(motion?.layers) ? motion.layers : []) {
+        const id = layer?.from?.asset;
+        if (typeof id === 'string' && /^[a-f0-9]{64}$/i.test(id)) ids.add(id.toLowerCase());
+      }
+    }
+    if (ids.size > MAXIMUM_MOTION_SOURCES) throw new RangeError(`Motion layers can retarget clips of at most ${MAXIMUM_MOTION_SOURCES} other assets at once.`);
+    if (!ids.size) return {};
+    const sources = {};
+    for (const id of ids) sources[id] = (await (await catalog()).read(id)).toString('base64');
+    return { sources };
+  }
+
+  function enqueue(task) {
+    if (closing || phase === 'closing' || phase === 'closed' || phase === 'failed') {
+      return Promise.reject(new Error(`The agent runtime is ${phase}.`));
+    }
+    if (queuedCalls >= MAXIMUM_QUEUED_CALLS) {
+      return Promise.reject(new Error('The preview call queue is full. Retry after pending calls finish.'));
+    }
+    queuedCalls++;
+    const result = queue.then(() => {
+      if (closing || phase === 'closed' || phase === 'failed') {
+        throw new Error(`The agent runtime is ${closing ? 'closing' : phase}.`);
+      }
+      return task();
+    });
+    queue = result.catch(() => {}).finally(() => {
+      queuedCalls--;
+    });
+    return result;
+  }
+
+  async function shutdownResources() {
+    try {
+      await browserInstance?.close();
+    } finally {
+      browserInstance = undefined;
+      page = undefined;
+      if (httpServer?.listening) {
+        httpServer.closeAllConnections();
+        await new Promise((resolve, reject) => httpServer.close(error => error ? reject(error) : resolve()));
+      }
+      httpServer = undefined;
+    }
+  }
+
+  // The page shares engine chunks with the package entries, so it asks for them by name next to preview.js.
+  function serveEngineChunk(url, response) {
+    const chunkDirectory = fileURLToPath(new URL('../', previewUrl));
+    readFile(join(chunkDirectory, url.slice(1))).then(bytes => {
+      response.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      response.end(bytes);
+    }, () => {
+      response.writeHead(404);
+      response.end();
+    });
+  }
+
+  // Mesh booleans load Manifold and recipe physics loads Rapier, both optional peer dependencies, from the host's
+  // node_modules. Without one the page gets a 404 and the edit reports the install command.
+  function serveVendorFile({ resolve, type }, response) {
+    let path;
+    try {
+      path = resolve(createRequire(import.meta.url));
+    } catch {
+      response.writeHead(404);
+      response.end();
+      return;
+    }
+    readFile(path).then(bytes => {
+      response.setHeader('Content-Type', type);
+      response.end(bytes);
+    }, () => {
+      response.writeHead(404);
+      response.end();
+    });
+  }
+
+  async function boot() {
+    if (page) {
+      return;
+    }
+    phase = 'starting';
+    try {
+      const [{ chromium }, code] = await Promise.all([
+        import('playwright-core'),
+        readFile(previewUrl, 'utf8'),
+      ]);
+      httpServer = createServer((request, response) => {
+        if (!isPreviewHost(request.headers.host, httpServer.address().port)) {
+          response.writeHead(403);
+          response.end();
+          return;
+        }
+        response.setHeader('Cache-Control', 'no-store');
+        response.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' blob:");
+        const vendor = request.method === 'GET' ? VENDOR_FILES[request.url] : undefined;
+        if (vendor) {
+          serveVendorFile(vendor, response);
+          return;
+        }
+        if (request.method === 'GET' && request.url !== '/preview.js' && ENGINE_CHUNK_URL.test(request.url)) {
+          serveEngineChunk(request.url, response);
+          return;
+        }
+        if (request.method !== 'GET' || !['/', '/preview.js'].includes(request.url)) {
+          response.writeHead(404);
+          response.end();
+          return;
+        }
+        response.setHeader('Content-Type', request.url === '/' ? 'text/html; charset=utf-8' : 'application/javascript; charset=utf-8');
+        response.end(request.url === '/' ? html : code);
+      });
+      httpServer.on('upgrade', (request, socket, head) => {
+        const accepted = isPreviewHost(request.headers.host, httpServer.address().port)
+          && activeFrameReceiver?.handleUpgrade(request, socket, head);
+        if (!accepted) socket.destroy();
+      });
+      await new Promise((resolve, reject) => {
+        httpServer.once('error', reject);
+        httpServer.listen(0, '127.0.0.1', resolve);
+      });
+      const origin = `http://127.0.0.1:${httpServer.address().port}`;
+      const args = ['--enable-webgl', '--ignore-gpu-blocklist', '--disable-renderer-backgrounding'];
+      if (backend === 'cpu') {
+        args.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader');
+      }
+      browserInstance = await chromium.launch({ headless: true, args,
+        ...(browserPath ? { executablePath: browserPath } : { channel: 'chrome' }),
+      });
+      page = await browserInstance.newPage({ viewport: { width: 768, height: 512 }, deviceScaleFactor: 1 });
+      await page.route('**/*', route => {
+        const url = new URL(route.request().url());
+        return url.origin === origin ? route.continue() : route.abort();
+      });
+      page.setDefaultTimeout(15000);
+      if (backend === 'gpu') await page.exposeFunction('__67jsNativeBake', answerNativeBake);
+      if (!kernelWorkers) {
+        await page.addInitScript(() => { globalThis.__67jsKernelWorkers = 'off'; });
+      }
+      // A kernel that fell back to the main thread says so on the page console; keep that note in the server's stderr.
+      page.on?.('console', message => {
+        if (message.text().startsWith('67js kernel fallback')) console.error(message.text());
+      });
+      await page.goto(origin);
+      await page.waitForFunction(() => Boolean(window.__agentPreview));
+      phase = 'ready';
+    } catch (error) {
+      phase = 'failed';
+      await shutdownResources();
+      throw error;
+    }
+  }
+
+  // The page's bridge to the native tracer for recipe bakes: `probe` says whether it can run, `trace` bakes the texels the page
+  // packed. A failure comes back as `{ error }` so the page falls back to its own GPU kernel, and the cause is remembered, so
+  // later bakes and render jobs skip the attempt.
+  async function answerNativeBake(request) {
+    nativeTracerLocator ??= createNativeTracerLocator();
+    const found = await nativeTracerLocator.find();
+    if (request.action === 'probe') return { available: Boolean(found.tracer) };
+    if (!found.tracer) return { error: found.reason };
+    try {
+      return traceTexelsNative({ tracer: found.tracer, request, maxSeconds: BAKE_WORKER_MAXIMUM_SECONDS });
+    } catch (error) {
+      if (!isNativeTimeLimitError(error)) nativeTracerLocator.markUnusable(error.message);
+      return { error: error.message };
+    }
+  }
+
+  function requireSession(sessionId) {
+    if (!activeSessionId || sessionId !== activeSessionId) {
+      throw new Error(sessionProblem(sessionId, activeSessionId));
+    }
+  }
+
+  async function invoke(method, input, timeoutMs = EVALUATION_TIMEOUT_MS) {
+    requireSession(input.sessionId);
+    if (!browserInstance?.isConnected() || page.isClosed()) {
+      phase = 'failed';
+      throw new Error('The preview browser disconnected. The scene cannot be recovered from this runtime.');
+    }
+    return evaluate(method, input, page, timeoutMs);
+  }
+
+  async function evaluate(method, input, target = page, timeoutMs = EVALUATION_TIMEOUT_MS) {
+    assertCombinedAssetBytes(input);
+    let timer;
+    let timedOut = false;
+    try {
+      return await Promise.race([
+        target.evaluate(({ method, input }) => window.__agentPreview[method](input), { method, input }),
+        new Promise((resolve, reject) => {
+          timer = setTimeout(() => {
+            timedOut = true;
+            if (target === page) phase = 'failed';
+            reject(new Error(target === page
+              ? `The preview operation exceeded ${timeoutMs / 1000} seconds. This runtime must be closed.`
+              : `The private render operation exceeded ${timeoutMs / 1000} seconds.`));
+          }, timeoutMs);
+        }),
+      ]);
+    } catch (error) {
+      if (timedOut) {
+        if (target === page) {
+          activeSessionId = null;
+          await shutdownResources();
+        } else {
+          await target.close();
+        }
+      }
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function runJob({ jobId, directory, snapshot, settings, signal, progress }) {
+    let jobPage;
+    let encoder;
+    let frameReceiver;
+    let pageEncodes = false;
+    let suspended = false;
+    const sessionId = activeSessionId;
+    const started = performance.now();
+    const metrics = { backend, requestedWidth: settings.width, requestedHeight: settings.height,
+      renderSeconds: 0, captureSeconds: 0, peakNodeBytes: 0, peakBrowserHeap: 0, maximumPendingFrames: 1 };
+    const abort = () => { jobPage?.close().catch(() => {}); };
+    signal.addEventListener('abort', abort, { once: true });
+    try {
+      signal.throwIfAborted();
+      await enqueue(async () => {
+        await invoke('suspend', { sessionId });
+        suspended = true;
+      });
+      signal.throwIfAborted();
+      jobPage = await browserInstance.newPage({ viewport: { width: settings.width, height: settings.height }, deviceScaleFactor: 1 });
+      signal.throwIfAborted();
+      const origin = `http://127.0.0.1:${httpServer.address().port}`;
+      await jobPage.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+      jobPage.setDefaultTimeout(15000);
+      await jobPage.goto(origin);
+      await jobPage.waitForFunction(() => Boolean(window.__agentPreview));
+      const input = { sessionId: jobId, recipe: snapshot.recipe, memoryBudgetMiB: memory, backend, ...(settings.transparent ? { transparent: true } : {}),
+        ...(snapshot.assetBytes ? { data: snapshot.assetBytes.toString('base64'), ...(await motionSources([snapshot.recipe.motion])) } : await placedAssetData(snapshot.recipe)) };
+      const created = await jobPage.evaluate(({ method, input }) => window.__agentPreview[method](input),
+        { method: snapshot.assetBytes ? 'createAsset' : 'create', input });
+      const width = settings.kind === 'video' ? Math.floor(created.render.width / 2) * 2 : created.render.width;
+      const height = settings.kind === 'video' ? Math.floor(created.render.height / 2) * 2 : created.render.height;
+      if (width < 64 || height < 64) throw new Error('Render budget reduced the job below its minimum output size.');
+      await jobPage.setViewportSize({ width, height });
+      const session = await jobPage.context().newCDPSession(jobPage);
+      const region = settings.region;
+      if (settings.format && settings.format !== 'png') await jobPage.evaluate(prepareInput => window.__agentPreview.prepareFloatOutput(prepareInput), { sessionId: jobId });
+      // A memory budget can shrink the frame below the size the region was chosen for.
+      if (region && (region.x + region.width > width || region.y + region.height > height)) {
+        throw new Error(`The region lies outside the rendered frame, which the memory budget reduced to ${width}x${height}.`);
+      }
+      const outputWidth = region?.width ?? width;
+      const outputHeight = region?.height ?? height;
+      const format = settings.format ?? 'png';
+      const highPrecision = format !== 'png';
+      const artifactExtension = format === 'exr' ? 'exr' : 'png';
+      const artifactMimeType = format === 'exr' ? 'image/x-exr' : 'image/png';
+      // A transparent canvas shows the page behind it in a screenshot, so the page and the browser's default are made clear.
+      if (settings.transparent) {
+        await session.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
+        await jobPage.evaluate(() => {
+          document.documentElement.style.background = 'transparent';
+          document.body.style.background = 'transparent';
+        });
+      }
+      const artifacts = [];
+      const timeline = settings.timeline ? snapshot.recipe.timeline : undefined;
+      const audio = settings.audio ? await prepareAudio(settings) : undefined;
+      if (settings.kind === 'video') {
+        // With NVENC the page encodes each frame in the browser and sends only the H.264 chunks over a socket on the
+        // preview's own port (issue #301). Otherwise, or when the browser cannot encode this size, frames are screenshots.
+        frameReceiver = createFrameReceiver({ maximumBytes: width * height * 4 });
+        activeFrameReceiver = frameReceiver;
+        const frameSocketUrl = `ws://127.0.0.1:${httpServer.address().port}${frameReceiver.path}`;
+        // A path traced frame is a PNG made outside the page's drawing buffer, so the browser encoder has nothing to encode.
+        if (settings.encoder === 'nvenc' && !settings.renderer && !region) {
+          const pageEncoder = await startVideoEncoderInPage(jobPage, frameSocketUrl,
+            { width, height, fps: settings.fps, quantizer: DEFAULT_PAGE_ENCODER_QUANTIZER });
+          pageEncodes = pageEncoder.supported;
+        }
+        encoder = createFrameEncoder({ executable: ffmpeg, output: join(directory, 'render.mp4.partial'),
+          fps: settings.fps, format: pageEncodes ? 'h264' : settings.renderer ? 'png' : 'jpeg', width: outputWidth, height: outputHeight, signal, maximumFrameBytes: MAXIMUM_JOB_FRAME_BYTES, backend: settings.encoder === 'nvenc' ? 'gpu' : 'cpu',
+          audioArguments: settings.audio ? audioInputArguments(audio.path, settings.audio.offset) : [],
+          audioCodec: settings.audio?.track === 'pcm' ? 'pcm' : 'aac' });
+        if (pageEncodes) frameReceiver.onChunk(chunk => encoder.writeChunk(chunk));
+        metrics.videoEncoder = pageEncodes ? 'browser-h264' : settings.encoder === 'nvenc' ? 'h264_nvenc' : 'libx264';
+      }
+      if (timeline) metrics.shots = filmTimelineShotStarts(timeline);
+      for (let frame = 0; frame < settings.frameCount; frame++) {
+        signal.throwIfAborted();
+        const elapsed = settings.kind === 'video' ? frame / settings.fps
+          : settings.kind === 'stills' ? settings.duration * frame / (settings.frameCount - 1) : 0;
+        // A timeline job reads one clock for the shot, the motion and the renderer, so a seek matches the frame in a video.
+        const timelineTime = timeline ? Math.min(filmTimelineDuration(timeline), settings.timeline.start + elapsed) : undefined;
+        const shotSample = timeline ? sampleFilmTimeline(timeline, snapshot.recipe, timelineTime) : undefined;
+        const frameInput = { sessionId: jobId, ...(highPrecision ? { floatOutput: true } : {}),
+          rendererTime: (settings.rendererTime?.start ?? 0) + (timelineTime ?? elapsed) * (settings.rendererTime?.rate ?? 1),
+          ...(settings.motion ? { motionTime: settings.motion.start + elapsed } : {}),
+          ...(shotSample?.motionTime == null ? {} : { motionTime: shotSample.motionTime }),
+          ...(shotSample?.camera ? { camera: shotSample.camera } : {}),
+          ...(shotSample?.depthOfField ? { depthOfField: shotSample.depthOfField } : {}),
+          ...(shotSample && shotSample.brightness < 1 ? { brightness: shotSample.brightness } : {}),
+          ...(settings.animation ? { animation: { clip: settings.animation.clip, time: settings.animation.start + elapsed } } : {}) };
+        const renderStarted = performance.now();
+        if (settings.renderer) {
+          const { type, ...tracerOptions } = settings.renderer;
+          if (settings.renderer.backend === 'gpu' && backend === 'cpu') throw new Error('renderer.backend "gpu" needs a runtime on the GPU backend, and this one runs on SwiftShader.');
+          const choice = await chooseDenoiser(settings.renderer.denoise);
+          nativeTracerLocator ??= createNativeTracerLocator();
+          const trace = await chooseTraceBackend({ requested: settings.renderer.backend, runtimeBackend: backend, locator: nativeTracerLocator });
+          const traceOptions = { width, height, ...tracerOptions, backend: trace.backend === 'native' ? 'gpu' : trace.backend, denoise: choice.denoise, threads: PATH_TRACER_THREADS };
+          let traced;
+          let backendNote = trace.note;
+          if (trace.backend === 'native') {
+            try {
+              const exported = await jobPage.evaluate(input => window.__agentPreview.exportNativeScene(input), { ...frameInput, options: { width, height, bounces: tracerOptions.bounces, seed: tracerOptions.seed, fireflyClamp: 20, noiseThreshold: tracerOptions.noiseThreshold } });
+              traced = await traceFrameNative({ tracer: trace.tracer, exported, width, height, samples: tracerOptions.samples, bounces: tracerOptions.bounces,
+                seed: tracerOptions.seed, denoise: choice.denoise === true ? 'wavelet' : choice.denoise === false ? 'none' : choice.denoise, denoiser: choice.denoiser,
+                maxSeconds: tracerOptions.maxSeconds, noiseThreshold: tracerOptions.noiseThreshold });
+            } catch (error) {
+              // Past maxSeconds the job fails as it does on every backend; falling back would only run it twice as long.
+              if (isNativeTimeLimitError(error)) throw error;
+              nativeTracerLocator.markUnusable(error.message);
+              backendNote = (await nativeTracerLocator.find()).reason;
+              traceOptions.backend = backend === 'cpu' ? 'cpu' : 'gpu';
+              backendNote += ' The ' + traceOptions.backend + ' backend ran instead.';
+            }
+          }
+          if (!traced) {
+            traced = await jobPage.evaluate(input => window.__agentPreview.pathTrace(input), { ...frameInput, options: traceOptions });
+            if (traced.features) {
+              traced = await finishWithOidn({ traced, denoiser: choice.denoiser, drawLinear: input => jobPage.evaluate(drawInput => window.__agentPreview.finishPathTrace(drawInput), input) });
+            }
+          }
+          if (backendNote) traced.report.backendNote = backendNote;
+          if (choice.note) traced.report.denoiserNote = choice.note;
+          metrics.renderSeconds += (performance.now() - renderStarted) / 1000;
+          metrics.width = width;
+          metrics.height = height;
+          metrics.pathTracer = traced.report;
+          const tracedBytes = Buffer.from(traced.data, 'base64');
+          if (tracedBytes.length > MAXIMUM_JOB_FRAME_BYTES) throw new Error('Path traced frame exceeded 12 MiB.');
+          if (encoder) {
+            await encoder.writeFrame(tracedBytes);
+          } else {
+            const filename = settings.kind === 'image' ? 'render.png' : `frame-${frame}.png`;
+            await writeFile(join(directory, `${filename}.partial`), tracedBytes, { flag: 'wx' });
+            artifacts.push({ temporary: `${filename}.partial`, filename, mimeType: 'image/png' });
+          }
+          await progress({ frames: frame + 1, maximumPendingFrames: 1 });
+          continue;
+        }
+        // A video frame is read in the same task as its draw, because the browser clears the drawing buffer after presenting.
+        const rendered = await jobPage.evaluate(async ({ input, encodeIndex }) => {
+          const drawStarted = performance.now();
+          const result = await window.__agentPreview.frame(input);
+          if (encodeIndex === null) return result;
+          window.__finishDraw();
+          const drawMilliseconds = performance.now() - drawStarted;
+          return { ...result, drawMilliseconds, pageEncoded: await window.__encodeFrame(encodeIndex) };
+        }, { input: { ...frameInput, diagnose: frame === 0 }, encodeIndex: pageEncodes ? frame : null });
+        const roundTripSeconds = (performance.now() - renderStarted) / 1000;
+        const drawSeconds = rendered.pageEncoded ? rendered.drawMilliseconds / 1000 : roundTripSeconds;
+        metrics.renderSeconds += drawSeconds;
+        metrics.captureSeconds += roundTripSeconds - drawSeconds;
+        if (backend === 'cpu' && !/swiftshader/i.test(rendered.graphics)) throw new Error('CPU job did not select SwiftShader.');
+        metrics.graphics = rendered.graphics;
+        metrics.width = width;
+        metrics.height = height;
+        metrics.estimatedBytes = rendered.estimatedBytes;
+        mergeFrameDiagnostics(metrics, rendered.diagnostics);
+        async function captureFrameBytes() {
+          if (rendered.pageEncoded) {
+            signal.throwIfAborted();
+            return undefined;
+          }
+          const captureStarted = performance.now();
+          const captured = await session.send('Page.captureScreenshot', { fromSurface: true,
+            format: settings.kind === 'video' ? 'jpeg' : 'png',
+            ...(region ? { clip: { ...region, scale: 1 } } : {}),
+            ...(settings.kind === 'video' ? { quality: 95 } : { optimizeForSpeed: true }) });
+          const captureBytes = Buffer.from(captured.data, 'base64');
+          metrics.captureSeconds += (performance.now() - captureStarted) / 1000;
+          if (captureBytes.length > MAXIMUM_JOB_FRAME_BYTES) throw new Error('Captured job frame exceeded 12 MiB.');
+          signal.throwIfAborted();
+          return captureBytes;
+        }
+        // 16-bit PNG and EXR come from a float readback of the same frame (or of its pass), encoded here.
+        async function captureHighPrecisionBytes(pass) {
+          const captureStarted = performance.now();
+          const read = await jobPage.evaluate(readInput => window.__agentPreview.readFloat(readInput),
+            { sessionId: jobId, source: pass ? 'pass' : 'frame', ...(region ? { region } : {}) });
+          const readBytes = Buffer.from(read.data, 'base64');
+          const pixels = new Float32Array(readBytes.buffer.slice(readBytes.byteOffset, readBytes.byteOffset + readBytes.length));
+          const encodedBytes = encodeRenderOutput({ format, pixels, width: read.width, height: read.height, pass,
+            hasAlpha: settings.transparent === true, depthRange: RENDER_PASS_DEPTH_RANGE });
+          metrics.captureSeconds += (performance.now() - captureStarted) / 1000;
+          if (encodedBytes.length > MAXIMUM_JOB_FRAME_BYTES * HIGH_PRECISION_FRAME_FACTOR) throw new Error('Rendered frame exceeded the high-precision size limit.');
+          signal.throwIfAborted();
+          return encodedBytes;
+        }
+        async function writeArtifact(filename, artifactBytes) {
+          await writeFile(join(directory, `${filename}.partial`), artifactBytes, { flag: 'wx' });
+          artifacts.push({ temporary: `${filename}.partial`, filename, mimeType: artifactMimeType });
+        }
+        const bytes = highPrecision ? await captureHighPrecisionBytes(undefined) : await captureFrameBytes();
+        if (encoder) {
+          if (bytes) await encoder.writeFrame(bytes);
+        }
+        else {
+          const stem = settings.kind === 'image' ? 'render' : `frame-${frame}`;
+          await writeArtifact(`${stem}.${artifactExtension}`, bytes);
+          // Passes follow the lit image of the same instant, so each seek yields every file for that frame.
+          for (const pass of settings.passes ?? []) {
+            const passInfo = await jobPage.evaluate(input => window.__agentPreview.frame(input),
+              { ...frameInput, floatOutput: false, pass, passDepthRange: RENDER_PASS_DEPTH_RANGE, ...(highPrecision ? { passFloat: true } : {}) });
+            await writeArtifact(`${stem}-${pass}.${artifactExtension}`, highPrecision ? await captureHighPrecisionBytes(pass) : await captureFrameBytes());
+            if (pass === 'depth') metrics.depthRangeMetres = RENDER_PASS_DEPTH_RANGE;
+            if (pass === 'objectId') {
+              metrics.objectNames = passInfo.objectNames.slice(0, MAXIMUM_OBJECT_NAMES);
+              metrics.objectNamesTruncated = passInfo.objectNames.length > MAXIMUM_OBJECT_NAMES;
+            }
+          }
+        }
+        metrics.peakNodeBytes = Math.max(metrics.peakNodeBytes, process.memoryUsage().rss);
+        const heap = await session.send('Runtime.getHeapUsage');
+        metrics.peakBrowserHeap = Math.max(metrics.peakBrowserHeap, heap.usedSize);
+        if (metrics.peakNodeBytes > 512 * 1024 ** 2 || metrics.peakBrowserHeap > 256 * 1024 ** 2) {
+          throw new Error('Render job exceeded its Node RSS or sampled browser heap guard.');
+        }
+        await progress({ frames: frame + 1, maximumPendingFrames: 1 });
+      }
+      if (encoder) {
+        if (pageEncodes) await jobPage.evaluate(() => window.__finishVideoEncoder());
+        metrics.encoder = await encoder.finish();
+        if (audio) metrics.sync = await measureSync(join(directory, 'render.mp4.partial'));
+        artifacts.push({ temporary: 'render.mp4.partial', filename: 'render.mp4', mimeType: 'video/mp4' });
+      }
+      metrics.elapsedSeconds = (performance.now() - started) / 1000;
+      return { artifacts, metrics };
+    } finally {
+      signal.removeEventListener('abort', abort);
+      activeFrameReceiver = undefined;
+      frameReceiver?.close();
+      try { await encoder?.close(); }
+      finally {
+        try {
+          if (jobPage && !jobPage.isClosed()) {
+            try { await jobPage.evaluate(sessionId => window.__agentPreview.dispose({ sessionId }), jobId); }
+            finally { await jobPage.close(); }
+          }
+        }
+        finally {
+          if (suspended && !closing) {
+            try {
+              await enqueue(() => invoke('resume', { sessionId }));
+              phase = 'ready';
+            } catch (error) {
+              phase = 'failed';
+              throw new Error(`Preview recovery failed after render job: ${error.message}`);
+            }
+          } else if (!closing && phase !== 'failed') phase = 'ready';
+        }
+      }
+    }
+  }
+
+  // The audio must cover the video from its offset, or ffmpeg would cut the picture short at the end of the sound.
+  async function prepareAudio(settings) {
+    if (!audioLibrary) throw new Error('Configure --audio with an absolute folder before rendering audio.');
+    const path = await audioLibrary.resolve(settings.audio.file);
+    const fileSeconds = await measureStreamSeconds(ffmpeg, path, 'audio');
+    const videoSeconds = settings.frameCount / settings.fps;
+    const availableSeconds = fileSeconds - settings.audio.offset;
+    if (availableSeconds + SYNC_TOLERANCE_SECONDS < videoSeconds) {
+      throw new RangeError(`Audio has ${availableSeconds.toFixed(2)} s after its offset but the video lasts ${videoSeconds.toFixed(2)} s.`);
+    }
+    return { path, availableSeconds };
+  }
+
+  // Decodes both streams of the finished file; a gap beyond the encoder delay means picture and sound drifted apart.
+  async function measureSync(path) {
+    const videoSeconds = await measureStreamSeconds(ffmpeg, path, 'video', { format: 'mp4' });
+    const audioSeconds = await measureStreamSeconds(ffmpeg, path, 'audio', { format: 'mp4' });
+    const differenceSeconds = audioSeconds - videoSeconds;
+    if (Math.abs(differenceSeconds) > SYNC_TOLERANCE_SECONDS) {
+      throw new Error(`Audio and video lengths differ by ${(differenceSeconds * 1000).toFixed(0)} ms.`);
+    }
+    return { videoSeconds, audioSeconds, differenceSeconds, toleranceSeconds: SYNC_TOLERANCE_SECONDS };
+  }
+
+  return Object.freeze({
+    async capabilities() {
+      return {
+        scene: { ...AGENT_SCENE_CAPABILITIES, postPasses: USER_PASS_CAPABILITIES, meshBlend: MESH_BLEND_CAPABILITIES, materialSnippet: MATERIAL_SNIPPET_CAPABILITIES, vegetation: VEGETATION_CAPABILITY_NOTE, crowd: CROWD_CAPABILITY_NOTE, textureSequence: TEXTURE_SEQUENCE_CAPABILITIES },
+        sceneLimits: SCENE_LIMITS,
+        preview: { backend, memoryBudgetMiB: memory, maximumWidth: 1024, maximumHeight: 1024, maximumImageBytes: MAXIMUM_IMAGE_BYTES, maximumActiveScenes: 1, maximumQueuedCalls: MAXIMUM_QUEUED_CALLS, evaluationTimeoutMs: EVALUATION_TIMEOUT_MS },
+        review: { ...REVIEW_LIMITS, backend, memoryBudgetMiB: memory, evaluationTimeoutMs: EVALUATION_TIMEOUT_MS,
+          totalTimeoutMs: EVALUATION_TIMEOUT_MS,
+          sourcePreserved: true, defaultMotionTime: null, defaultRendererTime: 0, branches: BRANCH_LIMITS },
+        phase: closing && phase !== 'closed' ? 'closing' : phase,
+        availableIn: packageMetadata.version,
+        assets: {
+          configured: Boolean(assetRoot), formats: ['self-contained GLB', 'PNG, JPEG or WebP image (map sequence frame)'],
+          maximumBytes: AGENT_ASSET_LIMITS.maxBytes, maximumAssets: AGENT_ASSET_LIMITS.maxAssets, maximumCombinedBytes: AGENT_ASSET_LIMITS.maxCombinedBytes,
+          maximumVertices: AGENT_ASSET_LIMITS.maxVertices, maximumParts: AGENT_ASSET_LIMITS.maxParts, maximumTexturePixels: AGENT_ASSET_LIMITS.maxTexturePixels,
+          maximumJoints: AGENT_ASSET_LIMITS.maxJoints, maximumClips: AGENT_ASSET_LIMITS.maxClips,
+          commands: ['set-root', 'set-asset-node', 'set-motion', 'set-animation', 'set-material', 'set-camera', 'set-environment', 'set-effects', 'set-shadow'],
+        },
+        jobs: { configured: Boolean(jobRoot), kinds: ['image', 'stills', 'video'], passes: RENDER_PASS_NAMES, pathTracer: PATH_TRACER_CAPABILITIES, maximumActiveJobs: 1,
+          maximumWidth: MAXIMUM_JOB_SIDE, maximumHeight: MAXIMUM_JOB_SIDE, maximumPixels: MAXIMUM_JOB_PIXELS,
+          maximumDuration: MAXIMUM_VIDEO_SECONDS, maximumFps: 30, maximumFrames: 900, maximumStills: 8,
+          encoder: 'H.264', encoders: VIDEO_ENCODERS, audio: Boolean(audioRoot), timeline: true, previewSuspendedDuringJob: true,
+          glbExport: { maximumBytes: MAXIMUM_GLB_BYTES, maximumKept: MAXIMUM_KEPT_GLBS, maximumTextureSize: 4096 },
+          records: jobRoot ? (await jobs()).list().map(record => ({ jobId: record.jobId, state: record.state,
+            sourceRevision: record.sourceRevision, progress: record.progress })) : [] },
+        unsupported: ['remote asset providers', 'arbitrary code execution', 'imported morph track authoring'],
+      };
+    },
+    create({ recipe }) {
+      return enqueue(async () => {
+        if (activeSessionId) {
+          throw new Error('Dispose the current scene before creating another.');
+        }
+        await boot();
+        const sessionId = randomUUID();
+        const result = await evaluate('create', { recipe, sessionId, memoryBudgetMiB: memory, backend, ...(await placedAssetData(recipe)) }, page, recipe?.bake ? BAKE_EVALUATION_TIMEOUT_MS : EVALUATION_TIMEOUT_MS);
+        activeSessionId = sessionId;
+        activeSceneHasBake = Boolean(recipe?.bake);
+        return result;
+      });
+    },
+    assetCatalog() {
+      return enqueue(async () => assetRoot ? { configured: true, ...(await catalog()).list() } : { configured: false, assets: [] });
+    },
+    createAsset({ recipe }) {
+      return enqueue(async () => {
+        if (activeSessionId) throw new Error('Dispose the current scene before creating another.');
+        const bytes = await (await catalog()).read(recipe.assetId);
+        await boot();
+        const sessionId = randomUUID();
+        const result = await evaluate('createAsset', { recipe, data: bytes.toString('base64'), sessionId, memoryBudgetMiB: memory, backend, ...(await motionSources([recipe.motion])) });
+        activeSessionId = sessionId;
+        return result;
+      });
+    },
+    inspect(input) {
+      return enqueue(() => invoke('inspect', input));
+    },
+    inspectMeshes(input) {
+      return enqueue(() => invoke('inspectMeshes', input));
+    },
+    walkMap({ assetId, ...input }) {
+      if (assetId === undefined) return enqueue(() => invoke('walkMap', input));
+      if (input.sessionId !== undefined) return Promise.reject(new TypeError('scene_walkmap takes a sessionId or an assetId, not both.'));
+      // Query-only: the preview page parses the textureless geometry and queries it, with no scene and no render, so it may
+      // pass the render vertex cap. The page keeps one scene and asks for the file only when it does not hold it.
+      return enqueue(async () => {
+        await boot();
+        const request = { ...input, assetId };
+        const cached = await evaluate('queryOnlyWalkMap', request, page, QUERY_ONLY_TIMEOUT_MS);
+        if (!cached.needsData) return cached;
+        const stripped = geometryOnlyGlb(await (await catalog()).read(assetId));
+        return evaluate('queryOnlyWalkMap', { ...request, data: stripped.toString('base64') }, page, QUERY_ONLY_TIMEOUT_MS);
+      });
+    },
+    setMeshStack(input) {
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        return invoke('setMeshStack', input);
+      });
+    },
+    editMesh(input) {
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        return invoke('editMesh', input);
+      });
+    },
+    apply(input) {
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        if (input.branch !== undefined) {
+          const { branch, ...rest } = input;
+          return invoke('branchApply', { ...rest, name: validateBranchName(branch) });
+        }
+        const bakeAfter = bakeAfterOperations(input.operations);
+        const rebakes = activeSceneHasBake || bakeAfter === true;
+        const motions = (input.operations ?? []).filter(operation => operation.type === 'set-motion').map(operation => operation.motion);
+        const applied = await invoke('apply', { ...input, ...(await motionSources(motions)), ...(await placedAssetData(input.operations)) }, rebakes ? BAKE_EVALUATION_TIMEOUT_MS : EVALUATION_TIMEOUT_MS);
+        activeSceneHasBake = bakeAfter ?? activeSceneHasBake;
+        return applied;
+      });
+    },
+    look(input) {
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        requireSession(input.sessionId);
+        const width = input.width ?? 768;
+        const height = input.height ?? 512;
+        if (![width, height].every(value => Number.isInteger(value) && value >= 64 && value <= 1024)) {
+          throw new RangeError('Preview dimensions must be integers from 64 to 1024.');
+        }
+        await page.setViewportSize({ width, height });
+        const result = await invoke('look', { sessionId: input.sessionId,
+          ...(input.motionTime !== undefined ? { motionTime: input.motionTime } : {}),
+          ...(input.labels ? { labels: true } : {}) });
+        if (Buffer.byteLength(result.data, 'base64') > MAXIMUM_IMAGE_BYTES) {
+          throw new Error('The PNG exceeds the 1 MiB image response budget. Request a smaller preview.');
+        }
+        result.metadata.requestedWidth = width;
+        result.metadata.requestedHeight = height;
+        result.metadata.backend = backend;
+        return result;
+      });
+    },
+    checkpoint(input) {
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        return invoke('checkpoint', { ...input, checkpointId: randomUUID() });
+      });
+    },
+    review(input) {
+      let settings;
+      try { settings = normalizeReview(input); }
+      catch (error) { return Promise.reject(error); }
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        requireSession(settings.sessionId);
+        const snapshot = await invoke('snapshot', settings);
+        const branchRecipes = new Map();
+        for (const name of settings.branchNames) {
+          branchRecipes.set(name, await invoke('branchRecipe', { sessionId: settings.sessionId, name }));
+        }
+        const assetBytes = snapshot.recipe.format === '67js.asset' ? await (await catalog()).read(snapshot.recipe.assetId) : undefined;
+        let privateSessionId;
+        const started = performance.now();
+        let suspended = false;
+        let privateCreated = false;
+        let session;
+        let output;
+        let deadlineExpired = false;
+        let cancellationReason;
+        const cancellation = new Promise((resolve, reject) => {
+          cancelReview = error => {
+            cancellationReason ??= error;
+            reject(cancellationReason);
+            reviewPage?.close().catch(() => {});
+          };
+        });
+        // Cancellation can arrive during source suspension, before acquisition attaches its race.
+        cancellation.catch(() => {});
+        const deadline = setTimeout(() => {
+          deadlineExpired = true;
+          cancelReview(new Error('The review exceeded its total 30 second deadline.'));
+        }, EVALUATION_TIMEOUT_MS);
+        function requireReviewOpen() {
+          if (deadlineExpired) throw new Error('The review exceeded its total 30 second deadline.');
+          if (closing) throw new Error('The agent runtime is closing.');
+        }
+        async function reviewEvaluate(method, value) {
+          requireReviewOpen();
+          const result = await evaluate(method, value, reviewPage);
+          requireReviewOpen();
+          return result;
+        }
+        try {
+          await invoke('suspend', { sessionId: settings.sessionId });
+          suspended = true;
+          phase = 'reviewing';
+          requireReviewOpen();
+          const acquisition = browserInstance.newPage({ viewport: { width: settings.width, height: settings.height }, deviceScaleFactor: 1 })
+            .then(async acquired => {
+              if (cancellationReason) {
+                await acquired.close();
+                throw cancellationReason;
+              }
+              return acquired;
+            });
+          reviewPage = await Promise.race([acquisition, cancellation]);
+          requireReviewOpen();
+          const origin = `http://127.0.0.1:${httpServer.address().port}`;
+          await reviewPage.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+          reviewPage.setDefaultTimeout(15000);
+          await reviewPage.goto(origin);
+          await reviewPage.waitForFunction(() => Boolean(window.__agentPreview));
+          await reviewEvaluate('reviewBegin', { width: settings.gridWidth, height: settings.gridHeight });
+          session = await reviewPage.context().newCDPSession(reviewPage);
+          const shots = [];
+          let peakBrowserHeap = 0;
+          let peakNodeBytes = 0;
+          for (const group of settings.groups) {
+            const branchRecipe = group.branch === undefined ? undefined : branchRecipes.get(group.branch);
+            privateSessionId = randomUUID();
+            await reviewEvaluate(branchRecipe || !assetBytes ? 'create' : 'createAsset', { sessionId: privateSessionId,
+              recipe: branchRecipe ? branchRecipe.recipe : snapshot.recipe, memoryBudgetMiB: memory, backend,
+              ...(!branchRecipe && assetBytes ? { data: assetBytes.toString('base64'), ...(await motionSources([snapshot.recipe.motion])) } : {}),
+              ...(!assetBytes ? await placedAssetData(branchRecipe ? branchRecipe.recipe : snapshot.recipe) : {}) });
+            privateCreated = true;
+            for (const index of group.shotIndexes) {
+              const rendered = await reviewEvaluate('reviewShot', { sessionId: privateSessionId, shot: settings.shots[index], index,
+                width: settings.width, height: settings.height, columns: settings.columns, labels: settings.labels });
+              if (backend === 'cpu' && !/swiftshader/i.test(rendered.graphics)) throw new Error('CPU review did not select SwiftShader.');
+              peakNodeBytes = Math.max(peakNodeBytes, process.memoryUsage().rss);
+              peakBrowserHeap = Math.max(peakBrowserHeap, (await session.send('Runtime.getHeapUsage')).usedSize);
+              if (peakNodeBytes > 512 * 1024 ** 2 || peakBrowserHeap > 256 * 1024 ** 2) {
+                throw new Error('Review exceeded its Node RSS or sampled browser heap guard.');
+              }
+              shots[index] = { ...rendered, ...(group.branch === undefined ? {} : { branch: group.branch, branchStale: branchRecipe.stale }) };
+            }
+            await reviewEvaluate('dispose', { sessionId: privateSessionId });
+            privateCreated = false;
+          }
+          const result = await reviewEvaluate('reviewResult', { sessionId: privateSessionId });
+          if (Buffer.byteLength(result.data, 'base64') > MAXIMUM_IMAGE_BYTES) throw new Error('The review PNG exceeds the 1 MiB image response budget. Request smaller shots.');
+          output = { ...result, metadata: { sessionId: settings.sessionId, sourceRevision: snapshot.sourceRevision,
+            backend, width: settings.gridWidth, height: settings.gridHeight, shots,
+            peakNodeBytes, peakBrowserHeap, maximumPendingFrames: 1 } };
+        } catch (error) {
+          if (deadlineExpired) throw new Error('The review exceeded its total 30 second deadline.');
+          throw error;
+        } finally {
+          clearTimeout(deadline);
+          cancelReview = undefined;
+          try {
+            if (reviewPage && !reviewPage.isClosed()) {
+              try {
+                if (privateCreated && !closing) await evaluate('dispose', { sessionId: privateSessionId }, reviewPage);
+              } finally {
+                try { await reviewPage.close(); }
+                catch (error) {
+                  phase = 'failed';
+                  await shutdownResources();
+                  throw error;
+                }
+              }
+            }
+          } finally {
+            reviewPage = undefined;
+            await session?.detach().catch(() => {});
+            if (suspended && !closing && phase !== 'failed') {
+              try { await invoke('resume', { sessionId: settings.sessionId }); }
+              catch (error) {
+                phase = 'failed';
+                throw new Error(`Preview recovery failed after review: ${error.message}`);
+              }
+              phase = 'ready';
+            }
+          }
+        }
+        output.metadata.elapsedSeconds = (performance.now() - started) / 1000;
+        return output;
+      });
+    },
+    restore(input) {
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        if (input.branch !== undefined) {
+          return invoke('keepBranch', { sessionId: input.sessionId, name: validateBranchName(input.branch), expectedRevision: input.expectedRevision });
+        }
+        if (input.checkpointId === undefined) throw new TypeError('Restore needs a checkpointId or a branch.');
+        return invoke('restore', input);
+      });
+    },
+    releaseCheckpoint(input) {
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        return invoke('releaseCheckpoint', input);
+      });
+    },
+    exportRecipe(input) {
+      return enqueue(() => invoke('exportRecipe', input));
+    },
+    dispose(input) {
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        const result = await invoke('dispose', input);
+        activeSessionId = null;
+        return result;
+      });
+    },
+    exportGlb({ sessionId, clip, motionTime, maxTextureSize }) {
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        await jobs();
+        const exported = await invoke('exportGlb', { sessionId, clip, motionTime, maxTextureSize, maximumBytes: MAXIMUM_GLB_BYTES });
+        const { data, ...summary } = exported;
+        const file = await saveGlbExport(Buffer.from(data, 'base64'));
+        return { ...summary, ...file };
+      });
+    },
+    submitJob({ sessionId, expectedRevision, settings }) {
+      return enqueue(async () => {
+        await requirePreviewRenderer();
+        const controller = await jobs();
+        if (settings?.audio) {
+          if (!audioLibrary) throw new Error('Configure --audio with an absolute folder before submitting a job with audio.');
+          await audioLibrary.resolve(settings.audio.file);
+        }
+        const snapshot = await invoke('snapshot', { sessionId, expectedRevision });
+        const assetBytes = snapshot.recipe.format === '67js.asset' ? await (await catalog()).read(snapshot.recipe.assetId) : undefined;
+        phase = 'rendering';
+        try {
+          return await controller.submit({ sourceRevision: snapshot.sourceRevision,
+            snapshot: { recipe: snapshot.recipe, clips: snapshot.clips, ...(assetBytes ? { assetBytes } : {}) }, settings });
+        } catch (error) {
+          phase = 'ready';
+          throw error;
+        }
+      });
+    },
+    async jobStatus({ jobId }) {
+      const record = (await jobs()).status(jobId);
+      if (phase === 'rendering' && ['completed', 'cancelled', 'failed', 'interrupted'].includes(record.state)) {
+        await requirePreviewRenderer();
+      }
+      return record;
+    },
+    async cancelJob({ jobId }) {
+      return (await jobs()).cancel(jobId);
+    },
+    async jobResult({ jobId }) {
+      const result = (await jobs()).result(jobId);
+      return { ...result, artifacts: result.artifacts.map(artifact => ({
+        ...artifact, path: join(jobRoot, result.jobId, artifact.filename),
+      })) };
+    },
+    async releaseJob({ jobId }) {
+      return (await jobs()).release(jobId);
+    },
+    /** The ID of the one scene that exists, or null. Tools that take a sessionId default to it. */
+    activeSessionId() {
+      return activeSessionId;
+    },
+    close() {
+      if (!closing) {
+        phase = 'closing';
+        cancelReview?.(new Error('The agent runtime is closing.'));
+        closing = (async () => {
+          try {
+            // The job store goes first: a client that closes the connection waits only a couple of seconds before it kills this
+            // process, and the lock must be given back before the slower browser shutdown.
+            if (jobsPromise) await (await jobsPromise).close();
+            await reviewPage?.close().catch(() => {});
+          } finally {
+            await queue;
+            await shutdownResources();
+          }
+        })().finally(() => {
+          activeSessionId = null;
+          phase = 'closed';
+        });
+      }
+      return closing;
+    },
+  });
+}

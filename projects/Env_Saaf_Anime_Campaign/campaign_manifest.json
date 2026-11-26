@@ -1,0 +1,63 @@
+{
+  "scenes": {
+    "step1_character_sheet": {
+      "image_file": "step1_character_sheet.webp",
+      "image_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\images\\step1_character_sheet.webp",
+      "task_id": "task_5d77ec04246a4aab8a54"
+    },
+    "step2_hero": {
+      "image_file": "step2_hero.webp",
+      "image_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\images\\step2_hero.webp",
+      "video_file": "step2_hero.mp4",
+      "video_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\videos\\step2_hero.mp4"
+    },
+    "step3_scene_a": {
+      "image_file": "step3_scene_a.webp",
+      "image_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\images\\step3_scene_a.webp",
+      "video_file": "step3_scene_a.mp4",
+      "video_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\videos\\step3_scene_a.mp4"
+    },
+    "step3_scene_b": {
+      "image_file": "step3_scene_b.webp",
+      "image_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\images\\step3_scene_b.webp",
+      "video_file": "step3_scene_b.mp4",
+      "video_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\videos\\step3_scene_b.mp4"
+    },
+    "step3_scene_c": {
+      "image_file": "step3_scene_c.webp",
+      "image_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\images\\step3_scene_c.webp",
+      "video_file": "step3_scene_c.mp4",
+      "video_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\videos\\step3_scene_c.mp4"
+    },
+    "step3_scene_d": {
+      "image_file": "step3_scene_d.webp",
+      "image_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\images\\step3_scene_d.webp",
+      "video_file": "step3_scene_d.mp4",
+      "video_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\videos\\step3_scene_d.mp4"
+    },
+    "step3_scene_e": {
+      "image_file": "step3_scene_e.webp",
+      "image_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\images\\step3_scene_e.webp",
+      "video_file": "step3_scene_e.mp4",
+      "video_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\videos\\step3_scene_e.mp4"
+    },
+    "step3_scene_f": {
+      "image_file": "step3_scene_f.webp",
+      "image_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\images\\step3_scene_f.webp",
+      "video_file": "step3_scene_f.mp4",
+      "video_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\videos\\step3_scene_f.mp4"
+    },
+    "step3_scene_g": {
+      "image_file": "step3_scene_g.webp",
+      "image_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\images\\step3_scene_g.webp",
+      "video_file": "step3_scene_g.mp4",
+      "video_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\videos\\step3_scene_g.mp4"
+    },
+    "step4_final_cta": {
+      "image_file": "step4_final_cta.webp",
+      "image_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\images\\step4_final_cta.webp",
+      "video_file": "step4_final_cta.mp4",
+      "video_path": "d:\\Desktop\\2D illustration maker\\projects\\Env_Saaf_Anime_Campaign\\videos\\step4_final_cta.mp4"
+    }
+  }
+}

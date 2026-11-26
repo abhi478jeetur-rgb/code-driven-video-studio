@@ -1,0 +1,888 @@
+{
+  "id": "giant-birds-fishing-series",
+  "title": "Giant Bird Fake-Death Fishing \u2013 Viral Wildlife Series",
+  "createdAt": "2026-11-13T10:35:00.000Z",
+  "updatedAt": "2026-11-13T11:40:00.000Z",
+  "nodes": [
+    {
+      "id": "video-bird-01",
+      "type": "video",
+      "title": "#1 Shoebill",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/video_01_shoebill_everglades_5s.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-01",
+      "type": "text",
+      "title": "Notes - #1 Shoebill",
+      "position": {
+        "x": 100,
+        "y": 710
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Florida Everglades\n\ud83d\udc1f Target Prey: alligator gar\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A COLOSSAL, HOUSE-SIZED shoebill stork, scaly slate-grey body, bulbous clog-shaped bill with a razor hook, pale yellow eyes, stiff crest, and thick slate legs, beak as long as a pickup truck, lies UPSIDE DOWN on its back on muddy sawgrass bank of Florida Everglades, tangled cypress roots and Spanish moss behind, hot midday sun, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge alligator gar drifts up, mouth opening and closing, right against the beak tip. One eye opens. The colossal shoebill snaps the gar, rolls over in a big muddy splash and stumbles upright on the bank as the phone wobbles back. It sits, struggles with the heavy gar, tosses it into the air, catches it head-first and begins to swallow it, its throat pouch stretching wide. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-02",
+      "type": "video",
+      "title": "#2 Marabou Stork",
+      "position": {
+        "x": 560,
+        "y": 100
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/video_02_marabou_stork_bayou_6s.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-02",
+      "type": "text",
+      "title": "Notes - #2 Marabou Stork",
+      "position": {
+        "x": 560,
+        "y": 710
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Louisiana Bayou\n\ud83d\udc1f Target Prey: sixty-pound blue catfish\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A MONSTROUS, BUS-SIZED marabou stork, scabby pink featherless head, inflatable pink gular sac, slate-grey wings, white belly, and massive yellow dagger beak as long as a canoe, lies UPSIDE DOWN on its back on slimy brown silt bank of Bayou Teche Louisiana, swamp tupelo trunks and duckweed mats behind, humid afternoon haze, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge sixty-pound blue catfish drifts up, mouth opening and closing, right against the beak tip. One eye opens. The colossal stork snaps the catfish, rolls over in a big muddy splash and stumbles upright on the bank as the phone wobbles back. It sits, struggles with the heavy catfish, tosses it into the air, catches it head-first and begins to swallow it, its pink throat sack swinging heavily. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-03",
+      "type": "video",
+      "title": "#3 Great Blue Heron",
+      "position": {
+        "x": 1020,
+        "y": 100
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/video_03_blue_heron_chesapeake_5s.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-03",
+      "type": "text",
+      "title": "Notes - #3 Great Blue Heron",
+      "position": {
+        "x": 1020,
+        "y": 710
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Chesapeake Bay, Maryland\n\ud83d\udc1f Target Prey: striped bass\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A GIGANTIC, TWO-STOREY-TALL great blue heron, blue-grey plumage, white crown with black plume, chestnut thighs, and yellow dagger beak as long as a rowing boat, lies UPSIDE DOWN on its back on salt-crusted mud bank of Chesapeake Bay Maryland, tall cordgrass and weathered docks behind, early overcast light, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge striped bass drifts up, mouth opening and closing, right against the beak tip. One eye opens. The colossal heron snaps the bass, rolls over in a big salty splash and stumbles upright on the bank as the phone wobbles back. It sits, struggles with the heavy bass, tosses it into the air, catches it head-first and begins to swallow it, its slender neck stretching wide as the fish slides down. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-04",
+      "type": "video",
+      "title": "#4 Dalmatian Pelican",
+      "position": {
+        "x": 1480,
+        "y": 100
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/video_04_dalmatian_pelican_flathead_6s.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-04",
+      "type": "text",
+      "title": "Notes - #4 Dalmatian Pelican",
+      "position": {
+        "x": 1480,
+        "y": 710
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Flathead Lake, Montana\n\ud83d\udc1f Target Prey: cutthroat trout\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. AN ENORMOUS, TRUCK-SIZED Dalmatian pelican, silvery-white plumage, curly nape crest, grey bill, and massive orange throat pouch as long as a skiff, lies UPSIDE DOWN on its back on pebble bank of Flathead Lake Montana, pine timber and snow-capped peaks behind, crisp morning light, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge cutthroat trout drifts up, mouth opening and closing, right against the beak tip. One eye opens. The colossal pelican snaps the trout, rolls over in a big rocky splash and stumbles upright on the bank as the phone wobbles back. It sits, struggles with the heavy trout, tosses it into the air, catches it head-first and begins to swallow it, its translucent pouch bulging and stretching wide. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-05",
+      "type": "video",
+      "title": "#5 Bald Eagle",
+      "position": {
+        "x": 1940,
+        "y": 100
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/video_05_bald_eagle_kenai_5s.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-05",
+      "type": "text",
+      "title": "Notes - #5 Bald Eagle",
+      "position": {
+        "x": 1940,
+        "y": 710
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Kenai River, Alaska\n\ud83d\udc1f Target Prey: crimson sockeye salmon\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A TITAN-SIZED, TWO-STOREY-TALL bald eagle, pure white head and tail, dark brown plumage, giant yellow curved bill, and massive yellow legs with black talons as large as pickaxes, lies UPSIDE DOWN on its back on coarse gravel bar of Kenai River Alaska, spruce forest and snowfield ridges behind, northern summer evening light, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge crimson sockeye salmon drifts up, mouth opening and closing, right against the beak tip. One eye opens. The colossal eagle snaps the salmon with iron talons, rolls over in a big icy splash and stumbles upright on the bank as the phone wobbles back. It sits, struggles with the heavy salmon, pins it with massive claws and begins to tear into it. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-06",
+      "type": "video",
+      "title": "#6 Saddle-billed Stork",
+      "position": {
+        "x": 100,
+        "y": 1300
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_06.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-06",
+      "type": "text",
+      "title": "Notes - #6 Saddle-billed Stork",
+      "position": {
+        "x": 100,
+        "y": 1910
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Tampa Bay, Florida\n\ud83d\udc1f Target Prey: silver snook\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A MASSIVE, TOWERING saddle-billed stork, iridescent black and white plumage, yellow frontal shield saddle, crimson red bands on a huge bill as long as a kayak, lies UPSIDE DOWN on its back on red mangrove mudflat of Tampa Bay Florida, prop roots and shallow tidal pools behind, bright sunny afternoon, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge silver snook drifts up, mouth opening and closing, right against the beak tip. One eye opens. The colossal stork snaps the snook, rolls over in a churning tidal splash and stumbles upright on the bank as the phone wobbles back. It sits, struggles with the thrashing snook, flips it into the air, catches it and swallows it whole down its long patterned throat. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-07",
+      "type": "video",
+      "title": "#7 Greater Adjutant",
+      "position": {
+        "x": 560,
+        "y": 1300
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_07.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-07",
+      "type": "text",
+      "title": "Notes - #7 Greater Adjutant",
+      "position": {
+        "x": 560,
+        "y": 1910
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Mississippi Delta\n\ud83d\udc1f Target Prey: massive paddlefish\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A MONUMENTAL, GARGANTUAN greater adjutant stork, bare pink neck, drooping yellow inflatable neck pouch, dark grey mantle, and massive pale wedge beak thick as a tree trunk, lies UPSIDE DOWN on its back on black mud levee along the Mississippi Delta, muddy backwaters and tangled willow brush behind, hazy hot afternoon, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge massive paddlefish drifts up, mouth opening and closing, right against the beak tip. One eye opens. The giant adjutant snaps the paddlefish, rolls over with a heavy mud surge and stands upright as the phone tilts slightly. It pins the fish against the mud, tosses it into its huge bill, and gulps it down in one violent shudder. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-08",
+      "type": "image",
+      "title": "#8 Jabiru (Rendering)",
+      "position": {
+        "x": 1020,
+        "y": 1300
+      },
+      "width": 340,
+      "height": 450,
+      "metadata": {
+        "content": "/assets/bird_thumb_08.webp",
+        "status": "success",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "id": "note-bird-08",
+      "type": "text",
+      "title": "Notes - #8 Jabiru",
+      "position": {
+        "x": 1020,
+        "y": 1910
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Texas Rio Grande\n\ud83d\udc1f Target Prey: giant alligator gar\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A GARGANTUAN, TRUCK-SIZED jabiru stork, pure white body plumage, bare black head with a swollen crimson stretch band at the base of the neck, and an upturned black bill heavy as an anvil, lies UPSIDE DOWN on its back on sandy oxbow silt bank along Texas Rio Grande, river cane and mesquite scrub behind, blinding southwestern sunshine, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge giant alligator gar drifts up, mouth opening and closing, right against the beak tip. One eye opens. The giant jabiru snaps the gar, rolls over in a heavy wet splash and stands tall on the sandy bank as the phone shifts. It holds the gar clamped in its massive black bill, shakes it forcefully, and swallows it down its expanding crimson neck band. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-09",
+      "type": "image",
+      "title": "#9 Osprey (Rendering)",
+      "position": {
+        "x": 1480,
+        "y": 1300
+      },
+      "width": 340,
+      "height": 450,
+      "metadata": {
+        "content": "/assets/bird_thumb_09.webp",
+        "status": "success",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "id": "note-bird-09",
+      "type": "text",
+      "title": "Notes - #9 Osprey",
+      "position": {
+        "x": 1480,
+        "y": 1910
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Columbia River, Oregon\n\ud83d\udc1f Target Prey: heavy steelhead trout\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. AN IMMENSE, BUS-SIZED osprey, dark brown upperparts, pristine white breast, dark brown eye stripe, hooked black beak, and massive curved talons thick as steel spikes, lies UPSIDE DOWN on its back on basalt rock shelf along the Columbia River Oregon, towering Douglas firs and mist-shrouded river gorge behind, cool morning light, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge heavy steelhead trout drifts up, mouth opening and closing, right against the beak tip. One eye opens. The colossal osprey strikes with dagger-like talons, rolls over with a wet rock clatter and rises upright as the phone repositions. It anchors the thrashing steelhead on the basalt stones and bends down to feed with rhythmic, calculated bites. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-10",
+      "type": "video",
+      "title": "#10 American White Pelican",
+      "position": {
+        "x": 1940,
+        "y": 1300
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_10.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-10",
+      "type": "text",
+      "title": "Notes - #10 American White Pelican",
+      "position": {
+        "x": 1940,
+        "y": 1910
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Lake Tahoe, California\n\ud83d\udc1f Target Prey: lake trout\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A HUGE, AIRPLANE-SIZED American white pelican, glowing snow-white plumage, black flight feather margins, giant orange bill with a horny breeding knob and a cavernous orange pouch, lies UPSIDE DOWN on its back on granite boulder shore of Lake Tahoe California, crystal-clear shallows and steep pine ridges behind, midday summer sun, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge lake trout drifts up, mouth opening and closing, right against the beak tip. One eye opens. The massive white pelican scoops up the lake trout, rolls over with a big water wake and waddles onto the rocks as the phone tracks it. It tilts its huge orange pouch upward, drains the water, and swallows the heavy trout in a single gulp. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-11",
+      "type": "video",
+      "title": "#11 Great Egret",
+      "position": {
+        "x": 100,
+        "y": 2500
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_11.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-11",
+      "type": "text",
+      "title": "Notes - #11 Great Egret",
+      "position": {
+        "x": 100,
+        "y": 3110
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: South Carolina Lowcountry\n\ud83d\udc1f Target Prey: flounder\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A TALL, STATUESQUE great egret the size of a telephone pole, spotless pure white plumage, long black legs, and a glowing yellow spear-like dagger beak longer than a lance, lies UPSIDE DOWN on its back on pluff mud bank of a South Carolina tidal creek, salt marsh cordgrass and live oaks with Spanish moss behind, late golden afternoon light, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge flounder drifts up, mouth opening and closing, right against the beak tip. One eye opens. The giant egret impales the flounder with surgical speed, rolls over in a wet mud swirl and regains its balance as the phone jerks slightly. It juggles the flatfish to align it head-first, then smoothly swallows it down its long serpentine neck. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-12",
+      "type": "video",
+      "title": "#12 Sandhill Crane",
+      "position": {
+        "x": 560,
+        "y": 2500
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_12.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-12",
+      "type": "text",
+      "title": "Notes - #12 Sandhill Crane",
+      "position": {
+        "x": 560,
+        "y": 3110
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Platte River, Nebraska\n\ud83d\udc1f Target Prey: largemouth bass\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. AN IMMENSE, TWO-STOREY sandhill crane, slate-grey plumage with ochre wash, bright crimson red crown patch, and a long straight grey bill thick as a fence post, lies UPSIDE DOWN on its back on braided sandbar of the Platte River Nebraska, shallow prairie channels and cottonwood groves behind, gentle dawn light, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge largemouth bass drifts up, mouth opening and closing, right against the beak tip. One eye opens. The giant crane strikes down, rolls over in a spray of river sand and strides upright as the camera follows the motion. It tosses the bass into the air with a quick flick of its bill, catches it cleanly, and swallows it with a backward head jerk. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-13",
+      "type": "video",
+      "title": "#13 Whooping Crane",
+      "position": {
+        "x": 1020,
+        "y": 2500
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_13.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-13",
+      "type": "text",
+      "title": "Notes - #13 Whooping Crane",
+      "position": {
+        "x": 1020,
+        "y": 3110
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Aransas Bay, Texas\n\ud83d\udc1f Target Prey: red drum\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A MAGNIFICENT, GIANT whooping crane standing nearly five metres tall, snow-white body, black wingtips, red bare crown, and a stout dark olive-grey bill longer than an oar, lies UPSIDE DOWN on its back on coastal salt flat along Aransas Bay Texas, shallow marsh ponds and sea oats behind, breezy midday coastal light, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge red drum drifts up, mouth opening and closing, right against the beak tip. One eye opens. The colossal whooping crane clamps the red drum, rolls over with a heavy tidal splash and stands tall as the handheld phone tilts. It grips the heavy fish, stabs it once to subdue it, and slides it down its long pristine white throat. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-14",
+      "type": "video",
+      "title": "#14 Goliath Heron",
+      "position": {
+        "x": 1480,
+        "y": 2500
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_14.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-14",
+      "type": "text",
+      "title": "Notes - #14 Goliath Heron",
+      "position": {
+        "x": 1480,
+        "y": 3110
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Lake Okeechobee, Florida\n\ud83d\udc1f Target Prey: large bowfin\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A COLOSSAL goliath heron, slate-grey body, chestnut head and belly, purplish-rufous neck stripes, and a massive thick black bill that looks like a heavy iron spear, lies UPSIDE DOWN on its back on muddy marsh fringe of Lake Okeechobee Florida, cattails and spatterdock mats behind, humid afternoon overcast, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge large bowfin drifts up, mouth opening and closing, right against the beak tip. One eye opens. The goliath heron strikes like a falling sledgehammer, rolls over in a thick mud blast and rises tall as the phone catches up. It shakes the bowfin aggressively against the mud, reorients the fish, and gulps it down into its thick chestnut neck. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-15",
+      "type": "video",
+      "title": "#15 Brown Pelican",
+      "position": {
+        "x": 1940,
+        "y": 2500
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_15.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-15",
+      "type": "text",
+      "title": "Notes - #15 Brown Pelican",
+      "position": {
+        "x": 1940,
+        "y": 3110
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Outer Banks, North Carolina\n\ud83d\udc1f Target Prey: menhaden bunch\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A HEAVY, BARREL-CHESTED giant brown pelican, grey-brown body plumage, white neck with yellowish crown, and a huge greyish bill with an elastic olive-green throat pouch, lies UPSIDE DOWN on its back on sandy spit on the Outer Banks North Carolina, Atlantic beach dunes and crashing surf spray behind, bright breezy morning, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge menhaden bunch drifts up, mouth opening and closing, right against the beak tip. One eye opens. The giant brown pelican snaps up the fish, rolls over in the wet sand with a heavy thud and uprights itself as the camera stabilizes. It expands its elastic throat pouch, contracts the skin to drain the seawater, and gulps the catch down smoothly. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-16",
+      "type": "image",
+      "title": "#16 Steller's Sea Eagle (Rendering)",
+      "position": {
+        "x": 100,
+        "y": 3700
+      },
+      "width": 340,
+      "height": 450,
+      "metadata": {
+        "content": "/assets/bird_thumb_16.webp",
+        "status": "success",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "id": "note-bird-16",
+      "type": "text",
+      "title": "Notes - #16 Steller's Sea Eagle",
+      "position": {
+        "x": 100,
+        "y": 4310
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Homer Spit, Alaska\n\ud83d\udc1f Target Prey: halibut\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A TOWERING, APEX Steller's sea eagle, dark blackish-brown plumage, bright white shoulders and wedge-shaped tail, and an enormous arched golden-yellow bill as deep as a ship's keel, lies UPSIDE DOWN on its back on black gravel beach of Homer Spit Alaska, snow-dusted volcanic peaks across Kachemak Bay behind, chilly subarctic twilight, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge halibut drifts up, mouth opening and closing, right against the beak tip. One eye opens. The massive sea eagle seizes the halibut with yellow talons, rolls over with an icy gravel scramble and stands towering as the phone flinches. It pins the flatfish firmly to the stones and uses its massive golden bill to tear into the fresh catch. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-17",
+      "type": "video",
+      "title": "#17 Trumpeter Swan",
+      "position": {
+        "x": 560,
+        "y": 3700
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_17.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-17",
+      "type": "text",
+      "title": "Notes - #17 Trumpeter Swan",
+      "position": {
+        "x": 560,
+        "y": 4310
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Yellowstone River, Wyoming\n\ud83d\udc1f Target Prey: mountain whitefish\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A HUGE, MAMMOTH trumpeter swan, snowy white plumage, long arching neck, and a heavy wedge-shaped all-black bill stretching down from dark eyes, lies UPSIDE DOWN on its back on grassy river verge along Yellowstone River Wyoming, steaming thermal features and lodgepole pines behind, crisp morning frost, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge mountain whitefish drifts up, mouth opening and closing, right against the beak tip. One eye opens. The giant swan lunges forward, rolls over in a cold river splash and rises tall on its black webbed feet as the phone adjusts. It secures the whitefish in its strong serrated bill, turns it head-first, and swallows it down its arching neck. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-18",
+      "type": "video",
+      "title": "#18 Double-crested Cormorant",
+      "position": {
+        "x": 1020,
+        "y": 3700
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_18.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-18",
+      "type": "text",
+      "title": "Notes - #18 Double-crested Cormorant",
+      "position": {
+        "x": 1020,
+        "y": 4310
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Lake Superior, Michigan\n\ud83d\udc1f Target Prey: lake whitefish\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A SLEEK, MONSTROUS double-crested cormorant, glistening oily-black plumage, bright turquoise eyes, yellow-orange throat skin, and a hooked black bill sharp as a scythe, lies UPSIDE DOWN on its back on smooth sandstone ledge on Lake Superior Michigan, cold dark waves and boreal cedar trees behind, overcast gray morning, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge lake whitefish drifts up, mouth opening and closing, right against the beak tip. One eye opens. The giant cormorant snaps the lake whitefish, rolls over across the wet stone and pulls itself upright as the camera repositions. It stretches its hooked bill upward, gives two sharp jerks, and forces the thick fish down its slick oily-black throat. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-19",
+      "type": "video",
+      "title": "#19 Anhinga",
+      "position": {
+        "x": 1480,
+        "y": 3700
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_19.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-19",
+      "type": "text",
+      "title": "Notes - #19 Anhinga",
+      "position": {
+        "x": 1480,
+        "y": 4310
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Savannah River, Georgia\n\ud83d\udc1f Target Prey: spotted sunfish\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A LONG, SERPENTINE giant anhinga, dark glossy greenish-black plumage with silver-white wing streaks, pale eyes, and a needle-sharp yellow bill like an ancient rapier, lies UPSIDE DOWN on its back on muddy bank of Savannah River Georgia, submerged bald cypress knees and drifting water hyacinths behind, muggy afternoon sun, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge spotted sunfish drifts up, mouth opening and closing, right against the beak tip. One eye opens. The giant anhinga stabs completely through the sunfish, rolls over in the black swamp water and climbs onto a cypress knee as the phone zooms slightly. It flicks its head sideways to dislodge the fish into the air, catches it head-first, and swallows it whole. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    },
+    {
+      "id": "video-bird-20",
+      "type": "video",
+      "title": "#20 Black-necked Stork",
+      "position": {
+        "x": 1940,
+        "y": 3700
+      },
+      "width": 340,
+      "height": 580,
+      "metadata": {
+        "content": "/assets/bird_video_20.mp4",
+        "status": "success",
+        "mimeType": "video/mp4",
+        "naturalWidth": 720,
+        "naturalHeight": 1280
+      }
+    },
+    {
+      "id": "note-bird-20",
+      "type": "text",
+      "title": "Notes - #20 Black-necked Stork",
+      "position": {
+        "x": 1940,
+        "y": 4310
+      },
+      "width": 340,
+      "height": 280,
+      "metadata": {
+        "content": "\ud83d\udccd Location: Galveston Bay, Texas\n\ud83d\udc1f Target Prey: black drum\n\ud83c\udfa5 Camera: 9:16 Vertical Raw iPhone Handheld\n\nPrompt:\nEntire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, their hands, shadow, reflection and the iPhone itself are NEVER visible. True phone look: iPhone 24mm main lens, deep focus, auto-focus and auto-exposure hunting, phone HDR, digital sharpening, light noise, slight compression, natural colours. A TOWERING, REGAL black-necked stork, iridescent green and blue glossed black head and neck, pure white belly, bright coral-pink legs, and a heavy black wedge-shaped bill, lies UPSIDE DOWN on its back on coastal marsh edge of Galveston Bay Texas, salt grass marshes and petrochemical silhouettes far in the distance, late afternoon haze, playing dead: belly up, legs sticking straight into the sky, wings spread in the mud, head lying sideways, eyes shut, beak floating on the water. Dead still, insects buzz. A huge black drum drifts up, mouth opening and closing, right against the beak tip. One eye opens. The colossal stork snaps the black drum, rolls over in the wet coastal silt and stands upright on tall pink legs as the phone steadies. It tosses the drum upward, catches it firmly, and swallows it smoothly through its iridescent dark neck. Natural handheld micro-shake, small pans to follow the action, rolling-shutter wobble on fast motion, real-time speed, real mud and water physics, correct bird anatomy in every frame. iPhone mic sound only: water lapping, insects, a heavy splash, wing flaps, the fish slapping, a deep gulp, one shocked breath from the unseen person, no words, no music. Avoid: cinematic look, film grade, bokeh, slow motion, drone, gimbal, visible person, hands or phone, text, watermark, CGI, cartoon, extra limbs, beak morphing, extra birds, second fish.",
+        "status": "idle",
+        "fontSize": 12
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn-media-note-01",
+      "fromNodeId": "video-bird-01",
+      "toNodeId": "note-bird-01"
+    },
+    {
+      "id": "conn-seq-01-02",
+      "fromNodeId": "video-bird-01",
+      "toNodeId": "video-bird-02"
+    },
+    {
+      "id": "conn-media-note-02",
+      "fromNodeId": "video-bird-02",
+      "toNodeId": "note-bird-02"
+    },
+    {
+      "id": "conn-seq-02-03",
+      "fromNodeId": "video-bird-02",
+      "toNodeId": "video-bird-03"
+    },
+    {
+      "id": "conn-media-note-03",
+      "fromNodeId": "video-bird-03",
+      "toNodeId": "note-bird-03"
+    },
+    {
+      "id": "conn-seq-03-04",
+      "fromNodeId": "video-bird-03",
+      "toNodeId": "video-bird-04"
+    },
+    {
+      "id": "conn-media-note-04",
+      "fromNodeId": "video-bird-04",
+      "toNodeId": "note-bird-04"
+    },
+    {
+      "id": "conn-seq-04-05",
+      "fromNodeId": "video-bird-04",
+      "toNodeId": "video-bird-05"
+    },
+    {
+      "id": "conn-media-note-05",
+      "fromNodeId": "video-bird-05",
+      "toNodeId": "note-bird-05"
+    },
+    {
+      "id": "conn-seq-05-06",
+      "fromNodeId": "video-bird-05",
+      "toNodeId": "video-bird-06"
+    },
+    {
+      "id": "conn-media-note-06",
+      "fromNodeId": "video-bird-06",
+      "toNodeId": "note-bird-06"
+    },
+    {
+      "id": "conn-seq-06-07",
+      "fromNodeId": "video-bird-06",
+      "toNodeId": "video-bird-07"
+    },
+    {
+      "id": "conn-media-note-07",
+      "fromNodeId": "video-bird-07",
+      "toNodeId": "note-bird-07"
+    },
+    {
+      "id": "conn-seq-07-08",
+      "fromNodeId": "video-bird-07",
+      "toNodeId": "video-bird-08"
+    },
+    {
+      "id": "conn-media-note-08",
+      "fromNodeId": "video-bird-08",
+      "toNodeId": "note-bird-08"
+    },
+    {
+      "id": "conn-seq-08-09",
+      "fromNodeId": "video-bird-08",
+      "toNodeId": "video-bird-09"
+    },
+    {
+      "id": "conn-media-note-09",
+      "fromNodeId": "video-bird-09",
+      "toNodeId": "note-bird-09"
+    },
+    {
+      "id": "conn-seq-09-10",
+      "fromNodeId": "video-bird-09",
+      "toNodeId": "video-bird-10"
+    },
+    {
+      "id": "conn-media-note-10",
+      "fromNodeId": "video-bird-10",
+      "toNodeId": "note-bird-10"
+    },
+    {
+      "id": "conn-seq-10-11",
+      "fromNodeId": "video-bird-10",
+      "toNodeId": "video-bird-11"
+    },
+    {
+      "id": "conn-media-note-11",
+      "fromNodeId": "video-bird-11",
+      "toNodeId": "note-bird-11"
+    },
+    {
+      "id": "conn-seq-11-12",
+      "fromNodeId": "video-bird-11",
+      "toNodeId": "video-bird-12"
+    },
+    {
+      "id": "conn-media-note-12",
+      "fromNodeId": "video-bird-12",
+      "toNodeId": "note-bird-12"
+    },
+    {
+      "id": "conn-seq-12-13",
+      "fromNodeId": "video-bird-12",
+      "toNodeId": "video-bird-13"
+    },
+    {
+      "id": "conn-media-note-13",
+      "fromNodeId": "video-bird-13",
+      "toNodeId": "note-bird-13"
+    },
+    {
+      "id": "conn-seq-13-14",
+      "fromNodeId": "video-bird-13",
+      "toNodeId": "video-bird-14"
+    },
+    {
+      "id": "conn-media-note-14",
+      "fromNodeId": "video-bird-14",
+      "toNodeId": "note-bird-14"
+    },
+    {
+      "id": "conn-seq-14-15",
+      "fromNodeId": "video-bird-14",
+      "toNodeId": "video-bird-15"
+    },
+    {
+      "id": "conn-media-note-15",
+      "fromNodeId": "video-bird-15",
+      "toNodeId": "note-bird-15"
+    },
+    {
+      "id": "conn-seq-15-16",
+      "fromNodeId": "video-bird-15",
+      "toNodeId": "video-bird-16"
+    },
+    {
+      "id": "conn-media-note-16",
+      "fromNodeId": "video-bird-16",
+      "toNodeId": "note-bird-16"
+    },
+    {
+      "id": "conn-seq-16-17",
+      "fromNodeId": "video-bird-16",
+      "toNodeId": "video-bird-17"
+    },
+    {
+      "id": "conn-media-note-17",
+      "fromNodeId": "video-bird-17",
+      "toNodeId": "note-bird-17"
+    },
+    {
+      "id": "conn-seq-17-18",
+      "fromNodeId": "video-bird-17",
+      "toNodeId": "video-bird-18"
+    },
+    {
+      "id": "conn-media-note-18",
+      "fromNodeId": "video-bird-18",
+      "toNodeId": "note-bird-18"
+    },
+    {
+      "id": "conn-seq-18-19",
+      "fromNodeId": "video-bird-18",
+      "toNodeId": "video-bird-19"
+    },
+    {
+      "id": "conn-media-note-19",
+      "fromNodeId": "video-bird-19",
+      "toNodeId": "note-bird-19"
+    },
+    {
+      "id": "conn-seq-19-20",
+      "fromNodeId": "video-bird-19",
+      "toNodeId": "video-bird-20"
+    },
+    {
+      "id": "conn-media-note-20",
+      "fromNodeId": "video-bird-20",
+      "toNodeId": "note-bird-20"
+    }
+  ],
+  "chatSessions": [],
+  "activeChatId": null,
+  "backgroundMode": "lines",
+  "showImageInfo": false,
+  "viewport": {
+    "x": 150,
+    "y": 80,
+    "k": 0.42
+  }
+}

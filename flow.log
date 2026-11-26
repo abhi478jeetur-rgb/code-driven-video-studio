@@ -1,0 +1,6 @@
+2026/11/13 10:04:57.890891 cli: run image A colossal giant shoebill stork lying upside down catching a fish 9:16
+2026/11/13 10:04:57.913815 bridge: listening for a browser extension on ws://127.0.0.1:9222 (tokenless)
+2026/11/13 10:05:02.923471 cli: error: engine: no cookies available. Open the browser with the Flow Bridge extension (extension/) loaded, or place a cookie dump at D:\Desktop\2D illustration maker\cookies\cookies.json or D:\Desktop\2D illustration maker\data\cookies.json
+2026/11/13 10:42:19.604322 cli: run --help
+2026/11/13 17:07:31.008985 cli: run doctor
+2026/11/13 17:07:31.019102 bridge: listening for a browser extension on ws://127.0.0.1:9222 (tokenless)

@@ -1,0 +1,6409 @@
+{
+  "format": "67js.scene",
+  "schemaVersion": 1,
+  "camera": {
+    "eye": [
+      0,
+      18,
+      18.5
+    ],
+    "target": [
+      0,
+      1.2,
+      -1
+    ],
+    "fov": 48,
+    "near": 0.2,
+    "far": 450
+  },
+  "environment": {
+    "setup": "daylight",
+    "lightDirection": [
+      0.35,
+      0.85,
+      0.4
+    ],
+    "keyColor": [
+      1.8,
+      1.5,
+      1.2
+    ],
+    "keyIntensity": 2.1,
+    "ambientIntensity": 0.45,
+    "volumeFog": {
+      "density": 0.003,
+      "color": [
+        0.08,
+        0.09,
+        0.16
+      ],
+      "minimum": [
+        -100,
+        -5,
+        -100
+      ],
+      "maximum": [
+        100,
+        50,
+        100
+      ]
+    }
+  },
+  "effects": {
+    "exposure": 1.15,
+    "bloom": {
+      "strength": 0.45,
+      "threshold": 0.85,
+      "radius": 1
+    },
+    "ambientOcclusion": 0.48
+  },
+  "geometries": [
+    {
+      "id": "geo_tile_box",
+      "type": "box",
+      "bevel": 0.04
+    },
+    {
+      "id": "geo_board_border",
+      "type": "box",
+      "bevel": 0.08
+    },
+    {
+      "id": "geo_colosseum_floor",
+      "type": "cylinder",
+      "segments": 64,
+      "bevel": 0.1
+    },
+    {
+      "id": "geo_colosseum_wall",
+      "type": "cylinder",
+      "segments": 48,
+      "bevel": 0.1
+    },
+    {
+      "id": "geo_pillar_col",
+      "type": "cylinder",
+      "segments": 24,
+      "bevel": 0.06
+    },
+    {
+      "id": "geo_pillar_cap",
+      "type": "box",
+      "bevel": 0.05
+    },
+    {
+      "id": "geo_torch_bowl",
+      "type": "cylinder",
+      "segments": 16,
+      "bevel": 0.05
+    },
+    {
+      "id": "geo_torch_flame",
+      "type": "sphere",
+      "segments": 16,
+      "rings": 12
+    },
+    {
+      "id": "geo_banner_cloth",
+      "type": "box",
+      "bevel": 0.02
+    },
+    {
+      "id": "geo_grandstand_tier",
+      "type": "box",
+      "bevel": 0.06
+    },
+    {
+      "id": "geo_balcony_dais",
+      "type": "box",
+      "bevel": 0.1
+    },
+    {
+      "id": "geo_balcony_pillar",
+      "type": "cylinder",
+      "segments": 24,
+      "bevel": 0.05
+    },
+    {
+      "id": "geo_balcony_canopy",
+      "type": "box",
+      "bevel": 0.08
+    },
+    {
+      "id": "geo_throne_seat",
+      "type": "box",
+      "bevel": 0.08
+    },
+    {
+      "id": "geo_throne_back",
+      "type": "box",
+      "bevel": 0.06
+    },
+    {
+      "id": "geo_table_pedestal",
+      "type": "cylinder",
+      "segments": 24,
+      "bevel": 0.04
+    },
+    {
+      "id": "geo_table_top",
+      "type": "cylinder",
+      "segments": 32,
+      "bevel": 0.03
+    },
+    {
+      "id": "geo_mini_board",
+      "type": "box",
+      "bevel": 0.02
+    },
+    {
+      "id": "geo_king_torso_sit",
+      "type": "box",
+      "bevel": 0.12,
+      "subdivisions": 4
+    },
+    {
+      "id": "geo_king_head",
+      "type": "box",
+      "bevel": 0.12,
+      "subdivisions": 4
+    },
+    {
+      "id": "geo_king_crown",
+      "type": "cylinder",
+      "segments": 16,
+      "bevel": 0.04
+    },
+    {
+      "id": "geo_king_cape_sit",
+      "type": "box",
+      "bevel": 0.04
+    },
+    {
+      "id": "geo_pawn_body",
+      "type": "box",
+      "bevel": 0.1,
+      "subdivisions": 4
+    },
+    {
+      "id": "geo_pawn_head",
+      "type": "sphere",
+      "segments": 24,
+      "rings": 16
+    },
+    {
+      "id": "geo_pawn_shield",
+      "type": "box",
+      "bevel": 0.06
+    },
+    {
+      "id": "geo_pawn_spear",
+      "type": "cylinder",
+      "segments": 12,
+      "bevel": 0.01
+    },
+    {
+      "id": "geo_pawn_spear_tip",
+      "type": "cylinder",
+      "segments": 8,
+      "bevel": 0.02
+    },
+    {
+      "id": "geo_horse_body",
+      "type": "box",
+      "bevel": 0.12,
+      "subdivisions": 4
+    },
+    {
+      "id": "geo_horse_neck",
+      "type": "box",
+      "bevel": 0.08
+    },
+    {
+      "id": "geo_horse_head",
+      "type": "box",
+      "bevel": 0.08
+    },
+    {
+      "id": "geo_horse_leg",
+      "type": "cylinder",
+      "segments": 12,
+      "bevel": 0.02
+    },
+    {
+      "id": "geo_rider_torso",
+      "type": "box",
+      "bevel": 0.08
+    },
+    {
+      "id": "geo_rider_lance",
+      "type": "cylinder",
+      "segments": 12,
+      "bevel": 0.01
+    },
+    {
+      "id": "geo_mage_robe",
+      "type": "cylinder",
+      "segments": 24,
+      "bevel": 0.08
+    },
+    {
+      "id": "geo_mage_head",
+      "type": "sphere",
+      "segments": 24,
+      "rings": 16
+    },
+    {
+      "id": "geo_mage_hood",
+      "type": "box",
+      "bevel": 0.08
+    },
+    {
+      "id": "geo_mage_staff",
+      "type": "cylinder",
+      "segments": 16,
+      "bevel": 0.02
+    },
+    {
+      "id": "geo_mage_orb",
+      "type": "sphere",
+      "segments": 24,
+      "rings": 16
+    },
+    {
+      "id": "geo_golem_torso",
+      "type": "box",
+      "bevel": 0.16,
+      "subdivisions": 4
+    },
+    {
+      "id": "geo_golem_head",
+      "type": "box",
+      "bevel": 0.08
+    },
+    {
+      "id": "geo_golem_shoulder",
+      "type": "box",
+      "bevel": 0.1
+    },
+    {
+      "id": "geo_golem_arm",
+      "type": "box",
+      "bevel": 0.08
+    },
+    {
+      "id": "geo_golem_hammer_fist",
+      "type": "box",
+      "bevel": 0.06
+    },
+    {
+      "id": "geo_queen_torso",
+      "type": "box",
+      "bevel": 0.1,
+      "subdivisions": 4
+    },
+    {
+      "id": "geo_queen_head",
+      "type": "sphere",
+      "segments": 24,
+      "rings": 16
+    },
+    {
+      "id": "geo_queen_tiara",
+      "type": "cylinder",
+      "segments": 16,
+      "bevel": 0.03
+    },
+    {
+      "id": "geo_queen_cape",
+      "type": "box",
+      "bevel": 0.02
+    },
+    {
+      "id": "geo_queen_blade",
+      "type": "box",
+      "bevel": 0.02
+    },
+    {
+      "id": "geo_king_champ_torso",
+      "type": "box",
+      "bevel": 0.14,
+      "subdivisions": 4
+    },
+    {
+      "id": "geo_king_champ_sword",
+      "type": "box",
+      "bevel": 0.02
+    },
+    {
+      "id": "geo_unit_shadow",
+      "type": "cylinder",
+      "segments": 24
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat_tile_white",
+      "color": [
+        0.92,
+        0.9,
+        0.86
+      ],
+      "metallic": 0.08,
+      "roughness": 0.28
+    },
+    {
+      "id": "mat_tile_black",
+      "color": [
+        0.12,
+        0.13,
+        0.15
+      ],
+      "metallic": 0.25,
+      "roughness": 0.32
+    },
+    {
+      "id": "mat_board_frame",
+      "color": [
+        0.25,
+        0.16,
+        0.1
+      ],
+      "metallic": 0.45,
+      "roughness": 0.5
+    },
+    {
+      "id": "mat_board_gold_trim",
+      "color": [
+        1,
+        0.8,
+        0.2
+      ],
+      "metallic": 0.95,
+      "roughness": 0.18,
+      "emission": 0.4
+    },
+    {
+      "id": "mat_arena_sand",
+      "color": [
+        0.22,
+        0.2,
+        0.18
+      ],
+      "metallic": 0.05,
+      "roughness": 0.9
+    },
+    {
+      "id": "mat_colosseum_stone",
+      "color": [
+        0.42,
+        0.4,
+        0.38
+      ],
+      "metallic": 0.1,
+      "roughness": 0.75
+    },
+    {
+      "id": "mat_torch_iron",
+      "color": [
+        0.15,
+        0.16,
+        0.18
+      ],
+      "metallic": 0.9,
+      "roughness": 0.3
+    },
+    {
+      "id": "mat_fire_flame",
+      "color": [
+        1,
+        0.45,
+        0.05
+      ],
+      "emission": 12,
+      "roughness": 0
+    },
+    {
+      "id": "mat_banner_red",
+      "color": [
+        0.75,
+        0.08,
+        0.12
+      ],
+      "metallic": 0.05,
+      "roughness": 0.7
+    },
+    {
+      "id": "mat_banner_gold",
+      "color": [
+        0.95,
+        0.75,
+        0.15
+      ],
+      "metallic": 0.1,
+      "roughness": 0.6
+    },
+    {
+      "id": "mat_balcony_marble",
+      "color": [
+        0.75,
+        0.74,
+        0.72
+      ],
+      "metallic": 0.15,
+      "roughness": 0.45
+    },
+    {
+      "id": "mat_throne_gold",
+      "color": [
+        1,
+        0.82,
+        0.18
+      ],
+      "metallic": 0.96,
+      "roughness": 0.15
+    },
+    {
+      "id": "mat_throne_obsidian",
+      "color": [
+        0.08,
+        0.09,
+        0.11
+      ],
+      "metallic": 0.8,
+      "roughness": 0.25
+    },
+    {
+      "id": "mat_throne_cushion_red",
+      "color": [
+        0.65,
+        0.05,
+        0.08
+      ],
+      "metallic": 0.05,
+      "roughness": 0.8
+    },
+    {
+      "id": "mat_throne_cushion_blue",
+      "color": [
+        0.08,
+        0.25,
+        0.55
+      ],
+      "metallic": 0.05,
+      "roughness": 0.8
+    },
+    {
+      "id": "mat_white_steel",
+      "color": [
+        0.88,
+        0.9,
+        0.94
+      ],
+      "metallic": 0.9,
+      "roughness": 0.18
+    },
+    {
+      "id": "mat_white_gold",
+      "color": [
+        1,
+        0.82,
+        0.15
+      ],
+      "metallic": 0.95,
+      "roughness": 0.15
+    },
+    {
+      "id": "mat_white_cloth",
+      "color": [
+        0.95,
+        0.95,
+        0.98
+      ],
+      "metallic": 0.05,
+      "roughness": 0.5
+    },
+    {
+      "id": "mat_white_glow",
+      "color": [
+        0.1,
+        0.95,
+        1
+      ],
+      "emission": 9,
+      "roughness": 0.05
+    },
+    {
+      "id": "mat_black_steel",
+      "color": [
+        0.12,
+        0.13,
+        0.16
+      ],
+      "metallic": 0.85,
+      "roughness": 0.22
+    },
+    {
+      "id": "mat_black_bronze",
+      "color": [
+        0.82,
+        0.52,
+        0.22
+      ],
+      "metallic": 0.92,
+      "roughness": 0.25
+    },
+    {
+      "id": "mat_black_cloth",
+      "color": [
+        0.45,
+        0.04,
+        0.08
+      ],
+      "metallic": 0.05,
+      "roughness": 0.6
+    },
+    {
+      "id": "mat_black_glow",
+      "color": [
+        1,
+        0.08,
+        0.12
+      ],
+      "emission": 9.5,
+      "roughness": 0.05
+    },
+    {
+      "id": "mat_unit_shadow",
+      "color": [
+        0.03,
+        0.04,
+        0.06
+      ],
+      "metallic": 0,
+      "roughness": 1
+    },
+    {
+      "id": "mat_leather_brown",
+      "color": [
+        0.32,
+        0.2,
+        0.14
+      ],
+      "metallic": 0.05,
+      "roughness": 0.65
+    },
+    {
+      "id": "mat_flesh_face",
+      "color": [
+        0.85,
+        0.68,
+        0.55
+      ],
+      "metallic": 0.02,
+      "roughness": 0.5
+    }
+  ],
+  "nodes": [
+    {
+      "id": "colosseum_ground",
+      "geometry": "geo_colosseum_floor",
+      "material": "mat_arena_sand",
+      "translation": [
+        0,
+        -0.2,
+        0
+      ],
+      "scale": [
+        38,
+        0.4,
+        38
+      ]
+    },
+    {
+      "id": "colosseum_outer_wall",
+      "geometry": "geo_colosseum_wall",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        36,
+        8,
+        36
+      ]
+    },
+    {
+      "id": "chess_board_frame",
+      "geometry": "geo_board_border",
+      "material": "mat_board_frame",
+      "translation": [
+        0,
+        0.06,
+        0
+      ],
+      "scale": [
+        24,
+        0.25,
+        24
+      ]
+    },
+    {
+      "id": "chess_board_gold_inlay",
+      "geometry": "geo_board_border",
+      "material": "mat_board_gold_trim",
+      "translation": [
+        0,
+        0.18,
+        0
+      ],
+      "scale": [
+        22.8,
+        0.06,
+        22.8
+      ]
+    },
+    {
+      "id": "tile_a1",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -9.799999999999999,
+        0.14,
+        -9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_b1",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -7,
+        0.14,
+        -9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_c1",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -4.199999999999999,
+        0.14,
+        -9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_d1",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -1.4,
+        0.14,
+        -9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_e1",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        1.4,
+        0.14,
+        -9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_f1",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        4.199999999999999,
+        0.14,
+        -9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_g1",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        7,
+        0.14,
+        -9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_h1",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        9.799999999999999,
+        0.14,
+        -9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_a2",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -9.799999999999999,
+        0.14,
+        -7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_b2",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -7,
+        0.14,
+        -7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_c2",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -4.199999999999999,
+        0.14,
+        -7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_d2",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -1.4,
+        0.14,
+        -7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_e2",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        1.4,
+        0.14,
+        -7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_f2",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        4.199999999999999,
+        0.14,
+        -7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_g2",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        7,
+        0.14,
+        -7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_h2",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        9.799999999999999,
+        0.14,
+        -7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_a3",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -9.799999999999999,
+        0.14,
+        -4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_b3",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -7,
+        0.14,
+        -4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_c3",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -4.199999999999999,
+        0.14,
+        -4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_d3",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -1.4,
+        0.14,
+        -4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_e3",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        1.4,
+        0.14,
+        -4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_f3",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        4.199999999999999,
+        0.14,
+        -4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_g3",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        7,
+        0.14,
+        -4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_h3",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        9.799999999999999,
+        0.14,
+        -4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_a4",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -9.799999999999999,
+        0.14,
+        -1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_b4",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -7,
+        0.14,
+        -1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_c4",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -4.199999999999999,
+        0.14,
+        -1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_d4",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -1.4,
+        0.14,
+        -1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_e4",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        1.4,
+        0.14,
+        -1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_f4",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        4.199999999999999,
+        0.14,
+        -1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_g4",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        7,
+        0.14,
+        -1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_h4",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        9.799999999999999,
+        0.14,
+        -1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_a5",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -9.799999999999999,
+        0.14,
+        1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_b5",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -7,
+        0.14,
+        1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_c5",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -4.199999999999999,
+        0.14,
+        1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_d5",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -1.4,
+        0.14,
+        1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_e5",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        1.4,
+        0.14,
+        1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_f5",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        4.199999999999999,
+        0.14,
+        1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_g5",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        7,
+        0.14,
+        1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_h5",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        9.799999999999999,
+        0.14,
+        1.4
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_a6",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -9.799999999999999,
+        0.14,
+        4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_b6",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -7,
+        0.14,
+        4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_c6",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -4.199999999999999,
+        0.14,
+        4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_d6",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -1.4,
+        0.14,
+        4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_e6",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        1.4,
+        0.14,
+        4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_f6",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        4.199999999999999,
+        0.14,
+        4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_g6",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        7,
+        0.14,
+        4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_h6",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        9.799999999999999,
+        0.14,
+        4.199999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_a7",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -9.799999999999999,
+        0.14,
+        7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_b7",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -7,
+        0.14,
+        7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_c7",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -4.199999999999999,
+        0.14,
+        7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_d7",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -1.4,
+        0.14,
+        7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_e7",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        1.4,
+        0.14,
+        7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_f7",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        4.199999999999999,
+        0.14,
+        7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_g7",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        7,
+        0.14,
+        7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_h7",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        9.799999999999999,
+        0.14,
+        7
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_a8",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -9.799999999999999,
+        0.14,
+        9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_b8",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -7,
+        0.14,
+        9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_c8",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        -4.199999999999999,
+        0.14,
+        9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_d8",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        -1.4,
+        0.14,
+        9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_e8",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        1.4,
+        0.14,
+        9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_f8",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        4.199999999999999,
+        0.14,
+        9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_g8",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_white",
+      "translation": [
+        7,
+        0.14,
+        9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "tile_h8",
+      "geometry": "geo_tile_box",
+      "material": "mat_tile_black",
+      "translation": [
+        9.799999999999999,
+        0.14,
+        9.799999999999999
+      ],
+      "scale": [
+        2.7439999999999998,
+        0.18,
+        2.7439999999999998
+      ]
+    },
+    {
+      "id": "pillar_0",
+      "geometry": "geo_pillar_col",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        0,
+        5,
+        19.5
+      ],
+      "scale": [
+        1.2,
+        10,
+        1.2
+      ]
+    },
+    {
+      "id": "pillar_cap_0",
+      "geometry": "geo_pillar_cap",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        0,
+        10.35,
+        19.5
+      ],
+      "scale": [
+        1.8,
+        0.7,
+        1.8
+      ]
+    },
+    {
+      "id": "torch_bowl_0",
+      "geometry": "geo_torch_bowl",
+      "material": "mat_torch_iron",
+      "translation": [
+        0,
+        10.85,
+        19.5
+      ],
+      "scale": [
+        0.9,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "torch_flame_0",
+      "geometry": "geo_torch_flame",
+      "material": "mat_fire_flame",
+      "translation": [
+        0,
+        11.25,
+        19.5
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.45
+      ]
+    },
+    {
+      "id": "pillar_1",
+      "geometry": "geo_pillar_col",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        13.788582233137676,
+        5,
+        13.788582233137678
+      ],
+      "scale": [
+        1.2,
+        10,
+        1.2
+      ]
+    },
+    {
+      "id": "pillar_cap_1",
+      "geometry": "geo_pillar_cap",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        13.788582233137676,
+        10.35,
+        13.788582233137678
+      ],
+      "scale": [
+        1.8,
+        0.7,
+        1.8
+      ]
+    },
+    {
+      "id": "torch_bowl_1",
+      "geometry": "geo_torch_bowl",
+      "material": "mat_torch_iron",
+      "translation": [
+        13.788582233137676,
+        10.85,
+        13.788582233137678
+      ],
+      "scale": [
+        0.9,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "torch_flame_1",
+      "geometry": "geo_torch_flame",
+      "material": "mat_fire_flame",
+      "translation": [
+        13.788582233137676,
+        11.25,
+        13.788582233137678
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.45
+      ]
+    },
+    {
+      "id": "pillar_2",
+      "geometry": "geo_pillar_col",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        19.5,
+        5,
+        1.1940306291686695e-15
+      ],
+      "scale": [
+        1.2,
+        10,
+        1.2
+      ]
+    },
+    {
+      "id": "pillar_cap_2",
+      "geometry": "geo_pillar_cap",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        19.5,
+        10.35,
+        1.1940306291686695e-15
+      ],
+      "scale": [
+        1.8,
+        0.7,
+        1.8
+      ]
+    },
+    {
+      "id": "torch_bowl_2",
+      "geometry": "geo_torch_bowl",
+      "material": "mat_torch_iron",
+      "translation": [
+        19.5,
+        10.85,
+        1.1940306291686695e-15
+      ],
+      "scale": [
+        0.9,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "torch_flame_2",
+      "geometry": "geo_torch_flame",
+      "material": "mat_fire_flame",
+      "translation": [
+        19.5,
+        11.25,
+        1.1940306291686695e-15
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.45
+      ]
+    },
+    {
+      "id": "pillar_3",
+      "geometry": "geo_pillar_col",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        13.788582233137678,
+        5,
+        -13.788582233137676
+      ],
+      "scale": [
+        1.2,
+        10,
+        1.2
+      ]
+    },
+    {
+      "id": "pillar_cap_3",
+      "geometry": "geo_pillar_cap",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        13.788582233137678,
+        10.35,
+        -13.788582233137676
+      ],
+      "scale": [
+        1.8,
+        0.7,
+        1.8
+      ]
+    },
+    {
+      "id": "torch_bowl_3",
+      "geometry": "geo_torch_bowl",
+      "material": "mat_torch_iron",
+      "translation": [
+        13.788582233137678,
+        10.85,
+        -13.788582233137676
+      ],
+      "scale": [
+        0.9,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "torch_flame_3",
+      "geometry": "geo_torch_flame",
+      "material": "mat_fire_flame",
+      "translation": [
+        13.788582233137678,
+        11.25,
+        -13.788582233137676
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.45
+      ]
+    },
+    {
+      "id": "pillar_4",
+      "geometry": "geo_pillar_col",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        2.388061258337339e-15,
+        5,
+        -19.5
+      ],
+      "scale": [
+        1.2,
+        10,
+        1.2
+      ]
+    },
+    {
+      "id": "pillar_cap_4",
+      "geometry": "geo_pillar_cap",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        2.388061258337339e-15,
+        10.35,
+        -19.5
+      ],
+      "scale": [
+        1.8,
+        0.7,
+        1.8
+      ]
+    },
+    {
+      "id": "torch_bowl_4",
+      "geometry": "geo_torch_bowl",
+      "material": "mat_torch_iron",
+      "translation": [
+        2.388061258337339e-15,
+        10.85,
+        -19.5
+      ],
+      "scale": [
+        0.9,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "torch_flame_4",
+      "geometry": "geo_torch_flame",
+      "material": "mat_fire_flame",
+      "translation": [
+        2.388061258337339e-15,
+        11.25,
+        -19.5
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.45
+      ]
+    },
+    {
+      "id": "pillar_5",
+      "geometry": "geo_pillar_col",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        -13.788582233137676,
+        5,
+        -13.78858223313768
+      ],
+      "scale": [
+        1.2,
+        10,
+        1.2
+      ]
+    },
+    {
+      "id": "pillar_cap_5",
+      "geometry": "geo_pillar_cap",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        -13.788582233137676,
+        10.35,
+        -13.78858223313768
+      ],
+      "scale": [
+        1.8,
+        0.7,
+        1.8
+      ]
+    },
+    {
+      "id": "torch_bowl_5",
+      "geometry": "geo_torch_bowl",
+      "material": "mat_torch_iron",
+      "translation": [
+        -13.788582233137676,
+        10.85,
+        -13.78858223313768
+      ],
+      "scale": [
+        0.9,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "torch_flame_5",
+      "geometry": "geo_torch_flame",
+      "material": "mat_fire_flame",
+      "translation": [
+        -13.788582233137676,
+        11.25,
+        -13.78858223313768
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.45
+      ]
+    },
+    {
+      "id": "pillar_6",
+      "geometry": "geo_pillar_col",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        -19.5,
+        5,
+        -3.582091887506008e-15
+      ],
+      "scale": [
+        1.2,
+        10,
+        1.2
+      ]
+    },
+    {
+      "id": "pillar_cap_6",
+      "geometry": "geo_pillar_cap",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        -19.5,
+        10.35,
+        -3.582091887506008e-15
+      ],
+      "scale": [
+        1.8,
+        0.7,
+        1.8
+      ]
+    },
+    {
+      "id": "torch_bowl_6",
+      "geometry": "geo_torch_bowl",
+      "material": "mat_torch_iron",
+      "translation": [
+        -19.5,
+        10.85,
+        -3.582091887506008e-15
+      ],
+      "scale": [
+        0.9,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "torch_flame_6",
+      "geometry": "geo_torch_flame",
+      "material": "mat_fire_flame",
+      "translation": [
+        -19.5,
+        11.25,
+        -3.582091887506008e-15
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.45
+      ]
+    },
+    {
+      "id": "pillar_7",
+      "geometry": "geo_pillar_col",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        -13.78858223313768,
+        5,
+        13.788582233137673
+      ],
+      "scale": [
+        1.2,
+        10,
+        1.2
+      ]
+    },
+    {
+      "id": "pillar_cap_7",
+      "geometry": "geo_pillar_cap",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        -13.78858223313768,
+        10.35,
+        13.788582233137673
+      ],
+      "scale": [
+        1.8,
+        0.7,
+        1.8
+      ]
+    },
+    {
+      "id": "torch_bowl_7",
+      "geometry": "geo_torch_bowl",
+      "material": "mat_torch_iron",
+      "translation": [
+        -13.78858223313768,
+        10.85,
+        13.788582233137673
+      ],
+      "scale": [
+        0.9,
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "torch_flame_7",
+      "geometry": "geo_torch_flame",
+      "material": "mat_fire_flame",
+      "translation": [
+        -13.78858223313768,
+        11.25,
+        13.788582233137673
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.45
+      ]
+    },
+    {
+      "id": "balcony_dais",
+      "geometry": "geo_balcony_dais",
+      "material": "mat_balcony_marble",
+      "translation": [
+        0,
+        7.1,
+        -17.5
+      ],
+      "scale": [
+        14,
+        0.8,
+        8
+      ]
+    },
+    {
+      "id": "balcony_col_l",
+      "geometry": "geo_balcony_pillar",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        -5.8,
+        3.75,
+        -14.3
+      ],
+      "scale": [
+        1.2,
+        7.5,
+        1.2
+      ]
+    },
+    {
+      "id": "balcony_col_r",
+      "geometry": "geo_balcony_pillar",
+      "material": "mat_colosseum_stone",
+      "translation": [
+        5.8,
+        3.75,
+        -14.3
+      ],
+      "scale": [
+        1.2,
+        7.5,
+        1.2
+      ]
+    },
+    {
+      "id": "balcony_canopy",
+      "geometry": "geo_balcony_canopy",
+      "material": "mat_throne_gold",
+      "translation": [
+        0,
+        13,
+        -17.5
+      ],
+      "scale": [
+        14.5,
+        0.6,
+        8.5
+      ]
+    },
+    {
+      "id": "throne_white_seat",
+      "geometry": "geo_throne_seat",
+      "material": "mat_throne_gold",
+      "translation": [
+        -2.8,
+        8.1,
+        -17.5
+      ],
+      "scale": [
+        1.6,
+        1,
+        1.5
+      ]
+    },
+    {
+      "id": "throne_white_back",
+      "geometry": "geo_throne_back",
+      "material": "mat_throne_cushion_blue",
+      "translation": [
+        -2.8,
+        9.4,
+        -18.15
+      ],
+      "scale": [
+        1.5,
+        2.4,
+        0.3
+      ]
+    },
+    {
+      "id": "throne_black_seat",
+      "geometry": "geo_throne_seat",
+      "material": "mat_throne_obsidian",
+      "translation": [
+        2.8,
+        8.1,
+        -17.5
+      ],
+      "scale": [
+        1.6,
+        1,
+        1.5
+      ]
+    },
+    {
+      "id": "throne_black_back",
+      "geometry": "geo_throne_back",
+      "material": "mat_throne_cushion_red",
+      "translation": [
+        2.8,
+        9.4,
+        -18.15
+      ],
+      "scale": [
+        1.5,
+        2.4,
+        0.3
+      ]
+    },
+    {
+      "id": "royal_table_pedestal",
+      "geometry": "geo_table_pedestal",
+      "material": "mat_balcony_marble",
+      "translation": [
+        0,
+        8,
+        -16.7
+      ],
+      "scale": [
+        0.8,
+        1,
+        0.8
+      ]
+    },
+    {
+      "id": "royal_table_top",
+      "geometry": "geo_table_top",
+      "material": "mat_balcony_marble",
+      "translation": [
+        0,
+        8.55,
+        -16.7
+      ],
+      "scale": [
+        2.8,
+        0.15,
+        2.8
+      ]
+    },
+    {
+      "id": "mini_table_board",
+      "geometry": "geo_mini_board",
+      "material": "mat_board_gold_trim",
+      "translation": [
+        0,
+        8.65,
+        -16.7
+      ],
+      "scale": [
+        1.8,
+        0.05,
+        1.8
+      ]
+    },
+    {
+      "id": "king_solaris_torso",
+      "geometry": "geo_king_torso_sit",
+      "material": "mat_white_steel",
+      "translation": [
+        -2.8,
+        8.8,
+        -17.5
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.75
+      ]
+    },
+    {
+      "id": "king_solaris_head",
+      "geometry": "geo_king_head",
+      "material": "mat_white_steel",
+      "translation": [
+        -2.8,
+        9.55,
+        -17.45
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "king_solaris_crown",
+      "geometry": "geo_king_crown",
+      "material": "mat_white_gold",
+      "translation": [
+        -2.8,
+        9.95,
+        -17.45
+      ],
+      "scale": [
+        0.55,
+        0.3,
+        0.55
+      ]
+    },
+    {
+      "id": "king_umbra_torso",
+      "geometry": "geo_king_torso_sit",
+      "material": "mat_black_steel",
+      "translation": [
+        2.8,
+        8.8,
+        -17.5
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.75
+      ]
+    },
+    {
+      "id": "king_umbra_head",
+      "geometry": "geo_king_head",
+      "material": "mat_black_steel",
+      "translation": [
+        2.8,
+        9.55,
+        -17.45
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "king_umbra_crown",
+      "geometry": "geo_king_crown",
+      "material": "mat_black_bronze",
+      "translation": [
+        2.8,
+        9.95,
+        -17.45
+      ],
+      "scale": [
+        0.55,
+        0.3,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_p_0_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -9.799999999999999,
+        0.24,
+        -7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_p_0_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_steel",
+      "translation": [
+        -9.799999999999999,
+        1,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_w_p_0_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_steel",
+      "translation": [
+        -9.799999999999999,
+        1.5,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_w_p_0_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_glow",
+      "translation": [
+        -9.799999999999999,
+        1.5,
+        -6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_0_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_white_gold",
+      "translation": [
+        -10.219999999999999,
+        1,
+        -6.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_p_0_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        -9.379999999999999,
+        1.3,
+        -7
+      ],
+      "rotation": [
+        0.07492970727274234,
+        0,
+        0,
+        0.9971888181122075
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_0_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_white_glow",
+      "translation": [
+        -9.379999999999999,
+        2.2,
+        -6.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_w_r_0_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -9.799999999999999,
+        0.24,
+        -9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_r_0_golem_body",
+      "geometry": "geo_golem_torso",
+      "material": "mat_white_steel",
+      "translation": [
+        -9.799999999999999,
+        1.35,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1.2,
+        1.25,
+        0.95
+      ]
+    },
+    {
+      "id": "piece_w_r_0_golem_head",
+      "geometry": "geo_golem_head",
+      "material": "mat_white_gold",
+      "translation": [
+        -9.799999999999999,
+        2.1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.65,
+        0.55,
+        0.6
+      ]
+    },
+    {
+      "id": "piece_w_r_0_golem_core",
+      "geometry": "geo_mage_orb",
+      "material": "mat_white_glow",
+      "translation": [
+        -9.799999999999999,
+        1.4,
+        -9.319999999999999
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.2
+      ]
+    },
+    {
+      "id": "piece_w_r_0_fist_l",
+      "geometry": "geo_golem_hammer_fist",
+      "material": "mat_white_gold",
+      "translation": [
+        -10.649999999999999,
+        1.1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_r_0_fist_r",
+      "geometry": "geo_golem_hammer_fist",
+      "material": "mat_white_gold",
+      "translation": [
+        -8.95,
+        1.1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_p_1_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -7,
+        0.24,
+        -7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_p_1_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_steel",
+      "translation": [
+        -7,
+        1,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_w_p_1_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_steel",
+      "translation": [
+        -7,
+        1.5,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_w_p_1_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_glow",
+      "translation": [
+        -7,
+        1.5,
+        -6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_1_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_white_gold",
+      "translation": [
+        -7.42,
+        1,
+        -6.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_p_1_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        -6.58,
+        1.3,
+        -7
+      ],
+      "rotation": [
+        0.07492970727274234,
+        0,
+        0,
+        0.9971888181122075
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_1_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_white_glow",
+      "translation": [
+        -6.58,
+        2.2,
+        -6.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_w_n_1_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -7,
+        0.24,
+        -9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_n_1_horse_body",
+      "geometry": "geo_horse_body",
+      "material": "mat_white_steel",
+      "translation": [
+        -7,
+        1.1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.75,
+        0.65,
+        1.4
+      ]
+    },
+    {
+      "id": "piece_w_n_1_horse_neck",
+      "geometry": "geo_horse_neck",
+      "material": "mat_white_steel",
+      "translation": [
+        -7,
+        1.6,
+        -9.249999999999998
+      ],
+      "rotation": [
+        0.22310636213174545,
+        0,
+        0,
+        0.9747941070689433
+      ],
+      "scale": [
+        0.45,
+        0.75,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_n_1_horse_head",
+      "geometry": "geo_horse_head",
+      "material": "mat_white_gold",
+      "translation": [
+        -7,
+        2,
+        -8.999999999999998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.42,
+        0.48,
+        0.7
+      ]
+    },
+    {
+      "id": "piece_w_n_1_horse_eye",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_glow",
+      "translation": [
+        -7,
+        2.0700000000000003,
+        -8.85
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.15,
+        0.15,
+        0.15
+      ]
+    },
+    {
+      "id": "piece_w_n_1_lance",
+      "geometry": "geo_rider_lance",
+      "material": "mat_white_gold",
+      "translation": [
+        -6.55,
+        1.7,
+        -9.299999999999999
+      ],
+      "rotation": [
+        0.09983341664682815,
+        0,
+        0,
+        0.9950041652780257
+      ],
+      "scale": [
+        0.08,
+        2.3,
+        0.08
+      ]
+    },
+    {
+      "id": "piece_w_p_2_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -4.199999999999999,
+        0.24,
+        -7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_p_2_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_steel",
+      "translation": [
+        -4.199999999999999,
+        1,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_w_p_2_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_steel",
+      "translation": [
+        -4.199999999999999,
+        1.5,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_w_p_2_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_glow",
+      "translation": [
+        -4.199999999999999,
+        1.5,
+        -6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_2_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_white_gold",
+      "translation": [
+        -4.619999999999999,
+        1,
+        -6.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_p_2_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        -3.7799999999999994,
+        1.3,
+        -7
+      ],
+      "rotation": [
+        0.07492970727274234,
+        0,
+        0,
+        0.9971888181122075
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_2_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_white_glow",
+      "translation": [
+        -3.7799999999999994,
+        2.2,
+        -6.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_w_b_2_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -4.199999999999999,
+        0.24,
+        -9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_b_2_robe",
+      "geometry": "geo_mage_robe",
+      "material": "mat_white_cloth",
+      "translation": [
+        -4.199999999999999,
+        1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.65,
+        1.3,
+        0.65
+      ]
+    },
+    {
+      "id": "piece_w_b_2_hood",
+      "geometry": "geo_mage_hood",
+      "material": "mat_white_steel",
+      "translation": [
+        -4.199999999999999,
+        1.8,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.45,
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "id": "piece_w_b_2_staff",
+      "geometry": "geo_mage_staff",
+      "material": "mat_white_gold",
+      "translation": [
+        -3.749999999999999,
+        1.4,
+        -9.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.07,
+        2.1,
+        0.07
+      ]
+    },
+    {
+      "id": "piece_w_b_2_orb",
+      "geometry": "geo_mage_orb",
+      "material": "mat_white_glow",
+      "translation": [
+        -3.749999999999999,
+        2.5,
+        -9.6
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "id": "piece_w_p_3_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -1.4,
+        0.24,
+        -7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_p_3_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_steel",
+      "translation": [
+        -1.4,
+        1,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_w_p_3_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_steel",
+      "translation": [
+        -1.4,
+        1.5,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_w_p_3_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_glow",
+      "translation": [
+        -1.4,
+        1.5,
+        -6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_3_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_white_gold",
+      "translation": [
+        -1.8199999999999998,
+        1,
+        -6.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_p_3_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        -0.98,
+        1.3,
+        -7
+      ],
+      "rotation": [
+        0.07492970727274234,
+        0,
+        0,
+        0.9971888181122075
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_3_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_white_glow",
+      "translation": [
+        -0.98,
+        2.2,
+        -6.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_w_q_3_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -1.4,
+        0.24,
+        -9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_q_3_queen_torso",
+      "geometry": "geo_queen_torso",
+      "material": "mat_white_steel",
+      "translation": [
+        -1.4,
+        1.3,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.65,
+        0.95,
+        0.48
+      ]
+    },
+    {
+      "id": "piece_w_q_3_queen_head",
+      "geometry": "geo_queen_head",
+      "material": "mat_white_steel",
+      "translation": [
+        -1.4,
+        1.95,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.42,
+        0.45,
+        0.42
+      ]
+    },
+    {
+      "id": "piece_w_q_3_queen_tiara",
+      "geometry": "geo_queen_tiara",
+      "material": "mat_white_gold",
+      "translation": [
+        -1.4,
+        2.2,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.48,
+        0.18,
+        0.48
+      ]
+    },
+    {
+      "id": "piece_w_q_3_queen_cape",
+      "geometry": "geo_queen_cape",
+      "material": "mat_white_cloth",
+      "translation": [
+        -1.4,
+        1.2,
+        -10.079999999999998
+      ],
+      "rotation": [
+        0.07492970727274234,
+        0,
+        0,
+        0.9971888181122075
+      ],
+      "scale": [
+        0.75,
+        1.35,
+        0.05
+      ]
+    },
+    {
+      "id": "piece_w_q_3_blade_l",
+      "geometry": "geo_queen_blade",
+      "material": "mat_white_glow",
+      "translation": [
+        -1.95,
+        1.2,
+        -9.45
+      ],
+      "rotation": [
+        0.17410813759359595,
+        0,
+        0,
+        0.9847265389049334
+      ],
+      "scale": [
+        0.06,
+        1.4,
+        0.15
+      ]
+    },
+    {
+      "id": "piece_w_q_3_blade_r",
+      "geometry": "geo_queen_blade",
+      "material": "mat_white_glow",
+      "translation": [
+        -0.8499999999999999,
+        1.2,
+        -9.45
+      ],
+      "rotation": [
+        0.17410813759359595,
+        0,
+        0,
+        0.9847265389049334
+      ],
+      "scale": [
+        0.06,
+        1.4,
+        0.15
+      ]
+    },
+    {
+      "id": "piece_w_p_4_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        1.4,
+        0.24,
+        -7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_p_4_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_steel",
+      "translation": [
+        1.4,
+        1,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_w_p_4_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_steel",
+      "translation": [
+        1.4,
+        1.5,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_w_p_4_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_glow",
+      "translation": [
+        1.4,
+        1.5,
+        -6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_4_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_white_gold",
+      "translation": [
+        0.98,
+        1,
+        -6.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_p_4_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        1.8199999999999998,
+        1.3,
+        -7
+      ],
+      "rotation": [
+        0.07492970727274234,
+        0,
+        0,
+        0.9971888181122075
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_4_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_white_glow",
+      "translation": [
+        1.8199999999999998,
+        2.2,
+        -6.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_w_k_4_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        1.4,
+        0.24,
+        -9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_k_4_king_torso",
+      "geometry": "geo_king_champ_torso",
+      "material": "mat_white_steel",
+      "translation": [
+        1.4,
+        1.4,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.85,
+        1.1,
+        0.6
+      ]
+    },
+    {
+      "id": "piece_w_k_4_king_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_steel",
+      "translation": [
+        1.4,
+        2.1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.48,
+        0.5,
+        0.48
+      ]
+    },
+    {
+      "id": "piece_w_k_4_king_crown",
+      "geometry": "geo_king_crown",
+      "material": "mat_white_gold",
+      "translation": [
+        1.4,
+        2.45,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.32,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_k_4_greatsword",
+      "geometry": "geo_king_champ_sword",
+      "material": "mat_white_gold",
+      "translation": [
+        1.75,
+        1.3,
+        -9.35
+      ],
+      "rotation": [
+        -0.04997916927067833,
+        0,
+        0,
+        0.9987502603949663
+      ],
+      "scale": [
+        0.12,
+        1.9,
+        0.22
+      ]
+    },
+    {
+      "id": "piece_w_p_5_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        4.199999999999999,
+        0.24,
+        -7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_p_5_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_steel",
+      "translation": [
+        4.199999999999999,
+        1,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_w_p_5_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_steel",
+      "translation": [
+        4.199999999999999,
+        1.5,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_w_p_5_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_glow",
+      "translation": [
+        4.199999999999999,
+        1.5,
+        -6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_5_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_white_gold",
+      "translation": [
+        3.7799999999999994,
+        1,
+        -6.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_p_5_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        4.619999999999999,
+        1.3,
+        -7
+      ],
+      "rotation": [
+        0.07492970727274234,
+        0,
+        0,
+        0.9971888181122075
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_5_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_white_glow",
+      "translation": [
+        4.619999999999999,
+        2.2,
+        -6.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_w_b_5_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        4.199999999999999,
+        0.24,
+        -9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_b_5_robe",
+      "geometry": "geo_mage_robe",
+      "material": "mat_white_cloth",
+      "translation": [
+        4.199999999999999,
+        1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.65,
+        1.3,
+        0.65
+      ]
+    },
+    {
+      "id": "piece_w_b_5_hood",
+      "geometry": "geo_mage_hood",
+      "material": "mat_white_steel",
+      "translation": [
+        4.199999999999999,
+        1.8,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.45,
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "id": "piece_w_b_5_staff",
+      "geometry": "geo_mage_staff",
+      "material": "mat_white_gold",
+      "translation": [
+        4.6499999999999995,
+        1.4,
+        -9.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.07,
+        2.1,
+        0.07
+      ]
+    },
+    {
+      "id": "piece_w_b_5_orb",
+      "geometry": "geo_mage_orb",
+      "material": "mat_white_glow",
+      "translation": [
+        4.6499999999999995,
+        2.5,
+        -9.6
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "id": "piece_w_p_6_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        7,
+        0.24,
+        -7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_p_6_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_steel",
+      "translation": [
+        7,
+        1,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_w_p_6_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_steel",
+      "translation": [
+        7,
+        1.5,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_w_p_6_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_glow",
+      "translation": [
+        7,
+        1.5,
+        -6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_6_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_white_gold",
+      "translation": [
+        6.58,
+        1,
+        -6.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_p_6_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        7.42,
+        1.3,
+        -7
+      ],
+      "rotation": [
+        0.07492970727274234,
+        0,
+        0,
+        0.9971888181122075
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_6_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_white_glow",
+      "translation": [
+        7.42,
+        2.2,
+        -6.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_w_n_6_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        7,
+        0.24,
+        -9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_n_6_horse_body",
+      "geometry": "geo_horse_body",
+      "material": "mat_white_steel",
+      "translation": [
+        7,
+        1.1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.75,
+        0.65,
+        1.4
+      ]
+    },
+    {
+      "id": "piece_w_n_6_horse_neck",
+      "geometry": "geo_horse_neck",
+      "material": "mat_white_steel",
+      "translation": [
+        7,
+        1.6,
+        -9.249999999999998
+      ],
+      "rotation": [
+        0.22310636213174545,
+        0,
+        0,
+        0.9747941070689433
+      ],
+      "scale": [
+        0.45,
+        0.75,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_n_6_horse_head",
+      "geometry": "geo_horse_head",
+      "material": "mat_white_gold",
+      "translation": [
+        7,
+        2,
+        -8.999999999999998
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.42,
+        0.48,
+        0.7
+      ]
+    },
+    {
+      "id": "piece_w_n_6_horse_eye",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_glow",
+      "translation": [
+        7,
+        2.0700000000000003,
+        -8.85
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.15,
+        0.15,
+        0.15
+      ]
+    },
+    {
+      "id": "piece_w_n_6_lance",
+      "geometry": "geo_rider_lance",
+      "material": "mat_white_gold",
+      "translation": [
+        7.45,
+        1.7,
+        -9.299999999999999
+      ],
+      "rotation": [
+        0.09983341664682815,
+        0,
+        0,
+        0.9950041652780257
+      ],
+      "scale": [
+        0.08,
+        2.3,
+        0.08
+      ]
+    },
+    {
+      "id": "piece_w_p_7_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        9.799999999999999,
+        0.24,
+        -7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_p_7_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_steel",
+      "translation": [
+        9.799999999999999,
+        1,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_w_p_7_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_white_steel",
+      "translation": [
+        9.799999999999999,
+        1.5,
+        -7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_w_p_7_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_white_glow",
+      "translation": [
+        9.799999999999999,
+        1.5,
+        -6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_7_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_white_gold",
+      "translation": [
+        9.379999999999999,
+        1,
+        -6.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_p_7_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        10.219999999999999,
+        1.3,
+        -7
+      ],
+      "rotation": [
+        0.07492970727274234,
+        0,
+        0,
+        0.9971888181122075
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_w_p_7_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_white_glow",
+      "translation": [
+        10.219999999999999,
+        2.2,
+        -6.88
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_w_r_7_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        9.799999999999999,
+        0.24,
+        -9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_w_r_7_golem_body",
+      "geometry": "geo_golem_torso",
+      "material": "mat_white_steel",
+      "translation": [
+        9.799999999999999,
+        1.35,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1.2,
+        1.25,
+        0.95
+      ]
+    },
+    {
+      "id": "piece_w_r_7_golem_head",
+      "geometry": "geo_golem_head",
+      "material": "mat_white_gold",
+      "translation": [
+        9.799999999999999,
+        2.1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.65,
+        0.55,
+        0.6
+      ]
+    },
+    {
+      "id": "piece_w_r_7_golem_core",
+      "geometry": "geo_mage_orb",
+      "material": "mat_white_glow",
+      "translation": [
+        9.799999999999999,
+        1.4,
+        -9.319999999999999
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.2
+      ]
+    },
+    {
+      "id": "piece_w_r_7_fist_l",
+      "geometry": "geo_golem_hammer_fist",
+      "material": "mat_white_gold",
+      "translation": [
+        8.95,
+        1.1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_w_r_7_fist_r",
+      "geometry": "geo_golem_hammer_fist",
+      "material": "mat_white_gold",
+      "translation": [
+        10.649999999999999,
+        1.1,
+        -9.799999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_p_0_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -9.799999999999999,
+        0.24,
+        7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_p_0_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_steel",
+      "translation": [
+        -9.799999999999999,
+        1,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_b_p_0_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_steel",
+      "translation": [
+        -9.799999999999999,
+        1.5,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_b_p_0_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_glow",
+      "translation": [
+        -9.799999999999999,
+        1.5,
+        6.8
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_0_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_black_bronze",
+      "translation": [
+        -9.379999999999999,
+        1,
+        6.78
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_p_0_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        -10.219999999999999,
+        1.3,
+        7
+      ],
+      "rotation": [
+        -4.588121308630603e-18,
+        0.9971888181122075,
+        -0.07492970727274234,
+        6.106020471233236e-17
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_0_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_black_glow",
+      "translation": [
+        -10.219999999999999,
+        2.2,
+        6.88
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_b_r_0_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -9.799999999999999,
+        0.24,
+        9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_r_0_golem_body",
+      "geometry": "geo_golem_torso",
+      "material": "mat_black_steel",
+      "translation": [
+        -9.799999999999999,
+        1.35,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1.2,
+        1.25,
+        0.95
+      ]
+    },
+    {
+      "id": "piece_b_r_0_golem_head",
+      "geometry": "geo_golem_head",
+      "material": "mat_black_bronze",
+      "translation": [
+        -9.799999999999999,
+        2.1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.65,
+        0.55,
+        0.6
+      ]
+    },
+    {
+      "id": "piece_b_r_0_golem_core",
+      "geometry": "geo_mage_orb",
+      "material": "mat_black_glow",
+      "translation": [
+        -9.799999999999999,
+        1.4,
+        9.319999999999999
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.2
+      ]
+    },
+    {
+      "id": "piece_b_r_0_fist_l",
+      "geometry": "geo_golem_hammer_fist",
+      "material": "mat_black_bronze",
+      "translation": [
+        -10.649999999999999,
+        1.1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_r_0_fist_r",
+      "geometry": "geo_golem_hammer_fist",
+      "material": "mat_black_bronze",
+      "translation": [
+        -8.95,
+        1.1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_p_1_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -7,
+        0.24,
+        7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_p_1_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_steel",
+      "translation": [
+        -7,
+        1,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_b_p_1_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_steel",
+      "translation": [
+        -7,
+        1.5,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_b_p_1_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_glow",
+      "translation": [
+        -7,
+        1.5,
+        6.8
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_1_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_black_bronze",
+      "translation": [
+        -6.58,
+        1,
+        6.78
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_p_1_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        -7.42,
+        1.3,
+        7
+      ],
+      "rotation": [
+        -4.588121308630603e-18,
+        0.9971888181122075,
+        -0.07492970727274234,
+        6.106020471233236e-17
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_1_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_black_glow",
+      "translation": [
+        -7.42,
+        2.2,
+        6.88
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_b_n_1_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -7,
+        0.24,
+        9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_n_1_horse_body",
+      "geometry": "geo_horse_body",
+      "material": "mat_black_steel",
+      "translation": [
+        -7,
+        1.1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.75,
+        0.65,
+        1.4
+      ]
+    },
+    {
+      "id": "piece_b_n_1_horse_neck",
+      "geometry": "geo_horse_neck",
+      "material": "mat_black_steel",
+      "translation": [
+        -7,
+        1.6,
+        9.249999999999998
+      ],
+      "rotation": [
+        -1.3661324612702616e-17,
+        0.9747941070689433,
+        -0.22310636213174545,
+        5.968892415248419e-17
+      ],
+      "scale": [
+        0.45,
+        0.75,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_n_1_horse_head",
+      "geometry": "geo_horse_head",
+      "material": "mat_black_bronze",
+      "translation": [
+        -7,
+        2,
+        8.999999999999998
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.42,
+        0.48,
+        0.7
+      ]
+    },
+    {
+      "id": "piece_b_n_1_horse_eye",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_glow",
+      "translation": [
+        -7,
+        2.0700000000000003,
+        8.85
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.15,
+        0.15,
+        0.15
+      ]
+    },
+    {
+      "id": "piece_b_n_1_lance",
+      "geometry": "geo_rider_lance",
+      "material": "mat_black_bronze",
+      "translation": [
+        -7.45,
+        1.7,
+        9.299999999999999
+      ],
+      "rotation": [
+        -6.11303370722411e-18,
+        0.9950041652780257,
+        -0.09983341664682815,
+        6.092643330730091e-17
+      ],
+      "scale": [
+        0.08,
+        2.3,
+        0.08
+      ]
+    },
+    {
+      "id": "piece_b_p_2_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -4.199999999999999,
+        0.24,
+        7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_p_2_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_steel",
+      "translation": [
+        -4.199999999999999,
+        1,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_b_p_2_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_steel",
+      "translation": [
+        -4.199999999999999,
+        1.5,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_b_p_2_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_glow",
+      "translation": [
+        -4.199999999999999,
+        1.5,
+        6.8
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_2_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_black_bronze",
+      "translation": [
+        -3.7799999999999994,
+        1,
+        6.78
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_p_2_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        -4.619999999999999,
+        1.3,
+        7
+      ],
+      "rotation": [
+        -4.588121308630603e-18,
+        0.9971888181122075,
+        -0.07492970727274234,
+        6.106020471233236e-17
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_2_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_black_glow",
+      "translation": [
+        -4.619999999999999,
+        2.2,
+        6.88
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_b_b_2_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -4.199999999999999,
+        0.24,
+        9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_b_2_robe",
+      "geometry": "geo_mage_robe",
+      "material": "mat_black_cloth",
+      "translation": [
+        -4.199999999999999,
+        1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.65,
+        1.3,
+        0.65
+      ]
+    },
+    {
+      "id": "piece_b_b_2_hood",
+      "geometry": "geo_mage_hood",
+      "material": "mat_black_steel",
+      "translation": [
+        -4.199999999999999,
+        1.8,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.45,
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "id": "piece_b_b_2_staff",
+      "geometry": "geo_mage_staff",
+      "material": "mat_black_bronze",
+      "translation": [
+        -3.749999999999999,
+        1.4,
+        9.6
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.07,
+        2.1,
+        0.07
+      ]
+    },
+    {
+      "id": "piece_b_b_2_orb",
+      "geometry": "geo_mage_orb",
+      "material": "mat_black_glow",
+      "translation": [
+        -3.749999999999999,
+        2.5,
+        9.6
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "id": "piece_b_p_3_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -1.4,
+        0.24,
+        7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_p_3_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_steel",
+      "translation": [
+        -1.4,
+        1,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_b_p_3_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_steel",
+      "translation": [
+        -1.4,
+        1.5,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_b_p_3_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_glow",
+      "translation": [
+        -1.4,
+        1.5,
+        6.8
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_3_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_black_bronze",
+      "translation": [
+        -0.98,
+        1,
+        6.78
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_p_3_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        -1.8199999999999998,
+        1.3,
+        7
+      ],
+      "rotation": [
+        -4.588121308630603e-18,
+        0.9971888181122075,
+        -0.07492970727274234,
+        6.106020471233236e-17
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_3_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_black_glow",
+      "translation": [
+        -1.8199999999999998,
+        2.2,
+        6.88
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_b_q_3_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        -1.4,
+        0.24,
+        9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_q_3_queen_torso",
+      "geometry": "geo_queen_torso",
+      "material": "mat_black_steel",
+      "translation": [
+        -1.4,
+        1.3,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.65,
+        0.95,
+        0.48
+      ]
+    },
+    {
+      "id": "piece_b_q_3_queen_head",
+      "geometry": "geo_queen_head",
+      "material": "mat_black_steel",
+      "translation": [
+        -1.4,
+        1.95,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.42,
+        0.45,
+        0.42
+      ]
+    },
+    {
+      "id": "piece_b_q_3_queen_tiara",
+      "geometry": "geo_queen_tiara",
+      "material": "mat_black_bronze",
+      "translation": [
+        -1.4,
+        2.2,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.48,
+        0.18,
+        0.48
+      ]
+    },
+    {
+      "id": "piece_b_q_3_queen_cape",
+      "geometry": "geo_queen_cape",
+      "material": "mat_black_cloth",
+      "translation": [
+        -1.4,
+        1.2,
+        10.079999999999998
+      ],
+      "rotation": [
+        -4.588121308630603e-18,
+        0.9971888181122075,
+        -0.07492970727274234,
+        6.106020471233236e-17
+      ],
+      "scale": [
+        0.75,
+        1.35,
+        0.05
+      ]
+    },
+    {
+      "id": "piece_b_q_3_blade_l",
+      "geometry": "geo_queen_blade",
+      "material": "mat_black_glow",
+      "translation": [
+        -1.95,
+        1.2,
+        9.45
+      ],
+      "rotation": [
+        -1.0661048670475212e-17,
+        0.9847265389049334,
+        -0.17410813759359595,
+        6.029711019526891e-17
+      ],
+      "scale": [
+        0.06,
+        1.4,
+        0.15
+      ]
+    },
+    {
+      "id": "piece_b_q_3_blade_r",
+      "geometry": "geo_queen_blade",
+      "material": "mat_black_glow",
+      "translation": [
+        -0.8499999999999999,
+        1.2,
+        9.45
+      ],
+      "rotation": [
+        -1.0661048670475212e-17,
+        0.9847265389049334,
+        -0.17410813759359595,
+        6.029711019526891e-17
+      ],
+      "scale": [
+        0.06,
+        1.4,
+        0.15
+      ]
+    },
+    {
+      "id": "piece_b_p_4_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        1.4,
+        0.24,
+        7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_p_4_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_steel",
+      "translation": [
+        1.4,
+        1,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_b_p_4_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_steel",
+      "translation": [
+        1.4,
+        1.5,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_b_p_4_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_glow",
+      "translation": [
+        1.4,
+        1.5,
+        6.8
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_4_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_black_bronze",
+      "translation": [
+        1.8199999999999998,
+        1,
+        6.78
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_p_4_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        0.98,
+        1.3,
+        7
+      ],
+      "rotation": [
+        -4.588121308630603e-18,
+        0.9971888181122075,
+        -0.07492970727274234,
+        6.106020471233236e-17
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_4_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_black_glow",
+      "translation": [
+        0.98,
+        2.2,
+        6.88
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_b_k_4_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        1.4,
+        0.24,
+        9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_k_4_king_torso",
+      "geometry": "geo_king_champ_torso",
+      "material": "mat_black_steel",
+      "translation": [
+        1.4,
+        1.4,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.85,
+        1.1,
+        0.6
+      ]
+    },
+    {
+      "id": "piece_b_k_4_king_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_steel",
+      "translation": [
+        1.4,
+        2.1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.48,
+        0.5,
+        0.48
+      ]
+    },
+    {
+      "id": "piece_b_k_4_king_crown",
+      "geometry": "geo_king_crown",
+      "material": "mat_black_bronze",
+      "translation": [
+        1.4,
+        2.45,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.55,
+        0.32,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_k_4_greatsword",
+      "geometry": "geo_king_champ_sword",
+      "material": "mat_black_bronze",
+      "translation": [
+        1.75,
+        1.3,
+        9.35
+      ],
+      "rotation": [
+        3.0603414835689987e-18,
+        0.9987502603949663,
+        0.04997916927067833,
+        6.115581547701405e-17
+      ],
+      "scale": [
+        0.12,
+        1.9,
+        0.22
+      ]
+    },
+    {
+      "id": "piece_b_p_5_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        4.199999999999999,
+        0.24,
+        7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_p_5_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_steel",
+      "translation": [
+        4.199999999999999,
+        1,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_b_p_5_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_steel",
+      "translation": [
+        4.199999999999999,
+        1.5,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_b_p_5_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_glow",
+      "translation": [
+        4.199999999999999,
+        1.5,
+        6.8
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_5_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_black_bronze",
+      "translation": [
+        4.619999999999999,
+        1,
+        6.78
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_p_5_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        3.7799999999999994,
+        1.3,
+        7
+      ],
+      "rotation": [
+        -4.588121308630603e-18,
+        0.9971888181122075,
+        -0.07492970727274234,
+        6.106020471233236e-17
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_5_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_black_glow",
+      "translation": [
+        3.7799999999999994,
+        2.2,
+        6.88
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_b_b_5_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        4.199999999999999,
+        0.24,
+        9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_b_5_robe",
+      "geometry": "geo_mage_robe",
+      "material": "mat_black_cloth",
+      "translation": [
+        4.199999999999999,
+        1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.65,
+        1.3,
+        0.65
+      ]
+    },
+    {
+      "id": "piece_b_b_5_hood",
+      "geometry": "geo_mage_hood",
+      "material": "mat_black_steel",
+      "translation": [
+        4.199999999999999,
+        1.8,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.45,
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "id": "piece_b_b_5_staff",
+      "geometry": "geo_mage_staff",
+      "material": "mat_black_bronze",
+      "translation": [
+        4.6499999999999995,
+        1.4,
+        9.6
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.07,
+        2.1,
+        0.07
+      ]
+    },
+    {
+      "id": "piece_b_b_5_orb",
+      "geometry": "geo_mage_orb",
+      "material": "mat_black_glow",
+      "translation": [
+        4.6499999999999995,
+        2.5,
+        9.6
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "id": "piece_b_p_6_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        7,
+        0.24,
+        7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_p_6_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_steel",
+      "translation": [
+        7,
+        1,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_b_p_6_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_steel",
+      "translation": [
+        7,
+        1.5,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_b_p_6_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_glow",
+      "translation": [
+        7,
+        1.5,
+        6.8
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_6_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_black_bronze",
+      "translation": [
+        7.42,
+        1,
+        6.78
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_p_6_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        6.58,
+        1.3,
+        7
+      ],
+      "rotation": [
+        -4.588121308630603e-18,
+        0.9971888181122075,
+        -0.07492970727274234,
+        6.106020471233236e-17
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_6_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_black_glow",
+      "translation": [
+        6.58,
+        2.2,
+        6.88
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_b_n_6_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        7,
+        0.24,
+        9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_n_6_horse_body",
+      "geometry": "geo_horse_body",
+      "material": "mat_black_steel",
+      "translation": [
+        7,
+        1.1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.75,
+        0.65,
+        1.4
+      ]
+    },
+    {
+      "id": "piece_b_n_6_horse_neck",
+      "geometry": "geo_horse_neck",
+      "material": "mat_black_steel",
+      "translation": [
+        7,
+        1.6,
+        9.249999999999998
+      ],
+      "rotation": [
+        -1.3661324612702616e-17,
+        0.9747941070689433,
+        -0.22310636213174545,
+        5.968892415248419e-17
+      ],
+      "scale": [
+        0.45,
+        0.75,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_n_6_horse_head",
+      "geometry": "geo_horse_head",
+      "material": "mat_black_bronze",
+      "translation": [
+        7,
+        2,
+        8.999999999999998
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.42,
+        0.48,
+        0.7
+      ]
+    },
+    {
+      "id": "piece_b_n_6_horse_eye",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_glow",
+      "translation": [
+        7,
+        2.0700000000000003,
+        8.85
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.15,
+        0.15,
+        0.15
+      ]
+    },
+    {
+      "id": "piece_b_n_6_lance",
+      "geometry": "geo_rider_lance",
+      "material": "mat_black_bronze",
+      "translation": [
+        6.55,
+        1.7,
+        9.299999999999999
+      ],
+      "rotation": [
+        -6.11303370722411e-18,
+        0.9950041652780257,
+        -0.09983341664682815,
+        6.092643330730091e-17
+      ],
+      "scale": [
+        0.08,
+        2.3,
+        0.08
+      ]
+    },
+    {
+      "id": "piece_b_p_7_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        9.799999999999999,
+        0.24,
+        7
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_p_7_body",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_steel",
+      "translation": [
+        9.799999999999999,
+        1,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.55,
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "id": "piece_b_p_7_head",
+      "geometry": "geo_pawn_head",
+      "material": "mat_black_steel",
+      "translation": [
+        9.799999999999999,
+        1.5,
+        7
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.38,
+        0.42,
+        0.38
+      ]
+    },
+    {
+      "id": "piece_b_p_7_visor",
+      "geometry": "geo_pawn_body",
+      "material": "mat_black_glow",
+      "translation": [
+        9.799999999999999,
+        1.5,
+        6.8
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.28,
+        0.1,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_7_shield",
+      "geometry": "geo_pawn_shield",
+      "material": "mat_black_bronze",
+      "translation": [
+        10.219999999999999,
+        1,
+        6.78
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.15,
+        0.85,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_p_7_spear",
+      "geometry": "geo_pawn_spear",
+      "material": "mat_torch_iron",
+      "translation": [
+        9.379999999999999,
+        1.3,
+        7
+      ],
+      "rotation": [
+        -4.588121308630603e-18,
+        0.9971888181122075,
+        -0.07492970727274234,
+        6.106020471233236e-17
+      ],
+      "scale": [
+        0.06,
+        1.7,
+        0.06
+      ]
+    },
+    {
+      "id": "piece_b_p_7_spear_tip",
+      "geometry": "geo_pawn_spear_tip",
+      "material": "mat_black_glow",
+      "translation": [
+        9.379999999999999,
+        2.2,
+        6.88
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.12,
+        0.35,
+        0.12
+      ]
+    },
+    {
+      "id": "piece_b_r_7_shadow",
+      "geometry": "geo_unit_shadow",
+      "material": "mat_unit_shadow",
+      "translation": [
+        9.799999999999999,
+        0.24,
+        9.799999999999999
+      ],
+      "scale": [
+        1.1,
+        0.02,
+        1.1
+      ]
+    },
+    {
+      "id": "piece_b_r_7_golem_body",
+      "geometry": "geo_golem_torso",
+      "material": "mat_black_steel",
+      "translation": [
+        9.799999999999999,
+        1.35,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1.2,
+        1.25,
+        0.95
+      ]
+    },
+    {
+      "id": "piece_b_r_7_golem_head",
+      "geometry": "geo_golem_head",
+      "material": "mat_black_bronze",
+      "translation": [
+        9.799999999999999,
+        2.1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.65,
+        0.55,
+        0.6
+      ]
+    },
+    {
+      "id": "piece_b_r_7_golem_core",
+      "geometry": "geo_mage_orb",
+      "material": "mat_black_glow",
+      "translation": [
+        9.799999999999999,
+        1.4,
+        9.319999999999999
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.2
+      ]
+    },
+    {
+      "id": "piece_b_r_7_fist_l",
+      "geometry": "geo_golem_hammer_fist",
+      "material": "mat_black_bronze",
+      "translation": [
+        8.95,
+        1.1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.55
+      ]
+    },
+    {
+      "id": "piece_b_r_7_fist_r",
+      "geometry": "geo_golem_hammer_fist",
+      "material": "mat_black_bronze",
+      "translation": [
+        10.649999999999999,
+        1.1,
+        9.799999999999999
+      ],
+      "rotation": [
+        0,
+        1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        0.45,
+        0.65,
+        0.55
+      ]
+    }
+  ]
+}

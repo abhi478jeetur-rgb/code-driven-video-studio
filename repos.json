@@ -1,0 +1,101 @@
+[
+  {
+    "id": "obscura",
+    "name": "Obscura Headless Browser",
+    "url": "https://github.com/h4ckf0r0day/obscura",
+    "language": "Rust",
+    "category": "Browser Automation & Web Scraping",
+    "description": "High-performance stealth headless browser written in Rust with CDP protocol support, minimal memory footprint (~30MB), anti-bot fingerprint evasion, and native MCP server capabilities.",
+    "problems_solved": [
+      "Heavy memory bloat of standard Chrome/Chromium (500MB+ per tab)",
+      "Anti-bot blocking (Cloudflare, Akamai, Datadome, canvas/audio fingerprint detection)",
+      "High-throughput AI agent web scraping & testing without detection"
+    ],
+    "quick_start": "cargo install --git https://github.com/h4ckf0r0day/obscura && obscura serve --port 9222",
+    "integration": "Playwright/Puppeteer via chromium.connectOverCDP('http://localhost:9222')"
+  },
+  {
+    "id": "polyhaven-3d",
+    "name": "Poly Haven Open 3D Dataset",
+    "url": "https://polyhaven.com/models",
+    "language": "GLTF / GLB / PBR Textures",
+    "category": "Photorealistic 3D Asset Dataset",
+    "description": "Public domain CC0 3D dataset providing photorealistic game assets, sculpts, and PBR textures (diffuse, normal, ARM maps) via public JSON APIs.",
+    "problems_solved": [
+      "Low visual quality in procedural 3D models",
+      "Lack of authentic PBR textures, normal maps, and realistic geometry in web 3D"
+    ],
+    "quick_start": "fetch('https://api.polyhaven.com/files/chess_set')",
+    "integration": "67js/addons/gltf loadGltf"
+  },
+  {
+    "id": "lichess-audio",
+    "name": "Lichess Open Audio Dataset",
+    "url": "https://github.com/lichess-org/lila/tree/master/public/sound",
+    "language": "MP3 / OGG Audio",
+    "category": "Game Audio & SFX Dataset",
+    "description": "Open-source FIDE-compliant audio repository providing standard chess piece placement, capture, check, and game conclusion sound effects.",
+    "problems_solved": [
+      "Unrealistic synthesized oscillator beep sounds for chess moves",
+      "Lack of authentic piece contact feedback in digital board games"
+    ],
+    "quick_start": "https://raw.githubusercontent.com/lichess-org/lila/master/public/sound/standard/Move.mp3",
+    "integration": "HTML5 Audio / Web Audio API"
+  },
+  {
+    "id": "kenney-rpg-audio",
+    "name": "Kenney CC0 RPG Combat Audio Dataset",
+    "url": "https://kenney.nl/assets/rpg-audio",
+    "language": "OGG Audio",
+    "category": "Medieval Combat & Ambient Audio",
+    "description": "Public domain CC0 sound library providing authentic medieval sword slashes, plate armor impacts, defeat cues, and orchestral arena themes.",
+    "problems_solved": [
+      "Lack of dynamic combat audio in living arena games",
+      "Expensive licensing for game battle sounds"
+    ],
+    "quick_start": "https://kenney.nl/assets/rpg-audio",
+    "integration": "HTML5 Audio / Web Audio API"
+  },
+  {
+    "id": "muse-canvas-deploy",
+    "name": "MuseCanvas Deploy",
+    "url": "https://github.com/fangrui202575/muse-canvas-deploy",
+    "language": "Python / TypeScript",
+    "category": "AI Video & Infinite Canvas Workstation",
+    "description": "Infinite 2D canvas deployment for multi-model AI video generation, visual storytelling, and storyboard node sequencing.",
+    "problems_solved": [
+      "Fragmented AI prompt workflows across multiple video generation tools",
+      "Lack of spatial visual storyboarding for multi-scene video orchestration"
+    ],
+    "quick_start": "git clone https://github.com/fangrui202575/muse-canvas-deploy.git && cd muse-canvas-deploy && docker compose up -d",
+    "integration": "Web UI / REST API"
+  },
+  {
+    "id": "67js",
+    "name": "67.js",
+    "url": "https://github.com/codepawl/67.js",
+    "language": "JavaScript / WebGL2",
+    "category": "Procedural 3D Scene Engine",
+    "description": "Ultra-lightweight procedural WebGL2 3D engine designed for AI agents to build and render interactive 3D worlds via declarative JSON scenes.",
+    "problems_solved": [
+      "Huge disk and RAM requirements of heavy game engines (Unity, Unreal, Godot)",
+      "Complex asset build steps and bundle overhead for web 3D graphics"
+    ],
+    "quick_start": "node server.mjs",
+    "integration": "WebGL2 canvas in browser, JSON scene graphs"
+  },
+  {
+    "id": "stockfish",
+    "name": "Stockfish / stockfish.js",
+    "url": "https://github.com/official-stockfish/Stockfish",
+    "language": "C++ / WebAssembly / JS",
+    "category": "Game AI & Chess Logic",
+    "description": "World standard chess AI engine and FIDE rule calculation library compiled to WebAssembly and pure JavaScript.",
+    "problems_solved": [
+      "Complex chess rule validation (castling, en passant, checkmate, stalemate)",
+      "Intelligent chess bot decision-making and evaluation"
+    ],
+    "quick_start": "npm install chess.js",
+    "integration": "import { Chess } from 'chess.js'"
+  }
+]

@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Regnum: Clash of Kings // 3D Living Battle Chess</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <script type="importmap">
+  {
+    "imports": {
+      "67js": "/node_modules/67js/build/67.module.js",
+      "67js/addons/agent-scene": "/node_modules/67js/build/agent-scene.js",
+      "chess.js": "/node_modules/chess.js/dist/esm/chess.js"
+    }
+  }
+  </script>
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; user-select: none; }
+    body { background: #070912; overflow: hidden; font-family: 'Cinzel', 'Trajan Pro', 'Georgia', serif; color: #fff; }
+    #canvas-container { position: absolute; inset: 0; width: 100vw; height: 100vh; }
+    canvas#c { width: 100%; height: 100%; display: block; }
+
+    /* Top Royal Header */
+    #top-hud {
+      position: absolute; top: 16px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      pointer-events: none; z-index: 20;
+    }
+    .hud-panel {
+      background: rgba(12, 16, 26, 0.88); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 12px;
+      padding: 12px 20px; box-shadow: 0 10px 32px rgba(0,0,0,0.8), 0 0 15px rgba(255, 215, 0, 0.15);
+      pointer-events: auto;
+    }
+    .royal-title {
+      font-size: 16px; font-weight: 900; color: #ffd700; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+    }
+    .turn-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 5px; font-size: 12px; font-weight: 800;
+      letter-spacing: 1px; font-family: 'Segoe UI', sans-serif;
+    }
+    .turn-white { background: #e0f2fe; color: #0369a1; border: 1px solid #38bdf8; }
+    .turn-black { background: #450a0a; color: #f87171; border: 1px solid #ef4444; }
+
+    /* Camera Switcher */
+    #cam-bar { display: flex; gap: 6px; }
+    .cam-btn {
+      background: #141b2b; color: #cbd5e1; border: 1px solid #334155;
+      padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 11.5px;
+      font-family: 'Segoe UI', sans-serif; font-weight: 600; transition: all 0.2s;
+    }
+    .cam-btn:hover, .cam-btn.active {
+      background: #ffd700; color: #000; border-color: #ffd700;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+    }
+
+    /* Move History Sidebar */
+    #history-panel {
+      position: absolute; top: 90px; right: 20px; z-index: 20;
+      max-height: 240px; width: 180px; overflow-y: auto;
+      font-family: monospace; font-size: 12px; color: #94a3b8;
+    }
+    .hist-title { font-size: 11px; font-weight: 800; color: #ffd700; letter-spacing: 1px; margin-bottom: 6px; }
+    .hist-row { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .hist-move { color: #f8fafc; font-weight: bold; }
+
+    /* Bottom Interactive HUD */
+    #bottom-hud {
+      position: absolute; bottom: 20px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      pointer-events: none; z-index: 20;
+    }
+
+    /* Casualties / Captured Pieces Rack */
+    #casualties-card {
+      min-width: 260px; font-family: 'Segoe UI', sans-serif; font-size: 12px;
+    }
+    .cas-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .cas-label { font-weight: 800; color: #ffd700; width: 55px; }
+    .cas-icons { font-size: 16px; letter-spacing: 2px; }
+
+    /* Mode Selector & Controls */
+    #control-center {
+      display: flex; gap: 10px; align-items: center;
+    }
+    .mode-btn {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #475569;
+      padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      font-family: 'Segoe UI', sans-serif; cursor: pointer; transition: all 0.2s;
+    }
+    .mode-btn:hover, .mode-btn.active {
+      background: #0284c7; border-color: #38bdf8; color: #fff;
+    }
+
+    /* 2D Mini Tactical Board for 100% Precise Click Moves */
+    #mini-board-card {
+      padding: 8px; width: 176px; height: 176px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    #mini-board-canvas { width: 154px; height: 154px; cursor: pointer; }
+    .mini-board-title { font-size: 9px; font-weight: 800; color: #ffd700; letter-spacing: 1px; margin-top: 3px; font-family: monospace; }
+
+    /* Floating Combat Banner */
+    #combat-banner {
+      position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+      font-size: 38px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase;
+      color: #ef4444; text-shadow: 0 0 20px #ef4444, 0 0 40px #000;
+      opacity: 0; pointer-events: none; z-index: 40; transition: opacity 0.3s;
+    }
+
+    /* Checkmate / Victory Splash */
+    #victory-modal {
+      position: absolute; inset: 0; background: rgba(5, 7, 15, 0.85); backdrop-filter: blur(10px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.4s;
+    }
+    #victory-modal.active { opacity: 1; pointer-events: auto; }
+    .vic-title { font-size: 46px; font-weight: 900; color: #ffd700; text-shadow: 0 0 30px rgba(255,215,0,0.8); margin-bottom: 12px; letter-spacing: 3px; }
+    .vic-sub { font-size: 18px; color: #cbd5e1; margin-bottom: 24px; font-family: 'Segoe UI', sans-serif; }
+    .vic-btn {
+      background: linear-gradient(90deg, #ffd700, #f59e0b); color: #000; border: none;
+      padding: 12px 32px; border-radius: 8px; font-size: 15px; font-weight: 900;
+      font-family: 'Segoe UI', sans-serif; cursor: pointer; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+
+    #audio-toggle-btn {
+      position: absolute; top: 80px; left: 20px; z-index: 20;
+      background: rgba(12, 16, 26, 0.88); border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 8px; color: #cbd5e1; padding: 6px 12px; font-size: 11px;
+      font-family: 'Segoe UI', sans-serif; font-weight: 700; cursor: pointer; pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="canvas-container">
+    <canvas id="c" width="1920" height="1080"></canvas>
+  </div>
+
+  <div id="combat-banner">CLASH OF STEEL! ⚔️</div>
+
+  <!-- Top HUD -->
+  <div id="top-hud">
+    <div class="hud-panel">
+      <div class="royal-title">👑 REGNUM: CLASH OF KINGS</div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="turn-badge turn-white" id="turn-indicator">EMPEROR SOLARIS (WHITE)</span>
+        <span id="check-alert" style="color:#ef4444; font-weight:bold; font-size:12px; display:none;">⚠️ CHECK!</span>
+      </div>
+    </div>
+
+    <div id="cam-bar" class="hud-panel">
+      <button class="cam-btn active" data-cam="tactical">[1] Tactical Overview</button>
+      <button class="cam-btn" data-cam="balcony">[2] Royal Balcony</button>
+      <button class="cam-btn" data-cam="action">[3] Arena Action</button>
+      <button class="cam-btn" data-cam="free">[4] Free Orbit</button>
+    </div>
+  </div>
+
+  <button id="audio-toggle-btn">🔊 Arena Audio: ON</button>
+
+  <!-- Move History -->
+  <div id="history-panel" class="hud-panel">
+    <div class="hist-title">📜 CHRONICLE OF MOVES</div>
+    <div id="history-rows"></div>
+  </div>
+
+  <!-- Bottom HUD -->
+  <div id="bottom-hud">
+    <!-- Casualties Rack -->
+    <div class="hud-panel" id="casualties-card">
+      <div class="cas-row">
+        <span class="cas-label">WHITE:</span>
+        <span class="cas-icons" id="white-lost"></span>
+      </div>
+      <div class="cas-row">
+        <span class="cas-label">BLACK:</span>
+        <span class="cas-icons" id="black-lost"></span>
+      </div>
+    </div>
+
+    <!-- Mode & Options -->
+    <div class="hud-panel" id="control-center">
+      <button class="mode-btn active" id="btn-mode-ai">VS WARLORD UMBRA (AI)</button>
+      <button class="mode-btn" id="btn-mode-pvp">PASS & PLAY (2P)</button>
+      <button class="mode-btn" id="btn-reset">NEW MATCH</button>
+    </div>
+
+    <!-- 2D Tactical Minimap Board for Click Selection -->
+    <div class="hud-panel" id="mini-board-card">
+      <canvas id="mini-board-canvas" width="154" height="154"></canvas>
+      <span class="mini-board-title">TACTICAL COMMAND</span>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal">
+    <div class="vic-title" id="vic-heading">CHECKMATE!</div>
+    <div class="vic-sub" id="vic-subtext">Emperor Solaris has conquered the Colosseum!</div>
+    <button class="vic-btn" id="vic-restart-btn">COMMENCE NEW BATTLE</button>
+  </div>
+
+  <script type="module">
+    try {
+      const { Renderer67 } = await import('67js');
+      const { createAgentScene, loadAllAgentSceneModules } = await import('67js/addons/agent-scene');
+      const { Chess } = await import('chess.js');
+
+      await loadAllAgentSceneModules();
+      const res = await fetch('/chess_arena_scene.json');
+      const recipe = await res.json();
+      const scene = createAgentScene(recipe);
+      window.scene = scene;
+
+      const canvas = document.getElementById('c');
+      const renderer = new Renderer67(canvas, scene.parts, {
+        samples: 4,
+        memoryBudgetMiB: 512,
+        hdr: true,
+        depth: true,
+        world: scene.environment.world,
+        environment: scene.environment
+      });
+      window.renderer = renderer;
+
+      // -----------------------------------------------------------------------
+      // Synthesized Web Audio Engine (War Drums, Clashes, Fanfares)
+      // -----------------------------------------------------------------------
+      let audioCtx = null;
+      let audioOn = true;
+
+      function getAudio() {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      const audioBtn = document.getElementById('audio-toggle-btn');
+      audioBtn.addEventListener('click', () => {
+        audioOn = !audioOn;
+        audioBtn.textContent = audioOn ? '🔊 Arena Audio: ON' : '🔇 Arena Audio: OFF';
+        audioBtn.style.borderColor = audioOn ? 'rgba(255, 215, 0, 0.8)' : '#334155';
+      });
+
+      function playSFX(type) {
+        if (!audioOn) return;
+        const ctx = getAudio();
+        const now = ctx.currentTime;
+
+        if (type === 'drum') {
+          // Deep booming war drum
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(110, now);
+          osc.frequency.exponentialRampToValueAtTime(32, now + 0.45);
+          gain.gain.setValueAtTime(0.5, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else if (type === 'clash') {
+          // Metallic sword parry & sparks
+          const bufferSize = ctx.sampleRate * 0.22;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(3200, now);
+          filter.frequency.exponentialRampToValueAtTime(800, now + 0.22);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.6, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+
+          // Deep metal clang
+          const osc = ctx.createOscillator();
+          const g2 = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now); // D5
+          g2.gain.setValueAtTime(0.35, now);
+          g2.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.connect(g2);
+          g2.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'march') {
+          // Armored footsteps
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(80, now);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === 'fanfare') {
+          // Royal checkmate fanfare
+          [392.00, 523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.35, now + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.6);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.6);
+          });
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Math & 4x4 Matrix Utilities
+      // -----------------------------------------------------------------------
+      function setMatrixTRS(out, px, py, pz, qx, qy, qz, qw, sx, sy, sz) {
+        const x2 = qx + qx, y2 = qy + qy, z2 = qz + qz;
+        const xx = qx * x2, xy = qx * y2, xz = qx * z2;
+        const yy = qy * y2, yz = qy * z2, zz = qz * z2;
+        const wx = qw * x2, wy = qw * y2, wz = qw * z2;
+
+        out[0] = (1 - (yy + zz)) * sx;
+        out[1] = (xy + wz) * sx;
+        out[2] = (xz - wy) * sx;
+        out[3] = 0;
+
+        out[4] = (xy - wz) * sy;
+        out[5] = (1 - (xx + zz)) * sy;
+        out[6] = (yz + wx) * sy;
+        out[7] = 0;
+
+        out[8] = (xz + wy) * sz;
+        out[9] = (yz - wx) * sz;
+        out[10] = (1 - (xx + yy)) * sz;
+        out[11] = 0;
+
+        out[12] = px;
+        out[13] = py;
+        out[14] = pz;
+        out[15] = 1;
+      }
+
+      function quatFromEuler([x = 0, y = 0, z = 0]) {
+        const c1 = Math.cos(x / 2), s1 = Math.sin(x / 2);
+        const c2 = Math.cos(y / 2), s2 = Math.sin(y / 2);
+        const c3 = Math.cos(z / 2), s3 = Math.sin(z / 2);
+        return [
+          s1 * c2 * c3 + c1 * s2 * s3,
+          c1 * s2 * c3 - s1 * c2 * s3,
+          c1 * c2 * s3 + s1 * s2 * c3,
+          c1 * c2 * c3 - s1 * s2 * s3
+        ];
+      }
+
+      function quatRotateVec3(q, [x, y, z]) {
+        const [qx, qy, qz, qw] = q;
+        const ix = qw * x + qy * z - qz * y;
+        const iy = qw * y + qz * x - qx * z;
+        const iz = qw * z + qx * y - qy * x;
+        const iw = -qx * x - qy * y - qz * z;
+        return [
+          ix * qw + iw * -qx + iy * -qz - iz * -qy,
+          iy * qw + iw * -qy + iz * -qx - ix * -qz,
+          iz * qw + iw * -qz + ix * -qy - iy * -qx
+        ];
+      }
+
+      function quatMultiply([ax, ay, az, aw], [bx, by, bz, bw]) {
+        return [
+          aw * bx + ax * bw + ay * bz - az * by,
+          aw * by - ax * bz + ay * bw + az * bx,
+          aw * bz + ax * by - ay * bx + az * bw,
+          aw * bw - ax * bx - ay * by - az * bz
+        ];
+      }
+
+      // Map parts by name for instant O(1) access
+      const partsByName = new Map();
+      for (const p of scene.parts) {
+        if (p.name) partsByName.set(p.name, p);
+      }
+
+      // -----------------------------------------------------------------------
+      // Chess Engine & Piece Mapping
+      // -----------------------------------------------------------------------
+      const chess = new Chess();
+      window.chess = chess;
+
+      const TILE_SIZE = 2.8;
+      function squareToWorld(sq) {
+        const c = sq.charCodeAt(0) - 97;
+        const r = parseInt(sq[1]) - 1;
+        return {
+          x: (c - 3.5) * TILE_SIZE,
+          y: 0.25,
+          z: (r - 3.5) * TILE_SIZE
+        };
+      }
+
+      // 32 Piece Archetype Parts Definition
+      const PIECE_SUBPARTS = {
+        'p': [
+          { name: 'body', offset: [0, 0.75, 0], scale: [0.55, 0.7, 0.4] },
+          { name: 'head', offset: [0, 1.25, 0], scale: [0.38, 0.42, 0.38] },
+          { name: 'visor', offset: [0, 1.25, 0.2], scale: [0.28, 0.1, 0.06] },
+          { name: 'shield', offset: [-0.42, 0.75, 0.22], scale: [0.15, 0.85, 0.55] },
+          { name: 'spear', offset: [0.42, 1.05, 0], scale: [0.06, 1.7, 0.06] },
+          { name: 'spear_tip', offset: [0.42, 1.95, 0.12], scale: [0.12, 0.35, 0.12] },
+          { name: 'shadow', offset: [0, -0.01, 0], scale: [1.1, 0.02, 1.1] }
+        ],
+        'n': [
+          { name: 'horse_body', offset: [0, 0.85, 0], scale: [0.75, 0.65, 1.4] },
+          { name: 'horse_neck', offset: [0, 1.35, 0.55], scale: [0.45, 0.75, 0.55] },
+          { name: 'horse_head', offset: [0, 1.75, 0.8], scale: [0.42, 0.48, 0.7] },
+          { name: 'horse_eye', offset: [0, 1.82, 0.95], scale: [0.15, 0.15, 0.15] },
+          { name: 'lance', offset: [0.45, 1.45, 0.5], scale: [0.08, 2.3, 0.08] },
+          { name: 'shadow', offset: [0, -0.01, 0], scale: [1.1, 0.02, 1.1] }
+        ],
+        'b': [
+          { name: 'robe', offset: [0, 0.75, 0], scale: [0.65, 1.3, 0.65] },
+          { name: 'hood', offset: [0, 1.55, 0], scale: [0.45, 0.55, 0.45] },
+          { name: 'staff', offset: [0.45, 1.15, 0.2], scale: [0.07, 2.1, 0.07] },
+          { name: 'orb', offset: [0.45, 2.25, 0.2], scale: [0.3, 0.3, 0.3] },
+          { name: 'shadow', offset: [0, -0.01, 0], scale: [1.1, 0.02, 1.1] }
+        ],
+        'r': [
+          { name: 'golem_body', offset: [0, 1.1, 0], scale: [1.2, 1.25, 0.95] },
+          { name: 'golem_head', offset: [0, 1.85, 0], scale: [0.65, 0.55, 0.6] },
+          { name: 'golem_core', offset: [0, 1.15, 0.48], scale: [0.35, 0.35, 0.2] },
+          { name: 'fist_l', offset: [-0.85, 0.85, 0], scale: [0.45, 0.65, 0.55] },
+          { name: 'fist_r', offset: [0.85, 0.85, 0], scale: [0.45, 0.65, 0.55] },
+          { name: 'shadow', offset: [0, -0.01, 0], scale: [1.1, 0.02, 1.1] }
+        ],
+        'q': [
+          { name: 'queen_torso', offset: [0, 1.05, 0], scale: [0.65, 0.95, 0.48] },
+          { name: 'queen_head', offset: [0, 1.7, 0], scale: [0.42, 0.45, 0.42] },
+          { name: 'queen_tiara', offset: [0, 1.95, 0], scale: [0.48, 0.18, 0.48] },
+          { name: 'queen_cape', offset: [0, 0.95, -0.28], scale: [0.75, 1.35, 0.05] },
+          { name: 'blade_l', offset: [-0.55, 0.95, 0.35], scale: [0.06, 1.4, 0.15] },
+          { name: 'blade_r', offset: [0.55, 0.95, 0.35], scale: [0.06, 1.4, 0.15] },
+          { name: 'shadow', offset: [0, -0.01, 0], scale: [1.1, 0.02, 1.1] }
+        ],
+        'k': [
+          { name: 'king_torso', offset: [0, 1.15, 0], scale: [0.85, 1.1, 0.6] },
+          { name: 'king_head', offset: [0, 1.85, 0], scale: [0.48, 0.5, 0.48] },
+          { name: 'king_crown', offset: [0, 2.2, 0], scale: [0.55, 0.32, 0.55] },
+          { name: 'greatsword', offset: [0.35, 1.05, 0.45], scale: [0.12, 1.9, 0.22] },
+          { name: 'shadow', offset: [0, -0.01, 0], scale: [1.1, 0.02, 1.1] }
+        ]
+      };
+
+      // Board Piece Model State
+      const pieceObjects = new Map(); // id -> { id, type, color, square, x, y, z, yaw, alive, active }
+      const squareToPiece = new Map(); // square -> piece
+
+      function initPieceMappings() {
+        pieceObjects.clear();
+        squareToPiece.clear();
+        const backRank = ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'];
+
+        // White
+        for (let c = 0; c < 8; c++) {
+          const file = String.fromCharCode(97 + c);
+          const pSq = `${file}2`;
+          const pId = `piece_w_p_${c}`;
+          const pObj = { id: pId, type: 'p', color: 'w', square: pSq, ...squareToWorld(pSq), yaw: 0, alive: true };
+          pieceObjects.set(pId, pObj);
+          squareToPiece.set(pSq, pObj);
+
+          const oSq = `${file}1`;
+          const oType = backRank[c];
+          const oId = `piece_w_${oType}_${c}`;
+          const oObj = { id: oId, type: oType, color: 'w', square: oSq, ...squareToWorld(oSq), yaw: 0, alive: true };
+          pieceObjects.set(oId, oObj);
+          squareToPiece.set(oSq, oObj);
+        }
+
+        // Black
+        for (let c = 0; c < 8; c++) {
+          const file = String.fromCharCode(97 + c);
+          const pSq = `${file}7`;
+          const pId = `piece_b_p_${c}`;
+          const pObj = { id: pId, type: 'p', color: 'b', square: pSq, ...squareToWorld(pSq), yaw: Math.PI, alive: true };
+          pieceObjects.set(pId, pObj);
+          squareToPiece.set(pSq, pObj);
+
+          const oSq = `${file}8`;
+          const oType = backRank[c];
+          const oId = `piece_b_${oType}_${c}`;
+          const oObj = { id: oId, type: oType, color: 'b', square: oSq, ...squareToWorld(oSq), yaw: Math.PI, alive: true };
+          pieceObjects.set(oId, oObj);
+          squareToPiece.set(oSq, oObj);
+        }
+      }
+      initPieceMappings();
+
+      function updatePieceMeshTRS(p, bobY = 0, strikeRot = 0) {
+        if (!p.alive) {
+          // Off-screen
+          const subparts = PIECE_SUBPARTS[p.type] || [];
+          for (const sub of subparts) {
+            const part = partsByName.get(`${p.id}_${sub.name}`);
+            if (part) setMatrixTRS(part.matrix, 0, -100, 0, 0, 0, 0, 1, 0.001, 0.001, 0.001);
+          }
+          return;
+        }
+
+        const qYaw = quatFromEuler([0, p.yaw, 0]);
+        const qStrike = quatFromEuler([strikeRot, 0, 0]);
+        const qTotal = quatMultiply(qYaw, qStrike);
+
+        const subparts = PIECE_SUBPARTS[p.type] || [];
+        for (const sub of subparts) {
+          const part = partsByName.get(`${p.id}_${sub.name}`);
+          if (!part) continue;
+
+          // Local offset rotated
+          const rotOff = quatRotateVec3(qYaw, sub.offset);
+          const px = p.x + rotOff[0];
+          const py = p.y + rotOff[1] + (sub.name === 'shadow' ? 0 : bobY);
+          const pz = p.z + rotOff[2];
+
+          setMatrixTRS(part.matrix, px, py, pz, qTotal[0], qTotal[1], qTotal[2], qTotal[3], sub.scale[0], sub.scale[1], sub.scale[2]);
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Interactive Game State Machine
+      // -----------------------------------------------------------------------
+      let gameMode = 'ai'; // 'ai' or 'pvp'
+      let selectedSquare = null;
+      let legalMoves = [];
+      let activeAnimation = null; // { type: 'march'|'clash', piece, start, end, ... }
+
+      const combatBanner = document.getElementById('combat-banner');
+      const turnIndicator = document.getElementById('turn-indicator');
+      const checkAlert = document.getElementById('check-alert');
+      const historyRows = document.getElementById('history-rows');
+      const whiteLostEl = document.getElementById('white-lost');
+      const blackLostEl = document.getElementById('black-lost');
+      const victoryModal = document.getElementById('victory-modal');
+      const vicHeading = document.getElementById('vic-heading');
+      const vicSubtext = document.getElementById('vic-subtext');
+
+      // Camera State
+      let camMode = 'tactical'; // 'tactical', 'balcony', 'action', 'free'
+      const camState = {
+        eye: [0, 17.5, 18.5],
+        target: [0, 1.2, -1.5],
+        fov: 50
+      };
+
+      let isDragging = false;
+      let prevMouseX = 0, prevMouseY = 0;
+      let freeYaw = 0.0, freePitch = 0.5, freeDist = 28.0;
+
+      window.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.hud-panel') || e.target.closest('#victory-modal') || e.target.closest('#audio-toggle-btn')) return;
+        isDragging = true;
+        prevMouseX = e.clientX; prevMouseY = e.clientY;
+      });
+      window.addEventListener('mouseup', () => isDragging = false);
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging || camMode !== 'free') return;
+        const dx = (e.clientX - prevMouseX) * 0.005;
+        const dy = (e.clientY - prevMouseY) * 0.005;
+        freeYaw -= dx;
+        freePitch = Math.max(0.1, Math.min(1.4, freePitch - dy));
+        prevMouseX = e.clientX; prevMouseY = e.clientY;
+      });
+      window.addEventListener('wheel', (e) => {
+        if (camMode !== 'free') return;
+        freeDist = Math.max(10.0, Math.min(65.0, freeDist + e.deltaY * 0.02));
+      });
+
+      const camButtons = document.querySelectorAll('.cam-btn');
+      camButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          camMode = btn.dataset.cam;
+          camButtons.forEach(b => b.classList.toggle('active', b.dataset.cam === camMode));
+        });
+      });
+
+      document.getElementById('btn-mode-ai').addEventListener('click', () => {
+        gameMode = 'ai';
+        document.getElementById('btn-mode-ai').classList.add('active');
+        document.getElementById('btn-mode-pvp').classList.remove('active');
+      });
+      document.getElementById('btn-mode-pvp').addEventListener('click', () => {
+        gameMode = 'pvp';
+        document.getElementById('btn-mode-pvp').classList.add('active');
+        document.getElementById('btn-mode-ai').classList.remove('active');
+      });
+      document.getElementById('btn-reset').addEventListener('click', restartMatch);
+      document.getElementById('vic-restart-btn').addEventListener('click', restartMatch);
+
+      function restartMatch() {
+        chess.reset();
+        selectedSquare = null;
+        legalMoves = [];
+        activeAnimation = null;
+        victoryModal.classList.remove('active');
+        historyRows.innerHTML = '';
+        whiteLostEl.textContent = '';
+        blackLostEl.textContent = '';
+        initPieceMappings();
+        updateHUD();
+        playSFX('drum');
+      }
+
+      // -----------------------------------------------------------------------
+      // Interactive 2D Tactical Command Mini-Board (Canvas)
+      // -----------------------------------------------------------------------
+      const miniCanvas = document.getElementById('mini-board-canvas');
+      const mCtx = miniCanvas.getContext('2d');
+
+      function drawMiniBoard() {
+        mCtx.clearRect(0, 0, 154, 154);
+        const sqSize = 154 / 8;
+
+        for (let r = 7; r >= 0; r--) {
+          for (let c = 0; c < 8; c++) {
+            const isWhite = (r + c) % 2 === 1;
+            const x = c * sqSize;
+            const y = (7 - r) * sqSize;
+            const sqName = `${String.fromCharCode(97 + c)}${r + 1}`;
+
+            // Tile Base
+            mCtx.fillStyle = isWhite ? '#e2e8f0' : '#1e293b';
+            mCtx.fillRect(x, y, sqSize, sqSize);
+
+            // Highlight selected tile
+            if (selectedSquare === sqName) {
+              mCtx.fillStyle = 'rgba(0, 229, 255, 0.65)';
+              mCtx.fillRect(x, y, sqSize, sqSize);
+            }
+
+            // Highlight legal moves
+            const move = legalMoves.find(m => m.to === sqName);
+            if (move) {
+              mCtx.beginPath();
+              if (move.captured) {
+                mCtx.fillStyle = 'rgba(239, 68, 68, 0.75)';
+                mCtx.arc(x + sqSize / 2, y + sqSize / 2, sqSize * 0.35, 0, Math.PI * 2);
+              } else {
+                mCtx.fillStyle = 'rgba(34, 197, 94, 0.65)';
+                mCtx.arc(x + sqSize / 2, y + sqSize / 2, sqSize * 0.22, 0, Math.PI * 2);
+              }
+              mCtx.fill();
+            }
+
+            // Draw Piece Glyph
+            const piece = chess.get(sqName);
+            if (piece) {
+              mCtx.fillStyle = piece.color === 'w' ? '#0284c7' : '#ef4444';
+              mCtx.font = 'bold 12px "Segoe UI", sans-serif';
+              mCtx.textAlign = 'center';
+              mCtx.textBaseline = 'middle';
+              const symbol = { 'p': '♟', 'n': '♞', 'b': '♝', 'r': '♜', 'q': '♛', 'k': '♚' }[piece.type];
+              mCtx.fillText(symbol, x + sqSize / 2, y + sqSize / 2);
+            }
+          }
+        }
+      }
+
+      miniCanvas.addEventListener('click', (e) => {
+        if (activeAnimation) return;
+        if (gameMode === 'ai' && chess.turn() === 'b') return; // AI's turn
+
+        const rect = miniCanvas.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+        const sqSize = 154 / 8;
+        const col = Math.floor(mouseX / sqSize);
+        const row = 7 - Math.floor(mouseY / sqSize);
+        if (col < 0 || col > 7 || row < 0 || row > 7) return;
+
+        const clickedSq = `${String.fromCharCode(97 + col)}${row + 1}`;
+        handleSquareSelection(clickedSq);
+      });
+
+      function handleSquareSelection(sq) {
+        if (selectedSquare) {
+          // Check if clicked square is a legal move
+          const move = legalMoves.find(m => m.to === sq);
+          if (move) {
+            executeMove(move);
+            selectedSquare = null;
+            legalMoves = [];
+            return;
+          }
+        }
+
+        // Otherwise select piece on square if it's the current player's
+        const p = chess.get(sq);
+        if (p && p.color === chess.turn()) {
+          selectedSquare = sq;
+          legalMoves = chess.moves({ square: sq, verbose: true });
+          playSFX('march');
+        } else {
+          selectedSquare = null;
+          legalMoves = [];
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Move Execution & Cinematic Combat Clash
+      // -----------------------------------------------------------------------
+      function executeMove(move) {
+        const pieceObj = squareToPiece.get(move.from);
+        const targetPieceObj = squareToPiece.get(move.to);
+
+        const startPos = squareToWorld(move.from);
+        const endPos = squareToWorld(move.to);
+
+        // Face movement direction
+        const dx = endPos.x - startPos.x;
+        const dz = endPos.z - startPos.z;
+        pieceObj.yaw = Math.atan2(dx, dz);
+
+        // Update internal chess state
+        const moveResult = chess.move(move);
+        playSFX('march');
+
+        // Setup March / Combat animation
+        activeAnimation = {
+          type: move.captured ? 'clash' : 'march',
+          piece: pieceObj,
+          targetPiece: targetPieceObj,
+          move: moveResult,
+          start: startPos,
+          end: endPos,
+          progress: 0.0,
+          duration: move.captured ? 2.2 : 0.85
+        };
+
+        // Update square to piece mappings
+        squareToPiece.delete(move.from);
+        squareToPiece.set(move.to, pieceObj);
+        pieceObj.square = move.to;
+
+        // If capture: show banner
+        if (move.captured) {
+          combatBanner.textContent = `CLASH AT ${move.to.toUpperCase()}! ⚔️`;
+          combatBanner.style.opacity = '1';
+          setTimeout(() => combatBanner.style.opacity = '0', 1600);
+        }
+
+        // Add to history log
+        addMoveToHistory(moveResult);
+      }
+
+      function addMoveToHistory(m) {
+        const row = document.createElement('div');
+        row.className = 'hist-row';
+        const moveNum = Math.ceil(chess.history().length / 2);
+        row.innerHTML = `<span>#${moveNum} ${m.color === 'w' ? 'Solaris' : 'Umbra'}</span><span class="hist-move">${m.san}</span>`;
+        historyRows.prepend(row);
+      }
+
+      function updateHUD() {
+        const turn = chess.turn();
+        turnIndicator.textContent = turn === 'w' ? 'EMPEROR SOLARIS (WHITE)' : 'WARLORD UMBRA (BLACK)';
+        turnIndicator.className = `turn-badge ${turn === 'w' ? 'turn-white' : 'turn-black'}`;
+
+        checkAlert.style.display = chess.inCheck() ? 'inline' : 'none';
+
+        if (chess.isGameOver()) {
+          playSFX('fanfare');
+          victoryModal.classList.add('active');
+          if (chess.isCheckmate()) {
+            const winner = turn === 'w' ? 'WARLORD UMBRA (BLACK)' : 'EMPEROR SOLARIS (WHITE)';
+            vicHeading.textContent = 'CHECKMATE!';
+            vicSubtext.textContent = `${winner} HAS SECURED ROYAL VICTORY!`;
+          } else if (chess.isDraw()) {
+            vicHeading.textContent = 'STALEMATE!';
+            vicSubtext.textContent = 'The duel ends in a royal truce.';
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Smart AI Engine for Warlord Umbra (Evaluation & Minimax)
+      // -----------------------------------------------------------------------
+      function triggerAIMove() {
+        if (chess.isGameOver()) return;
+        const moves = chess.moves({ verbose: true });
+        if (moves.length === 0) return;
+
+        // Prioritize captures and checks
+        let bestMove = moves[0];
+        let bestScore = -9999;
+
+        const pieceValues = { 'p': 10, 'n': 30, 'b': 32, 'r': 50, 'q': 90, 'k': 1000 };
+
+        for (const m of moves) {
+          let score = 0;
+          if (m.captured) score += pieceValues[m.captured] * 10;
+          if (m.san.includes('+')) score += 15;
+          // Central square bias
+          if (['d4', 'd5', 'e4', 'e5'].includes(m.to)) score += 5;
+
+          score += Math.random() * 4; // Variety
+          if (score > bestScore) {
+            bestScore = score;
+            bestMove = m;
+          }
+        }
+
+        setTimeout(() => {
+          if (chess.turn() === 'b' && !activeAnimation) {
+            executeMove(bestMove);
+          }
+        }, 600);
+      }
+
+      // -----------------------------------------------------------------------
+      // Main 60 FPS Animation & Rendering Loop
+      // -----------------------------------------------------------------------
+      let lastTime = performance.now();
+
+      function gameLoop(now) {
+        requestAnimationFrame(gameLoop);
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // 1. Process active piece march / combat clash
+        if (activeAnimation) {
+          activeAnimation.progress += dt / activeAnimation.duration;
+          const p = activeAnimation.piece;
+          const t = Math.min(1.0, activeAnimation.progress);
+
+          if (activeAnimation.type === 'march') {
+            // Linear position interpolation
+            p.x = activeAnimation.start.x + (activeAnimation.end.x - activeAnimation.start.x) * t;
+            p.z = activeAnimation.start.z + (activeAnimation.end.z - activeAnimation.start.z) * t;
+            const bobY = Math.abs(Math.sin(t * Math.PI * 4)) * 0.35;
+            updatePieceMeshTRS(p, bobY);
+
+            if (t >= 1.0) {
+              p.x = activeAnimation.end.x;
+              p.z = activeAnimation.end.z;
+              p.yaw = p.color === 'w' ? 0 : Math.PI;
+              updatePieceMeshTRS(p, 0);
+              activeAnimation = null;
+              updateHUD();
+              if (gameMode === 'ai' && chess.turn() === 'b') triggerAIMove();
+            }
+          } else if (activeAnimation.type === 'clash') {
+            // Combat sequence:
+            // 0.0 - 0.45: Attacker charges in
+            // 0.45 - 0.8: Clash / Weapon slash & SFX
+            // 0.8 - 1.0: Defender vanishes, attacker takes square
+            const target = activeAnimation.targetPiece;
+
+            if (t < 0.45) {
+              const subT = t / 0.45;
+              p.x = activeAnimation.start.x + (activeAnimation.end.x - activeAnimation.start.x) * subT;
+              p.z = activeAnimation.start.z + (activeAnimation.end.z - activeAnimation.start.z) * subT;
+              const bobY = Math.abs(Math.sin(subT * Math.PI * 3)) * 0.4;
+              updatePieceMeshTRS(p, bobY);
+            } else if (t < 0.8) {
+              // Mid-clash strike!
+              if (!activeAnimation.clashSoundPlayed) {
+                playSFX('clash');
+                activeAnimation.clashSoundPlayed = true;
+              }
+              const strikeT = (t - 0.45) / 0.35;
+              const strikeRot = Math.sin(strikeT * Math.PI) * 0.65;
+              updatePieceMeshTRS(p, 0, strikeRot);
+
+              // Defender recoils
+              if (target) {
+                target.y = 0.25 + Math.sin(strikeT * Math.PI) * 0.35;
+                updatePieceMeshTRS(target, 0, -strikeRot * 0.5);
+              }
+            } else {
+              // Eliminate defender
+              if (target && target.alive) {
+                target.alive = false;
+                updatePieceMeshTRS(target); // Off screen
+                // Update casualties UI
+                const icon = { 'p': '♟', 'n': '♞', 'b': '♝', 'r': '♜', 'q': '♛', 'k': '♚' }[target.type];
+                if (target.color === 'w') whiteLostEl.textContent += icon;
+                else blackLostEl.textContent += icon;
+              }
+              p.x = activeAnimation.end.x;
+              p.z = activeAnimation.end.z;
+              p.yaw = p.color === 'w' ? 0 : Math.PI;
+              updatePieceMeshTRS(p, 0);
+            }
+
+            if (t >= 1.0) {
+              activeAnimation = null;
+              updateHUD();
+              if (gameMode === 'ai' && chess.turn() === 'b') triggerAIMove();
+            }
+          }
+        }
+
+        // 2. King Balcony Hand Gesture on Turn / Move
+        const pSolarisTorso = partsByName.get('king_solaris_torso');
+        const pUmbraTorso = partsByName.get('king_umbra_torso');
+        if (pSolarisTorso) {
+          const sT = Math.sin(now * 0.002) * 0.04;
+          setMatrixTRS(pSolarisTorso.matrix, -2.8, 7.5 + 1.3, -17.5 + sT, 0, 0, 0, 1, 0.95, 0.95, 0.75);
+        }
+        if (pUmbraTorso) {
+          const uT = Math.cos(now * 0.002) * 0.04;
+          setMatrixTRS(pUmbraTorso.matrix, 2.8, 7.5 + 1.3, -17.5 + uT, 0, 0, 0, 1, 0.95, 0.95, 0.75);
+        }
+
+        // 3. Torch Flames Glow Flickering
+        for (let i = 0; i < 8; i++) {
+          const pFlame = partsByName.get(`torch_flame_${i}`);
+          if (pFlame) {
+            const flicker = 0.45 + Math.sin(now * 0.008 + i * 1.5) * 0.06;
+            const px = pFlame.matrix[12];
+            const pz = pFlame.matrix[14];
+            setMatrixTRS(pFlame.matrix, px, 10.0 + 1.25, pz, 0, 0, 0, 1, flicker, 0.65, flicker);
+          }
+        }
+
+        // 4. Update GPU instance buffers
+        renderer.updateParts(scene.parts);
+
+        // 5. Dynamic Camera Setup
+        let goalEye = [0, 17.5, 18.5];
+        let goalTarget = [0, 1.2, -1.5];
+        let goalFov = 50;
+
+        if (camMode === 'tactical') {
+          // Angled 45 deg view showing board and kings in background
+          goalEye = [0, 16.5, 17.5];
+          goalTarget = [0, 1.0, -2.5];
+          goalFov = 50;
+        } else if (camMode === 'balcony') {
+          // Over-the-shoulder of the Kings on the Balcony looking down into arena
+          goalEye = [-0.5, 10.5, -20.5];
+          goalTarget = [0, 1.5, 0];
+          goalFov = 56;
+        } else if (camMode === 'action') {
+          // Low dramatic arena ground combat view
+          if (activeAnimation) {
+            const curP = activeAnimation.piece;
+            goalEye = [curP.x + 4.5, 3.2, curP.z - 4.5];
+            goalTarget = [curP.x, 1.4, curP.z];
+            goalFov = 44;
+          } else {
+            goalEye = [0, 5.5, 12.0];
+            goalTarget = [0, 1.2, 0];
+            goalFov = 52;
+          }
+        } else if (camMode === 'free') {
+          // Free mouse orbit
+          goalEye = [
+            freeDist * Math.cos(freePitch) * Math.sin(freeYaw),
+            freeDist * Math.sin(freePitch) + 1.5,
+            freeDist * Math.cos(freePitch) * Math.cos(freeYaw)
+          ];
+          goalTarget = [0, 1.5, 0];
+          goalFov = 48;
+        }
+
+        // Camera smoothing lerp
+        const cLerp = Math.min(1, dt * 8);
+        for (let i = 0; i < 3; i++) {
+          camState.eye[i] += (goalEye[i] - camState.eye[i]) * cLerp;
+          camState.target[i] += (goalTarget[i] - camState.target[i]) * cLerp;
+        }
+        camState.fov += (goalFov - camState.fov) * cLerp;
+
+        // Render Frame
+        renderer.render({
+          eye: camState.eye,
+          target: camState.target,
+          up: [0, 1, 0],
+          near: 0.2,
+          far: 450,
+          fov: camState.fov,
+          environment: scene.environment,
+          effects: scene.effects,
+          exposure: scene.effects.exposure,
+          time: now / 1000
+        });
+
+        // 6. Draw 2D Mini Tactical Command Board
+        drawMiniBoard();
+      }
+
+      // Start game loop
+      requestAnimationFrame(gameLoop);
+      window.gameReady = true;
+      console.log('3D Living Battle Chess Arena Active!');
+
+    } catch (err) {
+      console.error('CRITICAL CHESS GAME INIT ERROR:', err);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Regnum: Clash of Kings - 3D Living Battle Chess Arena</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="importmap">
+  {
+    "imports": {
+      "67js": "/node_modules/67js/build/67.module.js",
+      "67js/addons/agent-scene": "/node_modules/67js/build/agent-scene.js",
+      "67js/addons/gltf": "/node_modules/67js/build/gltf.js",
+      "chess.js": "/node_modules/chess.js/dist/esm/chess.js"
+    }
+  }
+  </script>
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; user-select: none; }
+    body { background: #070912; overflow: hidden; font-family: 'Cinzel', 'Trajan Pro', 'Georgia', serif; color: #fff; }
+    #canvas-container { position: absolute; inset: 0; width: 100vw; height: 100vh; }
+    canvas#c { width: 100%; height: 100%; display: block; }
+
+    /* Top Royal Header */
+    #top-hud {
+      position: absolute; top: 16px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      pointer-events: none; z-index: 20;
+    }
+    .hud-panel {
+      background: rgba(12, 16, 26, 0.90); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 12px;
+      padding: 12px 20px; box-shadow: 0 10px 32px rgba(0,0,0,0.8), 0 0 15px rgba(255, 215, 0, 0.15);
+      pointer-events: auto;
+    }
+    .royal-title {
+      font-size: 16px; font-weight: 900; color: #ffd700; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+    }
+    .turn-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 5px; font-size: 12px; font-weight: 800;
+      letter-spacing: 1px; font-family: 'Segoe UI', sans-serif;
+    }
+    .turn-white { background: #e0f2fe; color: #0369a1; border: 1px solid #38bdf8; }
+    .turn-black { background: #450a0a; color: #f87171; border: 1px solid #ef4444; }
+
+    /* Controls Bar */
+    #audio-style-bar {
+      position: absolute; top: 88px; left: 20px; z-index: 20;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .hud-btn {
+      background: rgba(12, 16, 26, 0.92); border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 8px; color: #cbd5e1; padding: 7px 14px; font-size: 11px;
+      font-family: 'Segoe UI', sans-serif; font-weight: 700; cursor: pointer; pointer-events: auto;
+      transition: all 0.2s; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .hud-btn:hover { background: #1e293b; color: #fff; border-color: #ffd700; }
+    .dataset-badge {
+      font-size: 10px; color: #38bdf8; font-family: 'Segoe UI', sans-serif;
+      background: rgba(7, 12, 24, 0.85); border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 10px; border-radius: 6px; max-width: 250px; line-height: 1.4;
+    }
+
+    /* Camera Switcher (4 Presets from Concept Art) */
+    #cam-bar { display: flex; gap: 6px; flex-wrap: wrap; max-width: 620px; }
+    .cam-btn {
+      background: #141b2b; color: #cbd5e1; border: 1px solid #334155;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 11px;
+      font-family: 'Segoe UI', sans-serif; font-weight: 600; transition: all 0.2s;
+    }
+    .cam-btn:hover, .cam-btn.active {
+      background: #0284c7; color: #fff; border-color: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Move History Chronicle */
+    #history-panel {
+      position: absolute; top: 88px; right: 20px; width: 220px; max-height: 380px;
+      display: flex; flex-direction: column; z-index: 20;
+    }
+    .hist-title { font-size: 11px; font-weight: 900; color: #ffd700; letter-spacing: 1px; margin-bottom: 6px; }
+    #history-rows {
+      overflow-y: auto; flex: 1; font-family: 'Courier New', monospace; font-size: 12px;
+      color: #94a3b8; line-height: 1.6; max-height: 320px;
+    }
+    #history-rows div { border-bottom: 1px solid rgba(255,255,255,0.05); padding: 2px 0; }
+    #history-rows .turn-num { color: #f59e0b; margin-right: 6px; }
+
+    /* Bottom HUD */
+    #bottom-hud {
+      position: absolute; bottom: 16px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      pointer-events: none; z-index: 20;
+    }
+
+    /* Casualties Rack */
+    #casualties-card { display: flex; flex-direction: column; gap: 4px; min-width: 200px; }
+    .cas-row { display: flex; align-items: center; gap: 8px; font-size: 11px; font-family: 'Segoe UI', sans-serif; }
+    .cas-label { font-weight: 800; color: #94a3b8; width: 50px; }
+    .cas-icons { font-size: 15px; letter-spacing: 2px; }
+
+    /* Control Center */
+    #control-center { display: flex; gap: 8px; }
+    .mode-btn {
+      background: #0f172a; border: 1px solid #334155; color: #94a3b8;
+      padding: 8px 16px; border-radius: 8px; font-family: 'Segoe UI', sans-serif;
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .mode-btn:hover, .mode-btn.active {
+      background: #0284c7; border-color: #38bdf8; color: #fff;
+    }
+
+    /* 2D Mini Tactical Board */
+    #mini-board-card {
+      padding: 8px; width: 176px; height: 176px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    #mini-board-canvas { width: 154px; height: 154px; cursor: pointer; border-radius: 4px; }
+    .mini-board-title { font-size: 9px; font-weight: 800; color: #ffd700; letter-spacing: 1px; margin-top: 3px; font-family: monospace; }
+
+    /* Floating Combat Banner */
+    #combat-banner {
+      position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
+      font-size: 36px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase;
+      color: #ef4444; text-shadow: 0 0 20px #ef4444, 0 0 40px #000;
+      opacity: 0; pointer-events: none; z-index: 40; transition: opacity 0.3s;
+    }
+
+    /* Checkmate / Victory Modal */
+    #victory-modal {
+      position: absolute; inset: 0; background: rgba(5, 7, 15, 0.88); backdrop-filter: blur(10px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.4s;
+    }
+    #victory-modal.active { opacity: 1; pointer-events: auto; }
+    .vic-title { font-size: 46px; font-weight: 900; color: #ffd700; text-shadow: 0 0 30px rgba(255,215,0,0.8); margin-bottom: 12px; letter-spacing: 3px; }
+    .vic-sub { font-size: 18px; color: #cbd5e1; margin-bottom: 24px; font-family: 'Segoe UI', sans-serif; }
+    .vic-btn {
+      background: linear-gradient(90deg, #ffd700, #f59e0b); color: #000; border: none;
+      padding: 12px 32px; border-radius: 8px; font-size: 15px; font-weight: 900;
+      font-family: 'Segoe UI', sans-serif; cursor: pointer; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="canvas-container">
+    <canvas id="c" width="1920" height="1080"></canvas>
+  </div>
+
+  <div id="combat-banner">CLASH OF STEEL! ⚔️</div>
+
+  <!-- Top HUD -->
+  <div id="top-hud">
+    <div class="hud-panel">
+      <div class="royal-title">👑 REGNUM: CLASH OF KINGS</div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="turn-badge turn-white" id="turn-indicator">EMPEROR SOLARIS (BLUE)</span>
+        <span id="check-alert" style="color:#ef4444; font-weight:bold; font-size:12px; display:none;">⚠️ CHECK!</span>
+      </div>
+    </div>
+
+    <!-- 4 Camera Presets matching Concept Art Sheet + Orbit -->
+    <div id="cam-bar" class="hud-panel">
+      <button class="cam-btn active" data-cam="isometric">[1] High-Angle Isometric</button>
+      <button class="cam-btn" data-cam="topdown">[2] Perfect Top-Down</button>
+      <button class="cam-btn" data-cam="front">[3] Ground-Level Front</button>
+      <button class="cam-btn" data-cam="side">[4] Side Elevation</button>
+      <button class="cam-btn" data-cam="free">[5] Free Orbit</button>
+    </div>
+  </div>
+
+  <!-- Audio & Style Selector Bar -->
+  <div id="audio-style-bar">
+    <button id="style-toggle-btn" class="hud-btn" style="border-color:#f59e0b; color:#f59e0b;">⚔️ Style: Colosseum Armored Army</button>
+    <button id="audio-toggle-btn" class="hud-btn">🔊 SFX: Lichess & Kenney ON</button>
+    <button id="bgm-toggle-btn" class="hud-btn">🎵 BGM: Arena War Theme OFF</button>
+    <div class="dataset-badge">
+      ⚡ <b>Open Source Datasets Active:</b><br>
+      • Poly Haven CC0 1K PBR 3D Chess<br>
+      • Lichess Standard FIDE Audio Dataset<br>
+      • Kenney CC0 RPG Combat Audio
+    </div>
+  </div>
+
+  <!-- Move History -->
+  <div id="history-panel" class="hud-panel">
+    <div class="hist-title">📜 CHRONICLE OF MOVES</div>
+    <div id="history-rows"></div>
+  </div>
+
+  <!-- Bottom HUD -->
+  <div id="bottom-hud">
+    <!-- Casualties Rack -->
+    <div class="hud-panel" id="casualties-card">
+      <div class="cas-row">
+        <span class="cas-label">BLUE:</span>
+        <span class="cas-icons" id="white-lost"></span>
+      </div>
+      <div class="cas-row">
+        <span class="cas-label">RED:</span>
+        <span class="cas-icons" id="black-lost"></span>
+      </div>
+    </div>
+
+    <!-- Mode & Options -->
+    <div class="hud-panel" id="control-center">
+      <button class="mode-btn active" id="btn-mode-ai">VS WARLORD UMBRA (AI)</button>
+      <button class="mode-btn" id="btn-mode-pvp">PASS & PLAY (2P)</button>
+      <button class="mode-btn" id="btn-reset">NEW MATCH</button>
+    </div>
+
+    <!-- 2D Tactical Minimap Board for Click Selection -->
+    <div class="hud-panel" id="mini-board-card">
+      <canvas id="mini-board-canvas" width="154" height="154"></canvas>
+      <span class="mini-board-title">TACTICAL COMMAND</span>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal">
+    <div class="vic-title" id="vic-heading">CHECKMATE!</div>
+    <div class="vic-sub" id="vic-subtext">Emperor Solaris has conquered the Colosseum!</div>
+    <button class="vic-btn" id="vic-restart-btn">COMMENCE NEW BATTLE</button>
+  </div>
+
+  <script type="module">
+    import { Renderer67 } from '67js';
+    import { createAgentScene, loadAllAgentSceneModules } from '67js/addons/agent-scene';
+    import { loadGltf } from '67js/addons/gltf';
+    import { ChessEngine } from './src/chess_engine.js';
+    import { AudioManager } from './src/audio_manager.js';
+    import { UnitsManager } from './src/units_manager.js';
+    import { GameSyncController } from './src/sync.js';
+
+    async function initApp() {
+      // 1. Load All Required 67js Modules
+      await loadAllAgentSceneModules();
+
+      // 2. Fetch Procedural Concept Art Scene Recipe
+      const res = await fetch('/diorama_arena_scene.json');
+      const recipe = await res.json();
+      const scene = createAgentScene(recipe);
+      window.scene = scene;
+
+      // 3. Load Open Source Poly Haven CC0 1K PBR 3D Chess Dataset
+      let polyHavenAsset = null;
+      const polyHavenPartsByName = new Map();
+      try {
+        polyHavenAsset = await loadGltf('/assets/chess_set/chess_set_1k.gltf');
+        for (const p of polyHavenAsset.parts) {
+          if (p.name) polyHavenPartsByName.set(p.name, p);
+        }
+        console.log('Poly Haven 3D Chess Dataset Loaded:', polyHavenAsset.parts.length, 'parts');
+      } catch (e) {
+        console.warn('Could not load Poly Haven 3D dataset, using procedural meshes:', e);
+      }
+
+      // Hide Poly Haven base board so it doesn't clip with the stone chessboard
+      const phBoard = polyHavenPartsByName.get('board');
+      if (phBoard) phBoard.matrix[13] = -100;
+
+      // Combine scene parts and PBR 3D dataset parts
+      const initialParts = polyHavenAsset ? [...scene.parts, ...polyHavenAsset.parts] : scene.parts;
+
+      // 4. Initialize 67js WebGL2 Renderer
+      const canvas = document.getElementById('c');
+      const renderer = new Renderer67(canvas, initialParts, {
+        samples: 4,
+        memoryBudgetMiB: 512,
+        hdr: true,
+        depth: true,
+        world: scene.environment.world,
+        environment: scene.environment
+      });
+      window.renderer = renderer;
+
+      // 5. Initialize Modular Architecture Subsystems
+      const engine = new ChessEngine();
+      const audio = new AudioManager();
+      const units = new UnitsManager(scene.parts, polyHavenPartsByName);
+      window.unitsManager = units;
+
+      // UI Elements
+      const turnIndicator = document.getElementById('turn-indicator');
+      const checkAlert = document.getElementById('check-alert');
+      const combatBanner = document.getElementById('combat-banner');
+      const historyRows = document.getElementById('history-rows');
+      const whiteLostEl = document.getElementById('white-lost');
+      const blackLostEl = document.getElementById('black-lost');
+      const victoryModal = document.getElementById('victory-modal');
+      const vicHeading = document.getElementById('vic-heading');
+      const vicSubtext = document.getElementById('vic-subtext');
+      const minimapCanvas = document.getElementById('mini-board-canvas');
+
+      const SYMBOLS = { 'p': '♟', 'n': '♞', 'b': '♝', 'r': '♜', 'q': '♛', 'k': '♚' };
+
+      function updateCasualties() {
+        whiteLostEl.textContent = units.capturedPieces.w.map(t => SYMBOLS[t] || t).join(' ');
+        blackLostEl.textContent = units.capturedPieces.b.map(t => SYMBOLS[t] || t).join(' ');
+      }
+
+      const sync = new GameSyncController({
+        engine,
+        unitsManager: units,
+        audioManager: audio,
+        minimapCanvas,
+        onTurnChange: (turn, inCheck) => {
+          if (turn === 'w') {
+            turnIndicator.textContent = 'EMPEROR SOLARIS (BLUE)';
+            turnIndicator.className = 'turn-badge turn-white';
+          } else {
+            turnIndicator.textContent = 'WARLORD UMBRA (RED)';
+            turnIndicator.className = 'turn-badge turn-black';
+          }
+          checkAlert.style.display = inCheck ? 'inline-block' : 'none';
+          updateCasualties();
+        },
+        onMoveLogged: (move) => {
+          const div = document.createElement('div');
+          const turnNum = Math.ceil(engine.history().length / 2);
+          const colorIcon = move.color === 'w' ? '🔵' : '🔴';
+          div.innerHTML = `<span class="turn-num">${turnNum}.</span> ${colorIcon} <b>${move.san}</b> (${move.from}→${move.to})`;
+          historyRows.appendChild(div);
+          historyRows.scrollTop = historyRows.scrollHeight;
+        },
+        onGameOver: (title, subtext) => {
+          vicHeading.textContent = title;
+          vicSubtext.textContent = subtext;
+          victoryModal.classList.add('active');
+        },
+        onBanner: (text) => {
+          combatBanner.textContent = text;
+          combatBanner.style.opacity = '1';
+          setTimeout(() => { combatBanner.style.opacity = '0'; }, 850);
+        }
+      });
+      window.gameSync = sync;
+
+      // Mode Switcher Buttons
+      const btnAi = document.getElementById('btn-mode-ai');
+      const btnPvp = document.getElementById('btn-mode-pvp');
+      const btnReset = document.getElementById('btn-reset');
+
+      btnAi.addEventListener('click', () => {
+        btnAi.classList.add('active');
+        btnPvp.classList.remove('active');
+        sync.setMode('ai');
+      });
+      btnPvp.addEventListener('click', () => {
+        btnPvp.classList.add('active');
+        btnAi.classList.remove('active');
+        sync.setMode('pvp');
+      });
+      btnReset.addEventListener('click', () => {
+        sync.resetMatch();
+        historyRows.innerHTML = '';
+        victoryModal.classList.remove('active');
+      });
+      document.getElementById('vic-restart-btn').addEventListener('click', () => {
+        sync.resetMatch();
+        historyRows.innerHTML = '';
+        victoryModal.classList.remove('active');
+      });
+
+      // Style Switcher Button
+      const styleBtn = document.getElementById('style-toggle-btn');
+      styleBtn.addEventListener('click', () => {
+        if (units.renderStyle === 'army') {
+          units.setStyle('polyhaven');
+          styleBtn.textContent = '💎 Style: Poly Haven PBR 3D';
+          styleBtn.style.borderColor = '#38bdf8';
+          styleBtn.style.color = '#38bdf8';
+        } else if (units.renderStyle === 'polyhaven') {
+          units.setStyle('hybrid');
+          styleBtn.textContent = '👑 Style: Hybrid (PBR + Armored Army)';
+          styleBtn.style.borderColor = '#a855f7';
+          styleBtn.style.color = '#a855f7';
+        } else {
+          units.setStyle('army');
+          styleBtn.textContent = '⚔️ Style: Colosseum Armored Army';
+          styleBtn.style.borderColor = '#f59e0b';
+          styleBtn.style.color = '#f59e0b';
+        }
+      });
+
+      // Audio Controls
+      const audioBtn = document.getElementById('audio-toggle-btn');
+      audioBtn.addEventListener('click', () => audio.toggleSFX(audioBtn));
+      const bgmBtn = document.getElementById('bgm-toggle-btn');
+      bgmBtn.addEventListener('click', () => audio.toggleBGM(bgmBtn));
+
+      // -----------------------------------------------------------------------
+      // 4 Reference Camera Angles (Concept Art Sheet) + Free Orbit
+      // -----------------------------------------------------------------------
+      const CAMERA_PRESETS = {
+        // [1] High-Angle Isometric View (Reference Art View 1)
+        isometric: {
+          eye: [24, 28, 24],
+          target: [0, 2.0, 0],
+          fov: 40
+        },
+        // [2] Perfect Top-Down View (Reference Art View 2)
+        topdown: {
+          eye: [0, 42, 0.001],
+          target: [0, 0, 0],
+          fov: 44
+        },
+        // [3] Ground-Level Front View (Reference Art View 3)
+        front: {
+          eye: [0, 4.8, 25],
+          target: [0, 3.2, 0],
+          fov: 46
+        },
+        // [4] Side Elevation View (Reference Art View 4)
+        side: {
+          eye: [-34, 6.5, 0],
+          target: [0, 3.0, 0],
+          fov: 45
+        },
+        // [5] Free Orbit
+        free: {
+          eye: [24, 28, 24],
+          target: [0, 2.0, 0],
+          fov: 45
+        }
+      };
+
+      let currentCamMode = 'isometric';
+      const camState = {
+        eye: [...CAMERA_PRESETS.isometric.eye],
+        target: [...CAMERA_PRESETS.isometric.target],
+        fov: CAMERA_PRESETS.isometric.fov
+      };
+      const targetCam = {
+        eye: [...CAMERA_PRESETS.isometric.eye],
+        target: [...CAMERA_PRESETS.isometric.target],
+        fov: CAMERA_PRESETS.isometric.fov
+      };
+
+      // Orbit Drag State
+      let isDragging = false;
+      let prevX = 0, prevY = 0;
+      let freeYaw = 0.785, freePitch = 0.65, freeDist = 42.0;
+
+      window.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.hud-panel') || e.target.closest('#victory-modal') || e.target.closest('#audio-style-bar')) return;
+        isDragging = true;
+        prevX = e.clientX; prevY = e.clientY;
+      });
+      window.addEventListener('mouseup', () => isDragging = false);
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging || currentCamMode !== 'free') return;
+        const dx = (e.clientX - prevX) * 0.006;
+        const dy = (e.clientY - prevY) * 0.006;
+        freeYaw -= dx;
+        freePitch = Math.max(0.12, Math.min(1.45, freePitch - dy));
+        prevX = e.clientX; prevY = e.clientY;
+
+        targetCam.eye[0] = Math.sin(freeYaw) * Math.cos(freePitch) * freeDist;
+        targetCam.eye[1] = Math.sin(freePitch) * freeDist;
+        targetCam.eye[2] = Math.cos(freeYaw) * Math.cos(freePitch) * freeDist;
+      });
+      window.addEventListener('wheel', (e) => {
+        if (currentCamMode !== 'free') return;
+        freeDist = Math.max(12.0, Math.min(75.0, freeDist + e.deltaY * 0.03));
+        targetCam.eye[0] = Math.sin(freeYaw) * Math.cos(freePitch) * freeDist;
+        targetCam.eye[1] = Math.sin(freePitch) * freeDist;
+        targetCam.eye[2] = Math.cos(freeYaw) * Math.cos(freePitch) * freeDist;
+      });
+
+      const camButtons = document.querySelectorAll('.cam-btn');
+      camButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          camButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mode = btn.dataset.cam;
+          currentCamMode = mode;
+          const preset = CAMERA_PRESETS[mode];
+          targetCam.eye = [...preset.eye];
+          targetCam.target = [...preset.target];
+          targetCam.fov = preset.fov;
+        });
+      });
+
+      // Expose switchCamera for automated test scripts / screen capture
+      window.switchCamera = (mode) => {
+        const btn = document.querySelector(`[data-cam="${mode}"]`);
+        if (btn) btn.click();
+      };
+
+      // 6. Main RAF Render Loop
+      let lastTime = performance.now();
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const deltaMs = Math.min(64, now - lastTime);
+        lastTime = now;
+
+        // Update Units Movement and Combat Animations
+        units.update(deltaMs);
+
+        // Smooth Camera Interpolation
+        const camLerp = 0.08;
+        for (let i = 0; i < 3; i++) {
+          camState.eye[i] += (targetCam.eye[i] - camState.eye[i]) * camLerp;
+          camState.target[i] += (targetCam.target[i] - camState.target[i]) * camLerp;
+        }
+        camState.fov += (targetCam.fov - camState.fov) * camLerp;
+
+        // Render 3D Frame
+        renderer.render({
+          eye: camState.eye,
+          target: camState.target,
+          fov: camState.fov,
+          near: 0.5,
+          far: 350
+        });
+      }
+      requestAnimationFrame(animate);
+
+      // Handle Resize
+      window.addEventListener('resize', () => {
+        renderer.resize(window.innerWidth, window.innerHeight);
+      });
+      renderer.resize(window.innerWidth, window.innerHeight);
+
+      console.log('Regnum: 3D Battle Chess Arena fully initialized & active!');
+    }
+
+    initApp().catch(err => {
+      console.error('Fatal initialization error:', err);
+    });
+  </script>
+</body>
+</html>

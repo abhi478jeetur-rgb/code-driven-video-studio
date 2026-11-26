@@ -1,0 +1,11 @@
+file 'screenshots/diorama_isometric.png'
+duration 3
+file 'screenshots/diorama_topdown.png'
+duration 3
+file 'screenshots/diorama_front.png'
+duration 3
+file 'screenshots/diorama_side.png'
+duration 3
+file 'screenshots/diorama_gameplay_action.png'
+duration 3
+file 'screenshots/diorama_gameplay_action.png'

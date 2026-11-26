@@ -1,0 +1,6 @@
+[1617] link: X | 
+[1618] link: Help | 
+[1619] button: Log out | 
+[1620] textbox: Enter Verification Code | 
+[1621] link: Didn’t receive an email? | 
+[1622] button: Verify | 

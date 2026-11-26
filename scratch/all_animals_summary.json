@@ -1,0 +1,222 @@
+[
+  {
+    "id": "node-bird-01",
+    "title": "#1 Shoebill",
+    "location": "Florida Everglades",
+    "fish": "alligator gar",
+    "video_file": "video_01_shoebill_everglades_5s.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\video_01_shoebill_everglades_5s.mp4",
+    "exists": true,
+    "size_mb": 15.21,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-02",
+    "title": "#2 Marabou Stork",
+    "location": "Louisiana Bayou",
+    "fish": "sixty-pound blue catfish",
+    "video_file": "video_02_marabou_stork_bayou_6s.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\video_02_marabou_stork_bayou_6s.mp4",
+    "exists": true,
+    "size_mb": 4.98,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-03",
+    "title": "#3 Great Blue Heron",
+    "location": "Chesapeake Bay, Maryland",
+    "fish": "striped bass",
+    "video_file": "video_03_blue_heron_chesapeake_5s.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\video_03_blue_heron_chesapeake_5s.mp4",
+    "exists": true,
+    "size_mb": 2.83,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-04",
+    "title": "#4 Dalmatian Pelican",
+    "location": "Flathead Lake, Montana",
+    "fish": "cutthroat trout",
+    "video_file": "video_04_dalmatian_pelican_flathead_6s.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\video_04_dalmatian_pelican_flathead_6s.mp4",
+    "exists": true,
+    "size_mb": 5.74,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-05",
+    "title": "#5 Bald Eagle",
+    "location": "Kenai River, Alaska",
+    "fish": "crimson sockeye salmon",
+    "video_file": "video_05_bald_eagle_kenai_5s.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\video_05_bald_eagle_kenai_5s.mp4",
+    "exists": true,
+    "size_mb": 10.01,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-06",
+    "title": "#6 Saddle-billed Stork",
+    "location": "Tampa Bay, Florida",
+    "fish": "silver snook",
+    "video_file": "bird_video_06.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_06.mp4",
+    "exists": true,
+    "size_mb": 2.39,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-07",
+    "title": "#7 Greater Adjutant",
+    "location": "Mississippi Delta",
+    "fish": "massive paddlefish",
+    "video_file": "bird_video_07.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_07.mp4",
+    "exists": true,
+    "size_mb": 14.51,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-08",
+    "title": "#8 Jabiru",
+    "location": "Texas Rio Grande",
+    "fish": "giant alligator gar",
+    "video_file": null,
+    "video_full": null,
+    "exists": false,
+    "size_mb": 0,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-09",
+    "title": "#9 Osprey",
+    "location": "Columbia River, Oregon",
+    "fish": "heavy steelhead trout",
+    "video_file": null,
+    "video_full": null,
+    "exists": false,
+    "size_mb": 0,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-10",
+    "title": "#10 American White Pelican",
+    "location": "Lake Tahoe, California",
+    "fish": "lake trout",
+    "video_file": "bird_video_10.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_10.mp4",
+    "exists": true,
+    "size_mb": 12.11,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-11",
+    "title": "#11 Great Egret",
+    "location": "South Carolina Lowcountry",
+    "fish": "flounder",
+    "video_file": "bird_video_11.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_11.mp4",
+    "exists": true,
+    "size_mb": 16.76,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-12",
+    "title": "#12 Sandhill Crane",
+    "location": "Platte River, Nebraska",
+    "fish": "largemouth bass",
+    "video_file": "bird_video_12.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_12.mp4",
+    "exists": true,
+    "size_mb": 13.55,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-13",
+    "title": "#13 Whooping Crane",
+    "location": "Aransas Bay, Texas",
+    "fish": "red drum",
+    "video_file": "bird_video_13.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_13.mp4",
+    "exists": true,
+    "size_mb": 7.65,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-14",
+    "title": "#14 Goliath Heron",
+    "location": "Lake Okeechobee, Florida",
+    "fish": "large bowfin",
+    "video_file": "bird_video_14.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_14.mp4",
+    "exists": true,
+    "size_mb": 19.8,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-15",
+    "title": "#15 Brown Pelican",
+    "location": "Outer Banks, North Carolina",
+    "fish": "menhaden bunch",
+    "video_file": "bird_video_15.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_15.mp4",
+    "exists": true,
+    "size_mb": 6.99,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-16",
+    "title": "#16 Steller's Sea Eagle",
+    "location": "Homer Spit, Alaska",
+    "fish": "halibut",
+    "video_file": null,
+    "video_full": null,
+    "exists": false,
+    "size_mb": 0,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-17",
+    "title": "#17 Trumpeter Swan",
+    "location": "Yellowstone River, Wyoming",
+    "fish": "mountain whitefish",
+    "video_file": "bird_video_17.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_17.mp4",
+    "exists": true,
+    "size_mb": 17.36,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-18",
+    "title": "#18 Double-crested Cormorant",
+    "location": "Lake Superior, Michigan",
+    "fish": "lake whitefish",
+    "video_file": "bird_video_18.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_18.mp4",
+    "exists": true,
+    "size_mb": 11.26,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-19",
+    "title": "#19 Anhinga",
+    "location": "Savannah River, Georgia",
+    "fish": "spotted sunfish",
+    "video_file": "bird_video_19.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_19.mp4",
+    "exists": true,
+    "size_mb": 20.1,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  },
+  {
+    "id": "node-bird-20",
+    "title": "#20 Black-necked Stork",
+    "location": "Galveston Bay, Texas",
+    "fish": "black drum",
+    "video_file": "bird_video_20.mp4",
+    "video_full": "D:\\MuseCanvasData\\projects\\Giant_Bird_Fake_Death_Fishing\\assets\\videos\\bird_video_20.mp4",
+    "exists": true,
+    "size_mb": 10.14,
+    "prompt": "Entire video is 100% raw, unedited iPhone back-camera footage, vertical 9:16, 15 seconds, one continuous handheld shot, no cuts. Normal close-up POV: an unseen person crouches low on the bank just 2 metres away, phone near water level. The person, th"
+  }
+]

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 433 242" width="433" height="242" shape-rendering="geometricPrecision">
+  <defs>
+    <!-- Cinematic Background Gradient -->
+    <radialGradient id="bgVignette" cx="50%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#1c414c" />
+      <stop offset="55%" stop-color="#102731" />
+      <stop offset="100%" stop-color="#061217" />
+    </radialGradient>
+    
+    <!-- Spectacle Lens Glow -->
+    <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#f2cfc5" stop-opacity="0.7" />
+    </linearGradient>
+  </defs>
+
+  <!-- L0: Atmospheric Night Sky -->
+  <rect width="433" height="242" fill="url(#bgVignette)" />
+
+  <!-- L1: Semantic Character & Prop Layers -->
+  <path id="father-suit" fill="#143743" d="M 130,80 L 130,90 L 138,91 L 141,88 L 144,92 L 142,94 L 138,93 L 133,95 L 130,99 L 130,136 L 140,144 L 140,148 L 143,153 L 173,141 L 186,132 L 197,121 L 212,122 L 223,128 L 231,140 L 231,149 L 234,150 L 234,102 L 232,98 L 199,87 L 198,107 L 192,125 L 189,127 L 187,125 L 187,118 L 184,110 L 186,95 L 184,92 L 180,92 L 178,96 L 180,110 L 177,123 L 175,125 L 170,119 L 165,103 L 165,80 Z" />
+  <path id="father-collar" fill="#e8dfd8" d="M 167,87 L 168,104 L 174,121 L 176,116 L 176,111 L 178,107 L 178,104 L 174,98 L 179,90 Z" />
+  <path id="father-tie" fill="#0e1e26" d="M 178,96 L 180,110 L 175,128 L 187,129 L 187,118 L 184,110 L 184,103 L 186,99 L 186,95 Z" />
+  <path id="father-neck-shadow" fill="#0a1318" d="M 181,72 L 184,74 L 184,71 Z" />
+  <path id="father-face" fill="#e69b88" d="M 165,25 L 163,37 L 160,39 L 160,48 L 163,51 L 163,54 L 169,63 L 168,79 L 189,79 L 184,77 L 177,71 L 179,69 L 187,68 L 195,60 L 186,58 L 172,59 L 170,57 L 173,54 L 180,51 L 192,55 L 191,51 L 197,42 L 198,36 L 190,31 L 193,29 L 196,31 L 195,27 L 190,26 L 183,27 L 180,25 Z" />
+  <path id="father-hair" fill="#64332b" d="M 175,15 L 176,22 L 182,25 L 195,26 L 198,29 L 200,36 L 202,36 L 199,31 L 199,28 L 202,25 L 202,23 L 195,16 Z" />
+  <path id="mother-dress" fill="#183742" d="M 299,177 L 296,181 L 292,174 L 283,171 L 280,173 L 273,172 L 265,176 L 252,179 L 239,202 L 233,222 L 231,238 L 288,237 L 288,232 L 291,230 L 290,212 L 292,210 L 296,218 L 296,213 L 294,211 L 294,203 L 296,198 L 294,199 L 292,196 L 298,193 L 294,191 L 292,193 L 290,191 L 300,180 Z" />
+  <path id="mother-collar" fill="#ebe2db" d="M 268,106 L 269,116 L 273,120 L 278,120 L 280,118 L 274,110 L 272,105 Z" />
+  <path id="mother-face" fill="#e89e8b" d="M 268,50 L 268,54 L 263,59 L 263,62 L 268,67 L 269,72 L 275,79 L 275,109 L 297,109 L 297,106 L 292,104 L 290,108 L 287,105 L 287,95 L 290,93 L 279,83 L 281,81 L 286,81 L 289,77 L 287,75 L 288,72 L 285,74 L 282,74 L 280,72 L 285,69 L 290,69 L 291,54 L 289,55 L 287,53 L 289,51 L 293,52 L 293,50 Z" />
+  <path id="mother-hair" fill="#783c31" d="M 268,47 L 301,47 L 303,49 L 301,55 L 304,59 L 302,68 L 291,79 L 293,91 L 291,93 L 288,90 L 293,95 L 293,99 L 307,98 L 313,94 L 315,91 L 310,87 L 306,76 L 306,46 L 276,45 L 274,47 Z" />
+  <path id="clasping-hands" fill="#e39785" d="M 204,123 L 200,124 L 200,162 L 202,163 L 220,157 L 220,148 L 222,144 L 220,133 L 221,130 L 215,126 Z" />
+  <path id="handbag-body" fill="#581b16" d="M 317,176 L 319,195 L 315,197 L 315,209 L 333,209 L 332,204 L 329,201 L 324,200 L 320,196 L 320,182 Z" />
+  <path id="baby-swaddle" fill="#fa7738" d="M 193,130 L 173,144 L 160,150 L 154,151 L 152,153 L 147,153 L 146,159 L 157,171 L 167,171 L 171,169 L 169,165 L 163,162 L 166,159 L 172,159 L 180,167 L 190,167 L 194,163 L 191,162 L 185,156 L 182,149 L 182,143 L 184,138 Z" />
+  <path id="baby-face" fill="#f4ad9b" d="M 184,141 L 185,154 L 192,161 L 197,164 L 214,159 L 214,131 L 195,130 L 194,133 Z" />
+  <path id="silhouette-foreground" fill="#080c10" d="M 116,100 L 114,102 L 112,100 L 104,101 L 100,97 L 100,86 L 98,84 L 82,83 L 37,107 L 28,114 L 27,117 L 29,123 L 27,125 L 7,125 L 5,128 L 0,129 L 0,164 L 21,164 L 21,152 L 24,150 L 27,142 L 31,150 L 29,154 L 32,158 L 33,164 L 68,164 L 70,157 L 77,149 L 76,144 L 78,140 L 84,134 L 93,134 L 96,138 L 94,153 L 91,158 L 89,157 L 88,163 L 100,163 L 99,155 L 102,152 L 100,140 L 105,136 L 105,115 L 109,113 L 109,108 L 116,102 Z" />
+
+  <!-- L2: Fine Geometric Facial Details & Accessories -->
+  <!-- Father Glasses -->
+  <g id="father-spectacles">
+    <!-- Left Lens -->
+    <circle cx="173" cy="40" r="7.5" fill="url(#lensGrad)" stroke="#111111" stroke-width="1.2" />
+    <!-- Right Lens -->
+    <circle cx="189" cy="40" r="7.5" fill="url(#lensGrad)" stroke="#111111" stroke-width="1.2" />
+    <!-- Bridge -->
+    <line x1="180.5" y1="40" x2="181.5" y2="40" stroke="#111111" stroke-width="1.2" />
+    <!-- Pupils -->
+    <circle cx="173" cy="40" r="1.5" fill="#111111" />
+    <circle cx="189" cy="40" r="1.5" fill="#111111" />
+    <!-- Moustache / Closed Lip -->
+    <line x1="178" y1="55" x2="185" y2="55" stroke="#111111" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Mother Facial Features & Accessories -->
+  <g id="mother-facial-details">
+    <!-- Pearl Earring -->
+    <circle cx="272" cy="118" r="2.2" fill="#ffffff" stroke="#ddd" stroke-width="0.3" />
+    <!-- Smiling Closed Eyes (Arcs) -->
+    <path d="M 284,80 Q 288,77 292,80" fill="none" stroke="#22110e" stroke-width="1.2" stroke-linecap="round" />
+    <path d="M 298,80 Q 302,77 306,80" fill="none" stroke="#22110e" stroke-width="1.2" stroke-linecap="round" />
+    <!-- Nose Line -->
+    <polyline points="296,82 298,87 295,89" fill="none" stroke="#8c4e40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Warm Smile -->
+    <path d="M 292,95 Q 297,99 303,95" fill="none" stroke="#441a14" stroke-width="1.2" stroke-linecap="round" />
+    <!-- Necklace Pendant -->
+    <circle cx="273" cy="122" r="2.5" fill="#d9b172" stroke="#a47d3d" stroke-width="0.5" />
+  </g>
+
+  <!-- Baby Sleeping Features & Highlight -->
+  <g id="baby-facial-details">
+    <!-- Sleeping Closed Eye -->
+    <path d="M 191,146 Q 194,149 197,146" fill="none" stroke="#33140e" stroke-width="1" stroke-linecap="round" />
+    <!-- Cute Cheek Specular Highlight Dot -->
+    <circle cx="192" cy="148" r="2.5" fill="#ffffff" />
+  </g>
+
+  <!-- Handbag Golden Lock -->
+  <rect x="353" y="174" width="4.5" height="6.5" rx="1" fill="#d9b172" stroke="#a47d3d" stroke-width="0.5" />
+</svg>

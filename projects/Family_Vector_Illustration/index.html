@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure p5.js 2D Illustration Studio - Pixel Parity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo-group">
+      <h2>Pure p5.js Vector Engine</h2>
+      <span class="badge">Pure Code Driven</span>
+      <span class="badge orange">Handcrafted Geometry</span>
+    </div>
+
+    <div class="view-tabs">
+      <button class="tab-btn active" onclick="switchView('p5split')">↔️ p5.js vs Reference Split</button>
+      <button class="tab-btn" onclick="switchView('p5live')">🎨 p5.js Live Canvas</button>
+      <button class="tab-btn" onclick="switchView('father')">👨 Father Detail</button>
+      <button class="tab-btn" onclick="switchView('mother')">👩 Mother Detail</button>
+      <button class="tab-btn" onclick="switchView('baby')">👶 Baby Detail</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="viewer-section">
+      <!-- p5.js Split Comparison -->
+      <div id="view-p5split" class="canvas-container slider-view" style="width: 720px; height: 402px;">
+        <!-- p5.js Render -->
+        <img src="p5_recreation.png" class="slider-img" style="width: 720px; height: 402px; object-fit: contain;">
+        
+        <!-- Reference Overlay -->
+        <div id="p5-overlay" class="slider-overlay" style="width: 50%;">
+          <img src="clean_ref_upright.png" class="slider-img" style="width: 720px; height: 402px; object-fit: contain;">
+        </div>
+
+        <div id="p5-handle" class="slider-handle" style="left: 50%;">↔</div>
+        <input type="range" min="0" max="100" value="50" class="range-input" id="p5-slider" oninput="updateSplit(this.value, 'p5')">
+
+        <span class="slider-label left">◀ Reference Artwork</span>
+        <span class="slider-label right">Pure p5.js Code Canvas ▶</span>
+      </div>
+
+      <!-- Live p5.js IFrame -->
+      <div id="view-p5live" class="canvas-container" style="width: 720px; height: 402px; display: none;">
+        <iframe src="p5_render.html" style="width: 100%; height: 100%; border: none;"></iframe>
+      </div>
+
+      <!-- Father Crop -->
+      <div id="view-father" class="canvas-container" style="width: 650px; height: 380px; display: none;">
+        <img src="p5_crop_father.png" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+
+      <!-- Mother Crop -->
+      <div id="view-mother" class="canvas-container" style="width: 650px; height: 380px; display: none;">
+        <img src="p5_crop_mother.png" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+
+      <!-- Baby Crop -->
+      <div id="view-baby" class="canvas-container" style="width: 650px; height: 380px; display: none;">
+        <img src="p5_crop_baby.png" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="panel-card">
+        <div class="panel-title">Pure p5.js Architecture</div>
+        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 8px;">
+          Bina kisi machine filter ya contour-tracing ke, har ek shape ko <strong>pure p5.js geometry</strong> se code kiya gaya hai:
+        </p>
+        <ul style="font-size: 11px; color: #38bdf8; list-style: none; display: flex; flex-direction: column; gap: 4px;">
+          <li>📐 <strong>Bezier Curves:</strong> Hair, chin, swaddle, aur eyes smooth mathematical curves se drawn hain.</li>
+          <li>🎨 <strong>Solid Palette:</strong> Swaddle (#fa7738), Suit (#143743), Hair (#5c2d24), Dress (#183742).</li>
+          <li>✨ <strong>Anime Highlights:</strong> Pure white cheek highlight at (193, 148), gradient lenses (#lensGrad).</li>
+        </ul>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">Source Code & Assets</div>
+        <div class="btn-group">
+          <a href="sketch.js" download class="action-btn">
+            📄 Download sketch.js (p5.js Source)
+          </a>
+          <a href="p5_recreation.png" download class="action-btn">
+            🖼️ Download p5.js PNG Render
+          </a>
+          <a href="p5_vs_ref_comparison.png" download class="action-btn">
+            🔍 Download Side-by-Side Comparison
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    function switchView(viewName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const views = ['p5split', 'p5live', 'father', 'mother', 'baby'];
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.style.display = (v === viewName) ? 'flex' : 'none';
+      });
+    }
+
+    function updateSplit(val, type) {
+      const overlay = document.getElementById(type + '-overlay');
+      const handle = document.getElementById(type + '-handle');
+      if (overlay) overlay.style.width = val + '%';
+      if (handle) handle.style.left = val + '%';
+    }
+  </script>
+</body>
+</html>

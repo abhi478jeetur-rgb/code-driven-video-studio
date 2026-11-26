@@ -1,0 +1,142 @@
+{
+  "timestamp": 1794543975.0762918,
+  "video_tasks": [
+    {
+      "bird": "Shoebill",
+      "loc": "Florida Everglades",
+      "duration": 5,
+      "res": {
+        "id": "task_85abcb05188548a39a90",
+        "task_id": "task_85abcb05188548a39a90",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794543963,
+        "submit_time_ms": 50
+      }
+    },
+    {
+      "bird": "Marabou Stork",
+      "loc": "Louisiana Bayou",
+      "duration": 6,
+      "res": {
+        "id": "task_52eebb49c6db4040bc81",
+        "task_id": "task_52eebb49c6db4040bc81",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794543964,
+        "submit_time_ms": 35
+      }
+    },
+    {
+      "bird": "Great Blue Heron",
+      "loc": "Chesapeake Bay, Maryland",
+      "duration": 5,
+      "res": {
+        "id": "task_df3248eb30104cc59edb",
+        "task_id": "task_df3248eb30104cc59edb",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794543965,
+        "submit_time_ms": 29
+      }
+    },
+    {
+      "bird": "Dalmatian Pelican",
+      "loc": "Flathead Lake, Montana",
+      "duration": 6,
+      "res": {
+        "id": "task_4907d8084c7f403d94b1",
+        "task_id": "task_4907d8084c7f403d94b1",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794543966,
+        "submit_time_ms": 14
+      }
+    },
+    {
+      "bird": "Bald Eagle",
+      "loc": "Kenai River, Alaska",
+      "duration": 5,
+      "res": {
+        "id": "task_4bffab82fcb641698cc4",
+        "task_id": "task_4bffab82fcb641698cc4",
+        "object": "video.task",
+        "status": "queued",
+        "progress": 10,
+        "created_at": 1794543967,
+        "submit_time_ms": 14
+      }
+    }
+  ],
+  "image_tasks": [
+    {
+      "bird": "Shoebill",
+      "loc": "Florida Everglades",
+      "res": {
+        "id": "task_48d62eae81254ab589e2",
+        "task_id": "task_48d62eae81254ab589e2",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794543968,
+        "submit_time_ms": 19
+      }
+    },
+    {
+      "bird": "Marabou Stork",
+      "loc": "Louisiana Bayou",
+      "res": {
+        "id": "task_48844504bcb146e79725",
+        "task_id": "task_48844504bcb146e79725",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794543970,
+        "submit_time_ms": 9
+      }
+    },
+    {
+      "bird": "Great Blue Heron",
+      "loc": "Chesapeake Bay, Maryland",
+      "res": {
+        "id": "task_0c147a89b70a4453a875",
+        "task_id": "task_0c147a89b70a4453a875",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794543971,
+        "submit_time_ms": 117
+      }
+    },
+    {
+      "bird": "Dalmatian Pelican",
+      "loc": "Flathead Lake, Montana",
+      "res": {
+        "id": "task_1f3ff180dc58416d8504",
+        "task_id": "task_1f3ff180dc58416d8504",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794543972,
+        "submit_time_ms": 288
+      }
+    },
+    {
+      "bird": "Bald Eagle",
+      "loc": "Kenai River, Alaska",
+      "res": {
+        "id": "task_124ef174055a442a935c",
+        "task_id": "task_124ef174055a442a935c",
+        "object": "image.task",
+        "status": "queued",
+        "progress": 0,
+        "created_at": 1794543973,
+        "submit_time_ms": 650
+      }
+    }
+  ]
+}
